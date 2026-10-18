@@ -38,12 +38,18 @@ jobs:
           t=jwt.encode({'iss':'${{ env.ASC_ISSUER_ID }}','exp':int(time.time())+600,'aud':'appstoreconnect-v1'},k,algorithm='ES256',headers={'kid':'${{ env.ASC_KEY_ID }}'})
           r=urllib.request.Request('https://api.appstoreconnect.apple.com/v1/certificates?limit=200',headers={'Authorization':'Bearer '+t})
           d=json.load(urllib.request.urlopen(r))
-          for c in d['data']:
-              a=c['attributes']; print('::warning::CERT %s | %s | %s | exp %s | %s'%(c['id'],a.get('certificateType'),a.get('displayName'),a.get('expirationDate','')[:10],a.get('name')))
-          for u in ['bundleIds?filter[identifier]=com.anduv.kurtyolu','apps?filter[bundleId]=com.anduv.kurtyolu']:
-              r=urllib.request.Request('https://api.appstoreconnect.apple.com/v1/'+u,headers={'Authorization':'Bearer '+t})
-              d=json.load(urllib.request.urlopen(r))
-              print('::warning::%s -> %s'%(u.split('?')[0],[(x['id'],x['attributes'].get('name'),x['attributes'].get('identifier') or x['attributes'].get('bundleId')) for x in d['data']]))
+          def api(u,body=None):
+              r=urllib.request.Request('https://api.appstoreconnect.apple.com/v1/'+u,data=json.dumps(body).encode() if body else None,headers={'Authorization':'Bearer '+t,'Content-Type':'application/json'})
+              return json.load(urllib.request.urlopen(r))
+          print('::warning::sertifika sayısı: %d'%len(d['data']))
+          b=api('bundleIds?filter[identifier]=com.anduv.kurtyolu')['data']
+          if not b:
+              api('bundleIds',{'data':{'type':'bundleIds','attributes':{'identifier':'com.anduv.kurtyolu','name':'Kurt Yolu','platform':'IOS'}}})
+              print('::warning::bundle ID kaydedildi: com.anduv.kurtyolu')
+          else:
+              print('::warning::bundle ID zaten kayıtlı: %s'%b[0]['id'])
+          apps=api('apps?filter[bundleId]=com.anduv.kurtyolu')['data']
+          print('::warning::App Store Connect uygulama kaydı: %s'%([x['attributes']['name'] for x in apps] or 'YOK'))
           PY
       - name: Arşivle
         working-directory: ios/App
