@@ -137,16 +137,25 @@ export class Savas extends Phaser.Scene {
     this.tweens.add({ targets: this.gokBtn, scale: 1.04, duration: 500, yoyo: true, repeat: -1 });
   }
 
-  secenekler(liste) {
+  // Seçenek listesi: mesaj kutusunun üstüne açılır, 7'den fazlası sayfalanır
+  secenekler(liste, sayfa = 0) {
     this.altMenu.removeAll(true);
-    let y = 470;
-    liste.forEach((s) => {
-      const b = buton(this, W / 2, y, 330, 40, s.metin, s.fn, { boyut: 14 });
+    const ADET = 7, toplam = Math.ceil(liste.length / ADET);
+    const arka = this.add.graphics();
+    arka.fillStyle(0x120d08, 1).fillRoundedRect(8, 280, W - 16, 360, 10);
+    arka.lineStyle(2, RENK.altin).strokeRoundedRect(8, 280, W - 16, 360, 10);
+    this.altMenu.add(arka);
+    let y = 304;
+    liste.slice(sayfa * ADET, sayfa * ADET + ADET).forEach((s) => {
+      const b = buton(this, W / 2, y, 330, 36, s.metin, s.fn, { boyut: s.metin.length > 38 ? 12 : 13 });
       if (s.pasif) b.pasif(true);
       this.altMenu.add(b);
-      y += 46;
+      y += 40;
     });
-    this.altMenu.add(buton(this, W / 2, y, 140, 36, '◀ Geri', () => this.sira(), { boyut: 13 }));
+    this.altMenu.add(buton(this, W / 2, 612, 120, 34, '✕ Kapat', () => this.sira(), { boyut: 13 }));
+    if (sayfa > 0) this.altMenu.add(buton(this, 52, 612, 76, 34, '◀', () => this.secenekler(liste, sayfa - 1), { boyut: 15 }));
+    if (sayfa < toplam - 1) this.altMenu.add(buton(this, W - 52, 612, 76, 34, '▶', () => this.secenekler(liste, sayfa + 1), { boyut: 15 }));
+    if (toplam > 1) this.altMenu.add(yazi(this, W / 2, 586, `${sayfa + 1}/${toplam}`, 12, '#c9b98f').setOrigin(0.5));
     this.menu.setVisible(false);
     this.gokBtn.setVisible(false);
     this.altMenu.setVisible(true);
