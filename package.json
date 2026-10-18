@@ -1,0 +1,29 @@
+{
+  "name": "kurt-yolu",
+  "version": "1.0.0",
+  "description": "Kurt Yolu — Temür ile Bozbörü. Bir Mr. Anduv! yapımıdır.",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview",
+    "cap:sync": "vite build && npx cap sync",
+    "ios": "vite build && npx cap sync ios && npx cap open ios",
+    "android": "vite build && npx cap sync android && npx cap open android",
+    "ikonlar": "capacitor-assets generate --ios --android --iconBackgroundColor \"#24170c\" --iconBackgroundColorDark \"#24170c\" --splashBackgroundColor \"#120d08\" --splashBackgroundColorDark \"#120d08\"",
+    "gorseller": "python3 araclar/gorseller.py"
+  },
+  "author": "Mr. Anduv!",
+  "dependencies": {
+    "@capacitor/core": "^8.5.3",
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.5.3",
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.5.3",
+    "@capacitor/ios": "^8.5.3",
+    "vite": "^8.3.4"
+  },
+  "type": "module",
+  "private": true
+}

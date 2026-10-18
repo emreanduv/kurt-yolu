@@ -1,0 +1,62 @@
+// Kurt Yolu — ortak renkler, yazı tipleri ve arayüz yardımcıları
+export const W = 360;
+// Uzun ekranlı telefonlarda siyah bant kalmasın diye yükseklik ekrana göre 640–800 arasında seçilir
+const oran = typeof window !== 'undefined' ? window.innerHeight / Math.max(1, window.innerWidth) : 16 / 9;
+export const H = Math.round(Math.min(800, Math.max(640, 360 * oran)));
+// Sabit 640 yüksekliğe göre dizilmiş ekranları dikeyde ortalamak için kaydırma
+export const OFS = Math.round((H - 640) / 2);
+
+export const RENK = {
+  gece: 0x120d08,
+  toprak: 0x3b2614,
+  koyuToprak: 0x24170c,
+  altin: 0xe0a83a,
+  acikAltin: 0xf6d37a,
+  gok: 0x6fa8c9,
+  kirmizi: 0xb83a2b,
+  yesil: 0x5f8f3a,
+  krem: 0xf3e6c8,
+  beyaz: 0xffffff,
+};
+
+export const YAZI = '"Trebuchet MS", "Segoe UI", Verdana, sans-serif';
+export const BASLIK = 'Georgia, "Times New Roman", serif';
+
+export function yazi(scene, x, y, metin, boyut = 16, renk = '#f3e6c8', ekstra = {}) {
+  return scene.add.text(x, y, metin, {
+    fontFamily: YAZI,
+    fontSize: boyut + 'px',
+    color: renk,
+    ...ekstra,
+  });
+}
+
+// Oyun tarzı buton: altın çerçeveli koyu panel
+export function buton(scene, x, y, w, h, metin, onClick, opts = {}) {
+  const c = scene.add.container(x, y);
+  const g = scene.add.graphics();
+  const ciz = (basili) => {
+    g.clear();
+    g.fillStyle(opts.dolgu ?? (basili ? 0x5a3a1c : RENK.toprak), 1);
+    g.fillRoundedRect(-w / 2, -h / 2, w, h, 8);
+    g.lineStyle(2, opts.cerceve ?? RENK.altin, 1);
+    g.strokeRoundedRect(-w / 2, -h / 2, w, h, 8);
+  };
+  ciz(false);
+  const t = yazi(scene, 0, 0, metin, opts.boyut ?? 16, opts.renk ?? '#f6d37a', { fontStyle: 'bold', align: 'center' }).setOrigin(0.5);
+  c.add([g, t]);
+  c.setSize(w, h);
+  c.setInteractive({ useHandCursor: true });
+  // Yalnızca butonun üstünde başlayan dokunuş sayılır (sürükleyip bırakınca yanlışlıkla basılmasın)
+  let basildi = false;
+  c.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); basildi = true; ciz(true); });
+  c.on('pointerout', () => { basildi = false; ciz(false); });
+  c.on('pointerup', (p, lx, ly, ev) => { ev?.stopPropagation?.(); ciz(false); if (!basildi) return; basildi = false; onClick && onClick(); });
+  c.etiket = t;
+  c.pasif = (v) => { c.setAlpha(v ? 0.4 : 1); v ? c.disableInteractive() : c.setInteractive({ useHandCursor: true }); };
+  return c;
+}
+
+export function imza(scene, y = H - 18) {
+  return yazi(scene, W / 2, y, 'Bir Mr. Anduv! yapımıdır.', 12, '#e0a83a', { fontStyle: 'italic' }).setOrigin(0.5);
+}

@@ -1,0 +1,8 @@
+{
+  "appId": "com.anduv.kurtyolu",
+  "appName": "Kurt Yolu",
+  "webDir": "dist",
+  "backgroundColor": "#120d08",
+  "ios": { "contentInset": "never" },
+  "android": { "backgroundColor": "#120d08" }
+}
