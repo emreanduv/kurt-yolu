@@ -148,4 +148,43 @@ for x in (g or {}).get('data',[]):
     ok('Malazgirt grubu %s internal=%s publicLink=%s testçi=%s'%(a['name'],a.get('isInternalGroup'),a.get('publicLinkEnabled'),[y['attributes'].get('email') for y in (t or {}).get('data',[])]))
 g=api('GET',f'v1/apps/{AID}/betaGroups')
 ok('Kurt Yolu grupları: %s'%[x['attributes']['name'] for x in (g or {}).get('data',[])])
-print('bitti 2')
+
+# TestFlight grupları
+TESTCI=['emreanduv@hotmail.com','zeynepbayramcavus@icloud.com','mbayramcavus@icloud.com','mebayramcavus@icloud.com']
+mevcut={x['attributes']['name']:x['id'] for x in (g or {}).get('data',[])}
+def grup(ad,internal):
+    if ad in mevcut: return mevcut[ad]
+    at={'name':ad,'isInternalGroup':internal}
+    if internal: at['hasAccessToAllBuilds']=True
+    r=api('POST','v1/betaGroups',{'data':{'type':'betaGroups','attributes':at,'relationships':{'app':{'data':{'type':'apps','id':AID}}}}})
+    return r['data']['id'] if r else None
+def testci_ekle(gid,emails):
+    var={y['attributes'].get('email') for y in (api('GET',f'v1/betaGroups/{gid}/betaTesters?limit=50') or {}).get('data',[])}
+    for e in emails:
+        if e in var: continue
+        r=api('POST','v1/betaTesters',{'data':{'type':'betaTesters','attributes':{'email':e},'relationships':{'betaGroups':{'data':[{'type':'betaGroups','id':gid}]}}}})
+        if r is not None: ok('testçi eklendi '+e)
+ig=grup('Mr. Anduv! Ekibi',True)
+if ig: testci_ekle(ig,['emreanduv@hotmail.com'])
+eg=grup('Mr. Anduv! Testçiler',False)
+# beta bilgileri
+bl=api('GET',f'v1/apps/{AID}/betaAppLocalizations')
+if bl is not None and not bl['data']:
+    api('POST','v1/betaAppLocalizations',{'data':{'type':'betaAppLocalizations','attributes':{'locale':'tr','feedbackEmail':'emreanduvart@gmail.com','description':'Temür ve kurdu Bozbörü ile 6 bölümlük piksel RPG macerası. Vur, bağışla ya da töreyle konuş!'},'relationships':{'app':{'data':{'type':'apps','id':AID}}}}})
+bd=api('GET',f'v1/apps/{AID}/betaAppReviewDetail')
+if bd and src:
+    api('PATCH',f'v1/betaAppReviewDetails/{bd["data"]["id"]}',{'data':{'type':'betaAppReviewDetails','id':bd['data']['id'],'attributes':{
+        'contactFirstName':src.get('contactFirstName'),'contactLastName':src.get('contactLastName'),'contactPhone':src.get('contactPhone'),'contactEmail':src.get('contactEmail'),'demoAccountRequired':False}}})
+if eg and builds and builds['data'] and builds['data'][0]['attributes']['processingState']=='VALID':
+    bid=builds['data'][0]['id']
+    api('POST',f'v1/betaGroups/{eg}/relationships/builds',{'data':[{'type':'builds','id':bid}]})
+    bbl=api('GET',f'v1/builds/{bid}/betaBuildLocalizations')
+    if bbl is not None and not bbl['data']:
+        api('POST','v1/betaBuildLocalizations',{'data':{'type':'betaBuildLocalizations','attributes':{'locale':'tr','whatsNew':'İlk sürüm: 6 bölüm, 12 yoldaş, 3 son.'},'relationships':{'build':{'data':{'type':'builds','id':bid}}}}})
+    st=api('GET',f'v1/builds/{bid}/betaAppReviewSubmission')
+    if st is not None and not st.get('data'):
+        r=api('POST','v1/betaAppReviewSubmissions',{'data':{'type':'betaAppReviewSubmissions','relationships':{'build':{'data':{'type':'builds','id':bid}}}}})
+        if r is not None: ok('TestFlight dış test incelemesine gönderildi')
+    elif st: ok('TestFlight inceleme durumu: %s'%st['data']['attributes'].get('betaReviewState'))
+    testci_ekle(eg,TESTCI)
+print('bitti 3')
