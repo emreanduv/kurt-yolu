@@ -180,3 +180,6 @@ export function muzik(tema) {
 }
 
 export function muzikDur() { calan = null; }
+
+// Uygulamadan çıkıp dönünce ses motorunu gerekirse sıfırdan kur (ses-kurtarici.js)
+window.SesKurtarici?.yenidenKur(() => { AC = null; });
