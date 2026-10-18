@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { W, H, OFS, RENK, BASLIK, yazi, buton, imza } from '../theme.js';
 import { D, kayitVar, yukle, sifirla } from '../state.js';
+import { muzik, sesAcik, sesDegistir } from '../ses.js';
 
 export class Menu extends Phaser.Scene {
   constructor() { super('Menu'); }
@@ -45,6 +46,10 @@ export class Menu extends Phaser.Scene {
     dv.pasif(!devam);
 
     imza(this, 640 + OFS - 18);
+
+    muzik('menu');
+    const sesBtn = buton(this, W - 34, 28, 48, 36, sesAcik() ? '♪' : '♪̸', () => { sesBtn.etiket.setText(sesDegistir() ? '♪' : '✕'); }, { boyut: 18 });
+    sesBtn.etiket.setText(sesAcik() ? '♪' : '✕');
   }
 
   basla() {

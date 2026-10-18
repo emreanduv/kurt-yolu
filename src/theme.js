@@ -1,4 +1,6 @@
 // Kurt Yolu — ortak renkler, yazı tipleri ve arayüz yardımcıları
+import { SFX } from './ses.js';
+
 export const W = 360;
 // Uzun ekranlı telefonlarda siyah bant kalmasın diye yükseklik ekrana göre 640–800 arasında seçilir
 const oran = typeof window !== 'undefined' ? window.innerHeight / Math.max(1, window.innerWidth) : 16 / 9;
@@ -51,7 +53,7 @@ export function buton(scene, x, y, w, h, metin, onClick, opts = {}) {
   let basildi = false;
   c.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); basildi = true; ciz(true); });
   c.on('pointerout', () => { basildi = false; ciz(false); });
-  c.on('pointerup', (p, lx, ly, ev) => { ev?.stopPropagation?.(); ciz(false); if (!basildi) return; basildi = false; onClick && onClick(); });
+  c.on('pointerup', (p, lx, ly, ev) => { ev?.stopPropagation?.(); ciz(false); if (!basildi) return; basildi = false; if (!opts.sessiz) SFX.tikla(); onClick && onClick(); });
   c.etiket = t;
   c.pasif = (v) => { c.setAlpha(v ? 0.4 : 1); v ? c.disableInteractive() : c.setInteractive({ useHandCursor: true }); };
   return c;

@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { W, H, OFS, RENK, BASLIK, YAZI, yazi, buton, imza } from '../theme.js';
 import { D, kaydet, sifirla } from '../state.js';
 import { Diyalog } from '../dialog.js';
+import { SFX, muzik } from '../ses.js';
 import { SON_GIZLI, SON_TORE, SON_KILIC } from '../data/diyaloglar.js';
 import { YOLDAS_ADI, TUM_YOLDASLAR } from '../data/yaratiklar.js';
 
@@ -9,6 +10,7 @@ export class Final extends Phaser.Scene {
   constructor() { super('Final'); }
 
   create() {
+    muzik('final'); SFX.kurt();
     const d = D();
     const gizli = TUM_YOLDASLAR.every((y) => d.yoldaslar.includes(y));
     const tore = d.bayrak.karacorYol === 'tore';

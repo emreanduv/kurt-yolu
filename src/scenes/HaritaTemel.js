@@ -2,6 +2,9 @@ import Phaser from 'phaser';
 import { W, H, RENK, yazi, buton } from '../theme.js';
 import { D, kaydet } from '../state.js';
 import { Diyalog } from '../dialog.js';
+import { SFX, muzik, sesAcik, sesDegistir } from '../ses.js';
+
+const TEMA = { Otag: 'harita', Orman: 'orman', Idil: 'su', Ural: 'dag', Kizilkum: 'col', Ergenekon: 'magara', Altay: 'altay' };
 
 // Köy ve orman haritalarının ortak tabanı: dokunarak yürüme, Bozbörü'nün takibi,
 // engeller, konuşulabilen kişiler ve dokununca dövüş başlatan yaratıklar.
@@ -35,6 +38,7 @@ export class HaritaTemel extends Phaser.Scene {
 
     this.diyalog = new Diyalog(this);
     this.arayuz();
+    muzik(TEMA[this.scene.key] || 'harita');
 
     this.input.on('pointerdown', (p) => this.dokun(p));
     this.input.on('pointermove', (p) => { if (p.isDown && !this.kilit && !this.diyalog.acik) this.hedef = { x: p.worldX, y: p.worldY }; });
@@ -47,7 +51,10 @@ export class HaritaTemel extends Phaser.Scene {
     this.canYazi = yazi(this, 12, 11, '', 15, '#f3e6c8', { fontStyle: 'bold' });
     this.bolgeYazi = yazi(this, W - 12, 11, this.bolgeAdi || '', 14, '#e0a83a').setOrigin(1, 0);
     this.gorevYazi = yazi(this, 12, 44, '', 12, '#f6d37a', { backgroundColor: '#120d08bb', padding: { x: 6, y: 3 } });
-    ust.add([g, this.canYazi, this.bolgeYazi, this.gorevYazi]);
+    const sesYazi = yazi(this, W - 14, 46, sesAcik() ? '♪' : '✕', 18, '#e0a83a', { fontStyle: 'bold' }).setOrigin(1, 0)
+      .setInteractive({ useHandCursor: true });
+    sesYazi.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); this.sesTik = true; sesYazi.setText(sesDegistir() ? '♪' : '✕'); });
+    ust.add([g, this.canYazi, this.bolgeYazi, this.gorevYazi, sesYazi]);
     this.guncelleArayuz();
   }
 
@@ -76,9 +83,11 @@ export class HaritaTemel extends Phaser.Scene {
         img.destroy(); p.destroy();
         const n = kayit.alinan.length;
         if (n >= esyalar.length) {
+          SFX.gorevBitti();
           kayit.bitti = true; kaydet(); this.guncelleArayuz();
           hepsi && hepsi();
         } else {
+          SFX.esya();
           kaydet(); this.guncelleArayuz();
           this.diyalog.goster([{ kim: '', metin: `${ad}: ${n}/${esyalar.length} bulundu.` }]);
         }
@@ -98,6 +107,7 @@ export class HaritaTemel extends Phaser.Scene {
   tetik(x, y, w, h, fn) { this.tetikler.push({ r: new Phaser.Geom.Rectangle(x, y, w, h), fn, aktif: true }); }
 
   dokun(p) {
+    if (this.sesTik) { this.sesTik = false; return; }
     if (this.kilit || this.diyalog.acik) return;
     // Bir kişiye mi dokunuldu?
     for (const k of this.kisiler) {
@@ -129,6 +139,7 @@ export class HaritaTemel extends Phaser.Scene {
     D().bolge = this.scene.key;
     D().konum = { x: this.temur.x, y: this.temur.y };
     kaydet();
+    SFX.savasBasla();
     this.cameras.main.flash(250, 255, 255, 255);
     this.time.delayedCall(260, () => {
       this.scene.start('Savas', { yaratik, haritaId, donus: this.scene.key });
@@ -168,6 +179,7 @@ export class HaritaTemel extends Phaser.Scene {
       this.hedef = null;
       if (!this.binek) { this.diyalog.goster([{ kim: 'Temür', metin: 'Bu yarık çok geniş. Yürüyerek geçemem.' }], () => { tk.aktif = true; }); this.temur.y += 30; return; }
       this.kilit = true;
+      SFX.atla();
       this.tweens.add({ targets: this.temur, x: hx, y: hy, duration: 650, ease: 'Sine.inOut',
         onUpdate: (tw) => { this.ziplama = Math.sin(tw.progress * Math.PI) * 40; },
         onComplete: () => { this.ziplama = 0; this.kilit = false; this.time.delayedCall(400, () => { tk.aktif = true; }); } });

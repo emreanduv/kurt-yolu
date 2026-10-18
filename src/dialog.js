@@ -1,4 +1,5 @@
 import { W, H, RENK, yazi } from './theme.js';
+import { SFX } from './ses.js';
 
 // Ekranın altında, dokundukça ilerleyen diyalog kutusu
 export class Diyalog {
@@ -45,6 +46,7 @@ export class Diyalog {
       callback: () => {
         this.i++;
         this.metin.setText(this.tam.slice(0, this.i));
+        if (this.i % 2 === 0 && this.tam[this.i - 1] !== ' ') SFX.tik();
         if (this.i >= this.tam.length) this.yaziyor = false;
       },
     });
@@ -52,6 +54,7 @@ export class Diyalog {
 
   ilerle() {
     if (!this.acik) return;
+    if (!this.yaziyor) SFX.tik();
     if (this.yaziyor) {
       this.zam?.remove();
       this.metin.setText(this.tam);

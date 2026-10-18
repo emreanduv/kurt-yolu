@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { W, H, OFS, RENK, BASLIK, yazi, buton, imza } from '../theme.js';
 import { D, kaydet } from '../state.js';
 import { Diyalog } from '../dialog.js';
+import { SFX, muzik } from '../ses.js';
 import {
   BUYUME, BOLUM_SONU_TORE, BOLUM_SONU_KILIC,
   BOLUM2_SONU_TORE, BOLUM2_SONU_KILIC, RUYA_ALTAY_ATA,
@@ -24,6 +25,7 @@ export class BolumSonu extends Phaser.Scene {
   init(data) { this.bolum = data?.bolum || 1; }
 
   create() {
+    SFX.bolumSonu(); muzik('menu');
     this.cameras.main.setScroll(0, -OFS);
     const g = this.add.graphics();
     const B = BOLUMLER[this.bolum];
