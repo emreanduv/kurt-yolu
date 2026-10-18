@@ -19,7 +19,7 @@
 Temür ve kurdu Bozbörü ile Altay'a uzanan destan: vur, bağışla, töreyle konuş!
 
 **Alt başlık (App Store, en fazla 30 karakter)**
-Bir kurt, bir yiğit, bir destan
+Bir yiğit ile kurdunun destanı
 
 **Uzun açıklama**
 Altınorda diyarı bir kış gecesi Kara Tümen'in baskınına uğradı. Genç Temür'ün ağabeyi Ural kaçırıldı. Ertesi sabah Temür, karda yaralı bir kurt yavrusu buldu. Altay Ata ona Bozbörü adını verdi ve dedi ki: "Her kılıç bir kapı kapar, her merhamet bir kapı açar."
