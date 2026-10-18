@@ -9,6 +9,7 @@ import {
   BOLUM_IDIL_TORE, BOLUM_IDIL_KILIC, BOLUM_KUM_TORE, BOLUM_KUM_KILIC, ERITME,
 } from '../data/diyaloglar.js';
 import { YOLDAS_ADI } from '../data/yaratiklar.js';
+import { SOYLAMALAR, YIGITLER } from '../data/korkut.js';
 
 // Bölüm sonları: hikâye, ödüller (can, güç) ve sonraki bölgeye geçiş
 const BOLUMLER = {
@@ -76,8 +77,27 @@ export class BolumSonu extends Phaser.Scene {
     });
   }
 
-  // Ödülleri ver, sonraki bölgeye geçişi kaydet
+  // 1.1: Dede Korkut gelir, o bölgeye denk düşen boyu soylar
   bitir(ekCan) {
+    const d = D(), anahtar = 'soyla' + this.bolum;
+    if (d.bayrak[anahtar] || !SOYLAMALAR[this.bolum]) return this.bitirAsil(ekCan);
+    const k = this.add.image(-40, 430, 'b_korkut').setOrigin(0.5, 1).setScale(0.6);
+    this.tweens.add({ targets: k, x: 40, duration: 1400, ease: 'Sine.out', onComplete: () => {
+      SFX.kopuzEzgi();
+      const ek = d.bayrak.kopuz ? [] : [
+        { kim: 'Dede Korkut', metin: 'Seni Otağ\'da göremedim oğul. Al şu kopuzu, dövüşte öfkeyi dindirir.' },
+        { kim: 'İpucu', metin: 'Dede Korkut\'un kopuzu artık sende! Dövüşte EŞYA menüsünden "Kopuz çal" ile düşmanın öfkesini dindirebilirsin.' },
+      ];
+      const s = SOYLAMALAR[this.bolum];
+      this.diyalog.goster([{ kim: '', metin: `Dede Korkut kopuzunu düzdü ve bir boy soyladı: "${s.ad}"` }, ...s.satir, ...ek], () => {
+        d.bayrak[anahtar] = true; d.bayrak.kopuz = true; kaydet();
+        this.bitirAsil(ekCan);
+      });
+    } });
+  }
+
+  // Ödülleri ver, sonraki bölgeye geçişi kaydet
+  bitirAsil(ekCan) {
     const d = D(), b = BOLUMLER[this.bolum];
     d.bayrak['bolum' + this.bolum] = true;
     const kalici = (d.gorev?.aglar?.bitti ? 5 : 0) + (d.bayrak.bahadirYol === 'tore' ? 5 : 0);
@@ -95,13 +115,14 @@ export class BolumSonu extends Phaser.Scene {
     const d = D(), b = BOLUMLER[this.bolum];
     this.temur.setPosition(this.boru.x, 395);
     const p = this.add.graphics();
-    p.fillStyle(0x1a110a, 0.94).fillRoundedRect(20, 40, W - 40, 270, 12);
-    p.lineStyle(2, RENK.altin).strokeRoundedRect(20, 40, W - 40, 270, 12);
+    p.fillStyle(0x1a110a, 0.94).fillRoundedRect(20, 40, W - 40, 300, 12);
+    p.lineStyle(2, RENK.altin).strokeRoundedRect(20, 40, W - 40, 300, 12);
     yazi(this, W / 2, 66, `${this.bolum}. BÖLÜM TAMAMLANDI (${this.bolum}/6)`, 20, '#f6d37a', { fontFamily: BASLIK, fontStyle: 'bold' }).setOrigin(0.5).setFontSize(18);
     yazi(this, W / 2, 96, b.ad, 15, '#c9b98f', { fontStyle: 'italic' }).setOrigin(0.5);
     const yol = d.tore >= d.kilic ? 'Töre yolu' : 'Kılıç yolu';
     const ys = d.yoldaslar.length ? d.yoldaslar.map((i) => YOLDAS_ADI[i]).join(', ') : 'Yok';
-    yazi(this, 40, 122, `Bağışlanan: ${d.tore}   Yenilen: ${d.kilic}\nYolun: ${yol}\nYoldaşlar: ${ys}\nCan: ${d.maxCan}   Güç: ×${d.guc.toFixed(1)}`, 15, '#f3e6c8',
+    const yg = (d.yigitler || []).length ? d.yigitler.map((i) => YIGITLER[i].ad).join(', ') : 'Yok';
+    yazi(this, 40, 122, `Bağışlanan: ${d.tore}   Yenilen: ${d.kilic}\nYolun: ${yol}\nYoldaşlar: ${ys}\nYiğitler: ${yg}\nCan: ${d.maxCan}   Güç: ×${d.guc.toFixed(1)}`, 15, '#f3e6c8',
       { lineSpacing: 8, wordWrap: { width: W - 80 } });
 
     buton(this, W / 2, 500, 250, 52, `Devam: ${b.sonrakiAd}`, () => {

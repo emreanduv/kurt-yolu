@@ -3,6 +3,7 @@ import { W, H, RENK, yazi, buton } from '../theme.js';
 import { D, kaydet } from '../state.js';
 import { Diyalog } from '../dialog.js';
 import { SFX, muzik, sesAcik, sesDegistir } from '../ses.js';
+import { korkutEkle } from '../korkutHarita.js';
 
 const TEMA = { Otag: 'harita', Orman: 'orman', Idil: 'su', Ural: 'dag', Kizilkum: 'col', Ergenekon: 'magara', Altay: 'altay' };
 
@@ -18,6 +19,7 @@ export class HaritaTemel extends Phaser.Scene {
     this.engeller = [];
     this.kisiler = [];
     this.tetikler = [];
+    this.events.once('create', () => korkutEkle(this));
   }
 
   kur({ genislik, yukseklik, baslangic }) {
