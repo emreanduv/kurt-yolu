@@ -24,7 +24,11 @@ jobs:
         env:
           VERSION_CODE: ${{ github.run_number }}
           VERSION_NAME: ${{ inputs.version_name }}
-        run: chmod +x gradlew && ./gradlew bundleRelease --no-daemon
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease --no-daemon > /tmp/gradle.log 2>&1 || {
+            grep -E 'error|What went wrong|FAILURE|e: |> ' /tmp/gradle.log | sort -u | head -20 | while IFS= read -r l; do echo "::error::$l"; done
+            exit 1; }
       - name: Paketi builds dalına koy
         run: |
           OUT=kurt-yolu-${{ inputs.version_name }}-${{ github.run_number }}-unsigned.aab

@@ -29,6 +29,18 @@ jobs:
         run: |
           mkdir -p ~/private_keys
           printf '%s' "$P8" > ~/private_keys/AuthKey_${{ env.ASC_KEY_ID }}.p8
+      - name: Sertifikaları listele (tanı)
+        run: |
+          pip3 install --quiet --break-system-packages pyjwt cryptography || pip3 install --quiet pyjwt cryptography
+          python3 - <<'PY'
+          import jwt, time, json, os, urllib.request
+          k=open(os.path.expanduser('~/private_keys/AuthKey_${{ env.ASC_KEY_ID }}.p8')).read()
+          t=jwt.encode({'iss':'${{ env.ASC_ISSUER_ID }}','exp':int(time.time())+600,'aud':'appstoreconnect-v1'},k,algorithm='ES256',headers={'kid':'${{ env.ASC_KEY_ID }}'})
+          r=urllib.request.Request('https://api.appstoreconnect.apple.com/v1/certificates?limit=200',headers={'Authorization':'Bearer '+t})
+          d=json.load(urllib.request.urlopen(r))
+          for c in d['data']:
+              a=c['attributes']; print('::warning::CERT %s | %s | %s | exp %s | %s'%(c['id'],a.get('certificateType'),a.get('displayName'),a.get('expirationDate','')[:10],a.get('name')))
+          PY
       - name: Arşivle
         working-directory: ios/App
         run: |
