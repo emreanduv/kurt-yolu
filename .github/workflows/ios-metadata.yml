@@ -8,6 +8,8 @@ on:
 env:
   ASC_KEY_ID: DJSHKK6T3P
   ASC_ISSUER_ID: f4943ef8-df6f-42c8-a561-58554097ea35
+permissions:
+  contents: write
 jobs:
   meta:
     runs-on: ubuntu-latest
@@ -20,3 +22,9 @@ jobs:
       - name: Meta verileri doldur
         env: { GIZLILIK_URL: "${{ inputs.gizlilik_url }}" }
         run: python3 araclar/asc_metadata.py
+      - name: Raporu rapor dalına koy
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp /tmp/rapor.txt /tmp/r/asc-rapor.txt && cd /tmp/r
+          git init -q -b rapor && git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add . && git commit -qm rapor && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" rapor

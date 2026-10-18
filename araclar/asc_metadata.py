@@ -13,9 +13,11 @@ def api(method,path,body=None):
         with urllib.request.urlopen(r) as f:
             t=f.read(); return json.loads(t) if t else {}
     except urllib.error.HTTPError as e:
-        msg=e.read().decode()[:600]
-        print(f'::warning::{method} {path.split("?")[0]} -> {e.code} {msg}'); return None
-def ok(s): print('::notice::'+s)
+        msg=e.read().decode()[:3000]
+        msg=msg if len(msg)<600 else msg
+        print(f'::warning::{method} {path.split("?")[0]} -> {e.code} {msg}'); RAPOR.write(f'HATA {method} {path} -> {e.code} {msg}\n'); RAPOR.flush(); return None
+RAPOR=open('/tmp/rapor.txt','w')
+def ok(s): print('::notice::'+s); RAPOR.write('OK '+s+'\n'); RAPOR.flush()
 
 meta=json.load(open('store/asc-metadata.json'))
 app=api('GET',f'v1/apps?filter[bundleId]={BUNDLE}')['data'][0]; AID=app['id']; ok('app '+AID)
@@ -50,7 +52,7 @@ if ar:
             if k in ('ageRatingOverride','ageRatingOverrideV2','koreaAgeRatingOverride','kidsAgeBand','developerAgeRatingInfoUrl'): continue
             new[k]='NONE'
     new['violenceCartoonOrFantasy']='INFREQUENT_OR_MILD'
-    print('yaş alanları:',sorted(cur.keys()))
+    RAPOR.write('yaş alanları: '+json.dumps(cur)+'\n')
     r=api('PATCH',f'v1/ageRatingDeclarations/{ARID}',{'data':{'type':'ageRatingDeclarations','id':ARID,'attributes':new}})
     if r is not None: ok('yaş derecelendirmesi: hafif fantastik şiddet')
 
