@@ -180,7 +180,7 @@ if eg and builds and builds['data'] and builds['data'][0]['attributes']['process
     api('POST',f'v1/betaGroups/{eg}/relationships/builds',{'data':[{'type':'builds','id':bid}]})
     bbl=api('GET',f'v1/builds/{bid}/betaBuildLocalizations')
     if bbl is not None and not bbl['data']:
-        api('POST','v1/betaBuildLocalizations',{'data':{'type':'betaBuildLocalizations','attributes':{'locale':'tr','whatsNew':'İlk sürüm: 6 bölüm, 12 yoldaş, 3 son.'},'relationships':{'build':{'data':{'type':'builds','id':bid}}}}})
+        api('POST','v1/betaBuildLocalizations',{'data':{'type':'betaBuildLocalizations','attributes':{'locale':'tr','whatsNew':'6 bölüm, 12 yoldaş, 3 son. Yeni: sesler ve bölgelere özel müzik (menüden açılıp kapatılır).'},'relationships':{'build':{'data':{'type':'builds','id':bid}}}}})
     st=api('GET',f'v1/builds/{bid}/betaAppReviewSubmission')
     if st is not None and not st.get('data'):
         r=api('POST','v1/betaAppReviewSubmissions',{'data':{'type':'betaAppReviewSubmissions','relationships':{'build':{'data':{'type':'builds','id':bid}}}}})
