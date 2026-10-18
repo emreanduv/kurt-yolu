@@ -45,12 +45,11 @@ for loc,m in meta.items():
 ar=api('GET',f'v1/appInfos/{IID}/ageRatingDeclaration')
 if ar:
     ARID=ar['data']['id']; cur=ar['data']['attributes']; new={}
-    for k,v in cur.items():
-        if isinstance(v,bool) or v is None and k.startswith(('is','has','unrestricted','advertising','userGenerated','messaging','parental','ageAssurance','healthOr','lootBox')):
-            new[k]=False
-        elif isinstance(v,str) or v is None:
-            if k in ('ageRatingOverride','ageRatingOverrideV2','koreaAgeRatingOverride','kidsAgeBand','developerAgeRatingInfoUrl'): continue
-            new[k]='NONE'
+    BOOL={'advertising','gambling','lootBox','messagingAndChat','parentalControls','ageAssurance','healthOrWellnessTopics','unrestrictedWebAccess','userGeneratedContent','socialMedia','socialMediaAgeRestricted'}
+    ATLA={'ageRatingOverride','ageRatingOverrideV2','koreaAgeRatingOverride','kidsAgeBand','developerAgeRatingInfoUrl','gracRatingClassificationNumber'}
+    for k in cur:
+        if k in ATLA: continue
+        new[k]=False if k in BOOL else 'NONE'
     new['violenceCartoonOrFantasy']='INFREQUENT_OR_MILD'
     RAPOR.write('yaş alanları: '+json.dumps(cur)+'\n')
     r=api('PATCH',f'v1/ageRatingDeclarations/{ARID}',{'data':{'type':'ageRatingDeclarations','id':ARID,'attributes':new}})
@@ -111,12 +110,10 @@ if pp:
             'included':[{'type':'appPrices','id':'${p0}','attributes':{'startDate':None},'relationships':{'appPricePoint':{'data':{'type':'appPricePoints','id':free[0]['id']}}}}]})
         if r is not None: ok('fiyat: ücretsiz')
 
-# Erişilebilirlik: tüm ülkeler
-terr=api('GET','v1/territories?limit=200')
-if terr:
-    ids=[t['id'] for t in terr['data']]
-    r=api('POST','v2/appAvailabilities',{'data':{'type':'appAvailabilities','attributes':{'availableInNewTerritories':True},'relationships':{
-        'app':{'data':{'type':'apps','id':AID}},'territoryAvailabilities':{'data':[{'type':'territoryAvailabilities','id':f'${{t{i}}}'} for i in range(len(ids))]}}},
-        'included':[{'type':'territoryAvailabilities','id':f'${{t{i}}}','attributes':{'available':True},'relationships':{'territory':{'data':{'type':'territories','id':t}}}} for i,t in enumerate(ids)]})
-    if r is not None: ok(f'satış: {len(ids)} ülke')
+# Erişilebilirlik: mevcut durumu raporla
+av=api('GET',f'v1/apps/{AID}/appAvailabilityV2')
+if av:
+    AVID=av['data']['id']
+    t=api('GET',f'v2/appAvailabilities/{AVID}/territoryAvailabilities?limit=200')
+    if t: ok('satışta ülke: %d / %d'%(sum(1 for x in t['data'] if x['attributes'].get('available')),len(t['data'])))
 print('bitti')
