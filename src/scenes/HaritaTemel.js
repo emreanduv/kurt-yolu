@@ -7,6 +7,8 @@ import { Diyalog } from '../dialog.js';
 // engeller, konuşulabilen kişiler ve dokununca dövüş başlatan yaratıklar.
 export class HaritaTemel extends Phaser.Scene {
   init() {
+    this.gorevler = [];
+    this.ekSatir = '';
     this.temurGoster = null;
     this.binekAyar = false;
     this.ziplama = 0;
@@ -39,18 +41,50 @@ export class HaritaTemel extends Phaser.Scene {
   }
 
   arayuz() {
-    const ust = this.add.container(0, 0).setScrollFactor(0).setDepth(900);
+    const ust = this.add.container(0, 0).setScrollFactor(0).setDepth(9000);
     const g = this.add.graphics();
     g.fillStyle(0x120d08, 0.75).fillRect(0, 0, W, 40);
     this.canYazi = yazi(this, 12, 11, '', 15, '#f3e6c8', { fontStyle: 'bold' });
     this.bolgeYazi = yazi(this, W - 12, 11, this.bolgeAdi || '', 14, '#e0a83a').setOrigin(1, 0);
-    ust.add([g, this.canYazi, this.bolgeYazi]);
+    this.gorevYazi = yazi(this, 12, 44, '', 12, '#f6d37a', { backgroundColor: '#120d08bb', padding: { x: 6, y: 3 } });
+    ust.add([g, this.canYazi, this.bolgeYazi, this.gorevYazi]);
     this.guncelleArayuz();
   }
 
   guncelleArayuz() {
     const d = D();
     this.canYazi?.setText(`❤ ${d.can}/${d.maxCan}   Kımız ${d.kimiz}   Yoldaş ${d.yoldaslar.length}`);
+    const satirlar = (this.gorevler || []).filter((g) => !g.kayit.bitti).map((g) => `◆ ${g.ad} ${g.kayit.alinan.length}/${g.toplam}`);
+    if (this.ekSatir) satirlar.push(this.ekSatir);
+    this.gorevYazi?.setText(satirlar.join('\n')).setVisible(satirlar.length > 0);
+  }
+
+  // Yan görev: haritaya dağılmış eşyaları topla. Hepsi toplanınca 'hepsi' çağrılır.
+  toplama(id, ad, esyalar, hepsi) {
+    const d = D();
+    d.gorev = d.gorev || {};
+    const kayit = d.gorev[id] || (d.gorev[id] = { alinan: [], bitti: false });
+    this.gorevler = this.gorevler || [];
+    this.gorevler.push({ ad, kayit, toplam: esyalar.length });
+    esyalar.forEach(([x, y, doku], i) => {
+      if (kayit.alinan.includes(i)) return;
+      const img = this.add.image(x, y, doku).setOrigin(0.5, 1).setDepth(y);
+      const p = this.add.image(x, y - img.height - 6, 'parilti').setDepth(y + 1).setScale(0.7);
+      this.tweens.add({ targets: p, angle: 90, alpha: 0.4, duration: 700, yoyo: true, repeat: -1 });
+      this.tetik(x - 28, y - 44, 56, 64, () => {
+        kayit.alinan.push(i);
+        img.destroy(); p.destroy();
+        const n = kayit.alinan.length;
+        if (n >= esyalar.length) {
+          kayit.bitti = true; kaydet(); this.guncelleArayuz();
+          hepsi && hepsi();
+        } else {
+          kaydet(); this.guncelleArayuz();
+          this.diyalog.goster([{ kim: '', metin: `${ad}: ${n}/${esyalar.length} bulundu.` }]);
+        }
+      });
+    });
+    this.guncelleArayuz();
   }
 
   engel(x, y, w, h) { this.engeller.push(new Phaser.Geom.Rectangle(x, y, w, h)); }

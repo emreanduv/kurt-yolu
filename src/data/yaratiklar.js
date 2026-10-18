@@ -156,7 +156,7 @@ export const YARATIKLAR = {
   golge: {
     ad: 'Erlik Gölgesi',
     doku: 'golge',
-    can: 30, ofke: 80, esik: 25, hasar: 6,
+    can: 40, ofke: 80, esik: 25, hasar: 7,
     desen: ['golge'],
     giris: 'Taşların arasından kızıl gözlü bir Erlik gölgesi sızdı.',
     konusma: [
@@ -170,7 +170,7 @@ export const YARATIKLAR = {
   muhafiz: {
     ad: 'Kara Kam Muhafızı',
     doku: 'muhafiz',
-    can: 32, ofke: 80, esik: 30, hasar: 6,
+    can: 42, ofke: 80, esik: 30, hasar: 7,
     desen: ['zincir', 'golge'],
     giris: 'Karaçor\'un kara kamlarından biri yolunu kesti, davulu gümbürdüyor!',
     konusma: [
@@ -184,7 +184,7 @@ export const YARATIKLAR = {
   yelbegen: {
     ad: 'Yelbegen',
     doku: 'yelbegen',
-    can: 36, ofke: 70, esik: 25, hasar: 6,
+    can: 46, ofke: 70, esik: 25, hasar: 7,
     desen: ['alev'],
     giris: 'İki başlı ateş ejderi Yelbegen kayalığın üstünden ateş püskürdü!',
     konusma: [
@@ -198,14 +198,14 @@ export const YARATIKLAR = {
   karacor: {
     ad: 'Karaçor Han',
     doku: 'karacor',
-    can: 100, ofke: 100, esik: 0, hasar: 6, taban: 30,
+    can: 120, ofke: 100, esik: 0, hasar: 7, taban: 30,
     desen: ['zincir', 'alev', 'golge', 'oklar'],
     boss: true, final: true,
     giris: 'Altay\'ın zirvesinde Karaçor Han, zincirli Ural\'ın önünde yükseldi!',
     tabanSoz: ' Karaçor gözlerini kıstı: "Söz mü? Ben Erlik\'in gücüne sahibim!"',
     konusma: [
       { metin: 'Neden Erlik\'e döndüğünü sor', etki: -15, cevap: '"Halkım açlıktan kırılırken Gök sustu! Erlik ise güç verdi!" diye haykırdı.' },
-      { metin: 'Bağışladıklarını hatırlat', etki: 'ozel', sart: 'tore5',
+      { metin: 'Bağışladıklarını hatırlat', etki: 'ozel', sart: 'tore10',
         olumlu: 'Temür yol boyunca bağışladığı herkesi saydı. Karaçor\'un elinden kara kılıcı düştü. "Merhamet... hâlâ var mı?"',
         olumsuz: 'Temür bir şey söylemeye çalıştı, ama yolu kılıçla geçmişti. Karaçor güldü.' },
       { metin: 'Ural\'ı bırak', etki: -10, cevap: 'Ural zincirlerin içinden haykırdı: "Temür! Pes etme!"' },
@@ -213,10 +213,226 @@ export const YARATIKLAR = {
     yoldas: null,
     bagisSoz: 'Karaçor Han kara tacını yere bıraktı. Erlik\'in gölgesi zirveden çekildi.',
   },
+
+  // ---- İDİL KIYISI ----
+  kayikci: {
+    ad: 'Kara Tümen Kayıkçısı', doku: 'kayikci',
+    can: 22, ofke: 80, esik: 30, hasar: 4,
+    desen: ['oklar', 'su'],
+    giris: 'Sazlıkların arasından bir Kara Tümen kayıkçısı küreğini savurdu!',
+    konusma: [
+      { metin: 'Nehir herkesindir de', etki: -20, cevap: 'Kayıkçı kürekte durdu. "Nehir... babam da balıkçıydı."' },
+      { metin: 'Kayığını övdüğünü söyle', etki: -25, cevap: 'Kayıkçı göğsünü kabarttı. "Kendi ellerimle yaptım!"' },
+      { metin: 'Kayığını del', etki: +25, cevap: 'Kayıkçı öfkeyle bağırdı, küreği havada!' },
+    ],
+    yoldas: null,
+    bagisSoz: 'Kayıkçı kayığına atlayıp akıntıyla uzaklaştı.',
+  },
+  suiyesi: {
+    ad: 'Su İyesi', doku: 'suiyesi',
+    can: 26, ofke: 70, esik: 25, hasar: 4,
+    desen: ['su', 'yapraklar'],
+    giris: 'İdil\'in sularından parıldayan bir Su İyesi yükseldi.',
+    konusma: [
+      { metin: 'Nehre bir avuç ekmek bırak', etki: -30, cevap: 'Su İyesi gülümsedi. Atalar böyle yapardı.' },
+      { metin: 'Suyunun berraklığını öv', etki: -20, cevap: 'Su İyesi\'nin rengi açıldı, dalgalar duruldu.' },
+      { metin: 'Nehre taş at', etki: +25, cevap: 'Sular kabardı! Su İyesi çok öfkelendi!' },
+    ],
+    yoldas: { yetenek: 'arin', aciklama: 'Serin suyuyla 12 can yeniler' },
+    bagisSoz: 'Su İyesi bir damla oldu ve mataranın içine süzüldü: Seninle akarım.',
+  },
+  akturna: {
+    ad: 'Ak Turna', doku: 'akturna',
+    can: 20, ofke: 60, esik: 30, hasar: 3,
+    desen: ['kanat'],
+    giris: 'Kanadı oklu bir Ak Turna korkuyla çırpındı!',
+    konusma: [
+      { metin: 'Kanadındaki oku çıkar', etki: -35, cevap: 'Temür oku dikkatle çıkardı. Turna sakinleşti.' },
+      { metin: 'Turna türküsünü mırıldan', etki: -20, cevap: 'Turna başını eğdi, türküyü tanıyor gibiydi.' },
+      { metin: 'Yakalamaya çalış', etki: +25, cevap: 'Turna çığlık attı, kanatlarını vurdu!' },
+    ],
+    yoldas: { yetenek: 'hiz', aciklama: 'Düşmanın sıradaki saldırısını kısaltır' },
+    bagisSoz: 'Ak Turna yarasını sardığın için başını omzuna dayadı.',
+  },
+  batakcin: {
+    ad: 'Bataklık Cini', doku: 'batakcin',
+    can: 28, ofke: 80, esik: 25, hasar: 5,
+    desen: ['zehir', 'su'],
+    giris: 'Bataklık köpürdü, içinden yosunlu bir cin fışkırdı!',
+    konusma: [
+      { metin: 'Bataklığın kokusunu övme, sus', etki: -15, cevap: 'Cin bir an şaşırdı. Kimse ona susmayı teklif etmemişti.' },
+      { metin: 'Kurbağalarına zarar vermem de', etki: -25, cevap: 'Cin\'in gözleri yumuşadı. Kurbağalar vıraklamaya başladı.' },
+      { metin: 'Bataklığı kurutacağım de', etki: +30, cevap: 'Çamur fışkırdı! Cin kudurdu!' },
+    ],
+    yoldas: null,
+    bagisSoz: 'Bataklık Cini çamura gömüldü ve yolu açık bıraktı.',
+  },
+  evren: {
+    ad: 'Evren', doku: 'evren',
+    can: 70, ofke: 100, esik: 0, hasar: 5, taban: 35,
+    desen: ['su', 'zehir', 'kaya'],
+    boss: true,
+    giris: 'İdil\'in derinliklerinden dev yılan-ejder Evren başını kaldırdı!',
+    tabanSoz: ' Evren hâlâ yumurtasını arıyor. Onu bulmadan dinmeyecek.',
+    konusma: [
+      { metin: 'Neden öfkeli olduğunu sor', etki: -15, cevap: 'Evren\'in sesi nehri titretti: "Kara Tümen yavrumu çaldı!"' },
+      { metin: 'Yumurtasını geri ver', etki: 'ozel', sart: 'yumurta',
+        olumlu: 'Temür mavi yumurtayı nazikçe uzattı. Evren yumurtayı sardı, gözlerinden öfke silindi.',
+        olumsuz: 'Elinde yumurta yok. Kara Tümen\'in nehir kampında olabilir...' },
+      { metin: 'Kara Tümen\'i ben de kovalıyorum de', etki: -10, cevap: 'Evren bir an durdu. "Düşmanımın düşmanı..."' },
+    ],
+    yoldas: null,
+    bagisSoz: 'Evren başını eğdi: "Karşı kıyıya seni ben taşıyacağım, kurtlu yiğit."',
+  },
+
+  // ---- KIZILKUM ----
+  albasti: {
+    ad: 'Albastı', doku: 'albasti',
+    can: 36, ofke: 80, esik: 25, hasar: 6,
+    desen: ['kum', 'golge'],
+    giris: 'Kum tepesinin ardından sarı saçlı bir Albastı belirdi!',
+    konusma: [
+      { metin: 'Demir iğneni göster', etki: -30, cevap: 'Albastı demirden korkar! Geri sindi.' },
+      { metin: 'Adını sor', etki: -15, cevap: 'Albastı şaşırdı. Yüzyıllardır kimse adını sormamıştı.' },
+      { metin: 'Saçını çek', etki: +30, cevap: 'Albastı çığlık attı, kum havaya savruldu!' },
+    ],
+    yoldas: null,
+    bagisSoz: 'Albastı kumların arasında kayboldu. Arkasında yalnızca bir iz kaldı.',
+  },
+  kumejderi: {
+    ad: 'Kum Ejderi', doku: 'kumejderi',
+    can: 38, ofke: 70, esik: 25, hasar: 6,
+    desen: ['kum', 'kokler'],
+    giris: 'Kumlar yarıldı, dev bir Kum Ejderi başını çıkardı!',
+    konusma: [
+      { metin: 'Matarandan su ver', etki: -30, cevap: 'Ejder suyu bir yudumda içti. Gözleri parladı.' },
+      { metin: 'Pullarını öv', etki: -20, cevap: 'Kum Ejderi pullarını güneşte parlattı.' },
+      { metin: 'Kumu tekmele', etki: +20, cevap: 'Ejder homurdandı, kumlar titredi!' },
+    ],
+    yoldas: { yetenek: 'kor', aciklama: 'Kum savurur, düşman bir tur göremez' },
+    bagisSoz: 'Kum Ejderi kumların altından seni takip etmeye başladı.',
+  },
+  akinci: {
+    ad: 'Kara Tümen Akıncısı', doku: 'akinci',
+    can: 36, ofke: 80, esik: 30, hasar: 6,
+    desen: ['oklar', 'kum'],
+    giris: 'Toz bulutunun içinden bir Kara Tümen akıncısı dörtnala geldi!',
+    konusma: [
+      { metin: 'Atın susuz kalmış de', etki: -25, cevap: 'Akıncı atına baktı. Hayvan gerçekten bitkindi.' },
+      { metin: 'Kara Tümen seni çölde bıraktı de', etki: -20, cevap: '"Doğru... Saruca Bey bizi susuz bıraktı."' },
+      { metin: 'Kılıcını çek', etki: +20, cevap: 'Akıncı nara attı!' },
+    ],
+    yoldas: null,
+    bagisSoz: 'Akıncı atını kuyuya doğru sürdü.',
+  },
+  bozdogan: {
+    ad: 'Bozdoğan', doku: 'bozdogan',
+    can: 30, ofke: 60, esik: 30, hasar: 5,
+    desen: ['kanat', 'kum'],
+    giris: 'Gökten keskin çığlıklı bir Bozdoğan üstüne pike yaptı!',
+    konusma: [
+      { metin: 'Eldivenini uzat', etki: -30, cevap: 'Doğan bir an tereddüt etti, sonra eldivene baktı.' },
+      { metin: 'Avcılığını öv', etki: -20, cevap: 'Bozdoğan kanatlarını gururla açtı.' },
+      { metin: 'Taş at', etki: +25, cevap: 'Doğan öfkeyle çığlık attı!' },
+    ],
+    yoldas: { yetenek: 'pence', aciklama: 'Havadan ek bir vuruş yapar' },
+    bagisSoz: 'Bozdoğan eldivenine kondu. Gözleri artık senin gözlerin.',
+  },
+  saruca: {
+    ad: 'Saruca Bey', doku: 'saruca',
+    can: 90, ofke: 100, esik: 0, hasar: 6, taban: 35,
+    desen: ['kum', 'oklar', 'zincir'],
+    boss: true,
+    giris: 'Kızılkum\'un hükümdarı Saruca Bey, altın kalkanıyla kuyunun başını tuttu!',
+    tabanSoz: ' Saruca Bey dişlerini sıktı. "Askerlerim susuz, sen de olacaksın!"',
+    konusma: [
+      { metin: 'Neden kuyuları tuttuğunu sor', etki: -15, cevap: '"Su kimdeyse çöl onundur!" diye güldü Saruca.' },
+      { metin: 'Askerlerine kervanın suyunu ver', etki: 'ozel', sart: 'kervan',
+        olumlu: 'Temür kervandan aldığı su tulumlarını Saruca\'nın susuz askerlerine dağıttı. Askerler kılıçlarını indirdi. Saruca yalnız kaldı.',
+        olumsuz: 'Elinde fazladan su yok. Kayıp develeri bulup kervana yardım etsen...' },
+      { metin: 'Karaçor seni de harcayacak', etki: -10, cevap: 'Saruca\'nın yüzünden bir gölge geçti.' },
+    ],
+    yoldas: null,
+    bagisSoz: 'Saruca Bey kalkanını kuma bıraktı: "Ergenekon\'un yolu kuzeydoğuda. Karaçor oradan geçti."',
+  },
+
+  // ---- ERGENEKON ----
+  yarasa: {
+    ad: 'Mağara Yarasası', doku: 'yarasa',
+    can: 36, ofke: 70, esik: 30, hasar: 6,
+    desen: ['yarasa'],
+    giris: 'Karanlığın içinden kızıl gözlü yarasalar sürüsü kanat çırptı!',
+    konusma: [
+      { metin: 'Meşaleyi kıs', etki: -30, cevap: 'Işık azalınca yarasalar sakinleşti.' },
+      { metin: 'Bozbörü\'yü sustur', etki: -15, cevap: 'Bozbörü sessizce yere yattı. Yarasalar duraksadı.' },
+      { metin: 'Meşaleyi salla', etki: +25, cevap: 'Yarasalar çığlık çığlığa üstüne atıldı!' },
+    ],
+    yoldas: null,
+    bagisSoz: 'Yarasalar mağaranın tavanına çekildi.',
+  },
+  demircin: {
+    ad: 'Demir Cini', doku: 'demircin',
+    can: 40, ofke: 80, esik: 25, hasar: 6,
+    desen: ['kivilcim', 'zincir'],
+    giris: 'Duvarlardaki demir damarları kıpırdadı. Bir Demir Cini şekillendi!',
+    konusma: [
+      { metin: 'Demirciliğin kutsal olduğunu söyle', etki: -25, cevap: 'Cin\'in gözlerindeki kor ılıdı.' },
+      { metin: 'Çekiç sesi çıkar', etki: -20, cevap: 'Cin ritme kulak verdi, başını salladı.' },
+      { metin: 'Pas, de', etki: +30, cevap: 'Cin\'in kıvılcımları her yere saçıldı!' },
+    ],
+    yoldas: null,
+    bagisSoz: 'Demir Cini duvara geri karıştı.',
+  },
+  odiyesi: {
+    ad: 'Od İyesi', doku: 'odiyesi',
+    can: 38, ofke: 70, esik: 25, hasar: 6,
+    desen: ['alev', 'kivilcim'],
+    giris: 'Eski bir ocağın külleri parladı. Ateşin ruhu Od İyesi uyandı!',
+    konusma: [
+      { metin: 'Ocağa bir dal at', etki: -30, cevap: 'Od İyesi sevinçle çıtırdadı.' },
+      { metin: 'Atalar ocağını selamla', etki: -25, cevap: 'Od İyesi saygıyla eğildi. Ocağın kutsallığını biliyorsun.' },
+      { metin: 'Ateşi söndür', etki: +30, cevap: 'Alevler kükredi!' },
+    ],
+    yoldas: { yetenek: 'isit', aciklama: 'Gök Öfkesi\'ni bir anda doldurur' },
+    bagisSoz: 'Od İyesi küçük bir kıvılcım oldu ve Bozbörü\'nün kürküne yerleşti.',
+  },
+  kayaiyesi: {
+    ad: 'Kaya İyesi', doku: 'kayaiyesi',
+    can: 42, ofke: 80, esik: 25, hasar: 7,
+    desen: ['kaya', 'kokler'],
+    giris: 'Yol üstündeki dev kaya ayaklandı. Kaya İyesi önünü kesti!',
+    konusma: [
+      { metin: 'Dağın yaşını sor', etki: -20, cevap: 'Kaya İyesi uzun uzun düşündü. "Binlerce kış..."' },
+      { metin: 'Yorulmuşsun, otur de', etki: -25, cevap: 'Kaya İyesi homurdanarak oturdu.' },
+      { metin: 'Kazma göster', etki: +30, cevap: 'Kaya İyesi gürledi, taşlar yuvarlandı!' },
+    ],
+    yoldas: null,
+    bagisSoz: 'Kaya İyesi kenara çekildi ve yeniden kaya oldu.',
+  },
+  bekci: {
+    ad: 'Demir Bekçi', doku: 'bekci',
+    can: 105, ofke: 100, esik: 0, hasar: 7, taban: 35,
+    desen: ['kivilcim', 'zincir', 'kaya'],
+    boss: true,
+    giris: 'Demir dağın kapısında kor gözlü Demir Bekçi uyandı!',
+    tabanSoz: ' Bekçi gürledi: "Ancak atalardan bir işaret beni durdurur!"',
+    konusma: [
+      { metin: 'Kimi beklediğini sor', etki: -15, cevap: '"Atalarımı. Bin yıldır bu kapıyı bekliyorum."' },
+      { metin: 'Altay Ata\'nın tamgasını göster', etki: 'ozel', sart: 'tamga',
+        olumlu: 'Temür tamgayı kaldırdı. Bekçi\'nin kor gözleri maviye döndü: "Atalardan biri... Sonunda geldin."',
+        olumsuz: 'Elinde atalardan bir işaret yok. Mağaranın derinliklerinde bir şey olmalı...' },
+      { metin: 'Bozbörü\'yü göster', etki: -10, cevap: 'Bekçi kurda uzun uzun baktı. "Bir kurt... yol gösteren bir kurt..."' },
+    ],
+    yoldas: null,
+    bagisSoz: 'Demir Bekçi diz çöktü: "Körükleri yak, dağı erit. Atalarının yolu açılsın."',
+  },
 };
 
 export const YOLDAS_ADI = {
   alkarisi: 'Alkarısı', karakus: 'Karakuş', iye: 'Orman İyesi', tepegoz: 'Tepegöz',
-  tulpar: 'Tulpar', sahmeran: 'Şahmeran', yelbegen: 'Yelbegen',
+  suiyesi: 'Su İyesi', akturna: 'Ak Turna',
+  tulpar: 'Tulpar', sahmeran: 'Şahmeran',
+  kumejderi: 'Kum Ejderi', bozdogan: 'Bozdoğan',
+  odiyesi: 'Od İyesi', yelbegen: 'Yelbegen',
 };
 export const TUM_YOLDASLAR = Object.keys(YOLDAS_ADI);

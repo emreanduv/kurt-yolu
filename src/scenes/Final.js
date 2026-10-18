@@ -34,8 +34,8 @@ export class Final extends Phaser.Scene {
     this.add.image(150, 470, 'b_temur').setOrigin(0.5, 1).setScale(0.6);
     this.add.image(100, 470, 'b_temur').setOrigin(0.5, 1).setScale(0.6).setTint(0x8fb4e0);
     if (gizli) {
-      ['tulpar', 'karakus', 'alkarisi', 'iye', 'tepegoz', 'sahmeran', 'yelbegen'].forEach((t, i) => {
-        this.add.image(30 + i * 50, 540, t).setOrigin(0.5, 1).setScale(0.9);
+      TUM_YOLDASLAR.forEach((t, i) => {
+        this.add.image(32 + (i % 6) * 59, i < 6 ? 520 : 580, t).setOrigin(0.5, 1).setScale(0.8);
       });
     }
     this.tweens.add({ targets: kurt, y: 466, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });

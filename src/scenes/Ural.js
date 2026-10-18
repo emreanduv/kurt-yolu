@@ -117,7 +117,7 @@ export class Ural extends HaritaTemel {
     }
     this.kar = [];
     for (let i = 0; i < 40; i++) {
-      const k = this.add.rectangle(Math.random() * 360, Math.random() * 640 + 900, 2, 2, 0xffffff, 0.9).setDepth(800);
+      const k = this.add.rectangle(Math.random() * 360, Math.random() * 640 + 900, 2, 2, 0xffffff, 0.9).setDepth(7000);
       k.v = 30 + Math.random() * 40; k.f = Math.random() * 3000; this.kar.push(k);
     }
   }

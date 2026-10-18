@@ -23,6 +23,7 @@ export class Savas extends Phaser.Scene {
     this.kullanilan = new Set();
     this.zehir = 0;
     this.asamaUyari = false;
+    this.kisa = false;
     this.genis = false;
     this.durum = 'mesaj';
   }
@@ -68,7 +69,7 @@ export class Savas extends Phaser.Scene {
 
   arkaPlan() {
     const g = this.add.graphics();
-    const renkler = { Orman: [0x1e3318, 0x0e1a0c], Ural: [0x5d7a94, 0x1c2a3a], Altay: [0x2c2440, 0x0d0b14] };
+    const renkler = { Orman: [0x1e3318, 0x0e1a0c], Idil: [0x2f5f6e, 0x0e2229], Ural: [0x5d7a94, 0x1c2a3a], Kizilkum: [0xb87a3a, 0x3a2410], Ergenekon: [0x2a2420, 0x0a0806], Altay: [0x2c2440, 0x0d0b14] };
     const [ust, alt] = renkler[this.donus] || [0x2a1d10, 0x120d08];
     const dilim = (640 + 2 * OFS) / 20;
     for (let i = 0; i < 20; i++) {
@@ -220,7 +221,10 @@ export class Savas extends Phaser.Scene {
     const d = D();
     if (sart === 'sifaliOt') return !!d.bayrak.sifaliOt;
     if (sart === 'kemer') return !!d.bayrak.kemer;
-    if (sart === 'tore5') return d.tore >= 5;
+    if (sart === 'tore10') return d.tore >= 10;
+    if (sart === 'yumurta') return !!d.bayrak.yumurta;
+    if (sart === 'kervan') return !!d.bayrak.kervan;
+    if (sart === 'tamga') return !!d.bayrak.tamga;
     return false;
   }
 
@@ -261,6 +265,10 @@ export class Savas extends Phaser.Scene {
     if (yetenek === 'uyut') { this.uyku = true; return this.mesaj(`${ad} bir ninni mırıldandı. ${this.y.ad} uyuklamaya başladı!`, () => this.dusmanTuru()); }
     if (yetenek === 'pence') { this.vurGoster(6); return this.mesaj(`${ad} gökten pençeleriyle daldı! (6 hasar)`, () => this.sonrasi()); }
     if (yetenek === 'sifa') { this.iyiles(10); return this.mesaj(`${ad} yapraklarını savurdu. Can +10`, () => this.dusmanTuru()); }
+    if (yetenek === 'arin') { this.iyiles(12); return this.mesaj(`${ad} serin suyuyla yaralarını yıkadı. Can +12`, () => this.dusmanTuru()); }
+    if (yetenek === 'hiz') { this.kisa = true; return this.mesaj(`${ad} gökte süzüldü, düşmanın dikkatini dağıttı!`, () => this.dusmanTuru()); }
+    if (yetenek === 'kor') { this.uyku = true; return this.mesaj(`${ad} kum savurdu! ${this.y.ad} bir tur göremeyecek.`, () => this.dusmanTuru()); }
+    if (yetenek === 'isit') { this.gok = 100; this.guncelle(); return this.mesaj(`${ad} Bozbörü\'nün kürkünde alevlendi. GÖK ÖFKESİ hazır!`, () => this.dusmanTuru()); }
     if (yetenek === 'genis') { this.genis = true; return this.mesaj(`${ad} kanatlarını açtı. Kaçmak için daha çok yerin var!`, () => this.dusmanTuru()); }
     if (yetenek === 'zehir') { this.zehir = 3; return this.mesaj(`${ad}\'ın yılanları ${this.y.ad}\'ı soktu. Üç tur zehirlenecek!`, () => this.dusmanTuru()); }
     if (yetenek === 'alev') { this.vurGoster(Math.round(12 * (D().guc || 1))); return this.mesaj(`${ad} iki başından birden ateş püskürdü!`, () => this.sonrasi()); }
@@ -292,9 +300,10 @@ export class Savas extends Phaser.Scene {
       this.vurGoster(Math.round(4 * (D().guc || 1)), false);
       if (this.dCan <= 0) return this.mesaj(`Zehir etkisini gösterdi!`, () => this.zafer('kilic'));
     }
-    if (this.uyku) { this.uyku = false; return this.mesaj(`${this.y.ad} uyuyor... Saldıramadı.`, () => this.sira()); }
+    if (this.uyku) { this.uyku = false; return this.mesaj(`${this.y.ad} şaşkın... Saldıramadı.`, () => this.sira()); }
     const sakin = this.ofke <= this.y.esik;
-    const sure = sakin ? 2200 : (this.y.boss ? 4600 : 4000);
+    let sure = sakin ? 2200 : (this.y.boss ? 4600 : 4000);
+    if (this.kisa) { this.kisa = false; sure = Math.round(sure / 2); }
     this.kac(sure, sakin);
   }
 
@@ -340,7 +349,7 @@ export class Savas extends Phaser.Scene {
     this.time.delayedCall(sure, () => this.kacBitti());
   }
 
-  aralik(d) { return { oklar: 420, yapraklar: 240, kanat: 560, kokler: 620, kaya: 480, goz: 1000, kar: 200, zehir: 650, alev: 520, golge: 1100, zincir: 1400 }[d] || 500; }
+  aralik(d) { return { oklar: 420, yapraklar: 240, kanat: 560, kokler: 620, kaya: 480, goz: 1000, kar: 200, zehir: 650, alev: 520, golge: 1100, zincir: 1400, su: 300, kum: 160, yarasa: 600, kivilcim: 900 }[d] || 500; }
 
   uret(d) {
     const a = this.alan;
@@ -393,6 +402,29 @@ export class Savas extends Phaser.Scene {
       if (ust > 0) c.add(this.add.rectangle(0, a.y, 8, ust, 0x8d8d86).setOrigin(0.5, 0).setStrokeStyle(1, 0xc8c8d0));
       if (alt > 0) c.add(this.add.rectangle(0, bosluk + 26, 8, alt, 0x8d8d86).setOrigin(0.5, 0).setStrokeStyle(1, 0xc8c8d0));
       ekle(c, sol ? 95 : -95, 0, 0, { zincir: true, bosluk });
+    } else if (d === 'su') {
+      ekle(this.add.circle(Phaser.Math.Between(a.x, a.right), a.bottom + 10, Phaser.Math.Between(4, 7), 0x7fb8e0).setStrokeStyle(1, 0xdff2ff),
+        0, -Phaser.Math.Between(90, 140), 6, { sinus: null, salin: Math.random() * 6 });
+    } else if (d === 'kum') {
+      const y = Phaser.Math.Between(a.y - 20, a.bottom);
+      ekle(this.add.rectangle(a.x - 10, y, 8, 3, 0xd9b36a), 230, Phaser.Math.Between(20, 60), 4);
+    } else if (d === 'yarasa') {
+      const sol = Math.random() < 0.5;
+      const taban = Phaser.Math.Between(a.y + 15, a.bottom - 15);
+      ekle(this.add.image(sol ? a.x - 14 : a.right + 14, taban, 'yarasa').setScale(0.6), sol ? 140 : -140, 0, 8,
+        { sinus: { taban, genlik: 30, hiz: 10, t: 0 } });
+    } else if (d === 'kivilcim') {
+      const mx = Phaser.Math.Between(a.x + 30, a.right - 30), my = Phaser.Math.Between(a.y + 20, a.bottom - 20);
+      const uyari = this.add.circle(mx, my, 6, 0xff9a3a, 0.8);
+      this.kacKatmani.add(uyari);
+      this.time.delayedCall(450, () => {
+        uyari.destroy();
+        if (this.durum !== 'kac') return;
+        for (let i = 0; i < 8; i++) {
+          const aci = (i / 8) * Math.PI * 2;
+          ekle(this.add.circle(mx, my, 4, 0xff9a3a), Math.cos(aci) * 150, Math.sin(aci) * 150, 5);
+        }
+      });
     } else if (d === 'goz') {
       const y = Phaser.Math.Clamp(this.kalp.y, a.y + 10, a.bottom - 10);
       const uyari = this.add.rectangle(W / 2, y, a.width, 2, 0xe04a3a, 0.9);
@@ -427,7 +459,7 @@ export class Savas extends Phaser.Scene {
       }
       if (m.salin !== undefined) { m.salin += sn * 4; m.img.x += Math.sin(m.salin) * 1.2; m.img.rotation += sn * 3; }
       if (m.omur !== undefined) { m.omur -= dt; if (m.kok && m.img.y < this.alan.bottom - 10) m.vy = 0; if (m.omur <= 0) { m.olu = true; m.img.destroy(); continue; } }
-      if (m.img.y > this.alan.bottom + 60 || m.img.x < this.alan.x - 60 || m.img.x > this.alan.right + 60) { m.olu = true; m.img.destroy(); continue; }
+      if (m.img.y > this.alan.bottom + 60 || (!m.zincir && m.img.y < this.alan.y - 80) || m.img.x < this.alan.x - 60 || m.img.x > this.alan.right + 60) { m.olu = true; m.img.destroy(); continue; }
       if (this.dokunulmaz > 0) continue;
       let vurdu;
       if (m.isin) vurdu = Math.abs(this.kalp.y - m.img.y) < 10;
@@ -488,8 +520,8 @@ export class Savas extends Phaser.Scene {
     kaydet();
     this.guncelle();
     let sonraki = this.donus, veri;
-    if (this.tur === 'tepegoz') { sonraki = 'BolumSonu'; veri = { bolum: 1 }; }
-    else if (this.tur === 'bahadir') { sonraki = 'BolumSonu'; veri = { bolum: 2 }; }
+    const bolumBoss = { tepegoz: 1, evren: 2, bahadir: 3, saruca: 4, bekci: 5 };
+    if (bolumBoss[this.tur]) { sonraki = 'BolumSonu'; veri = { bolum: bolumBoss[this.tur] }; }
     else if (this.tur === 'karacor') { sonraki = 'Final'; }
     this.mesaj(metin, () => this.cik(sonraki, veri));
   }

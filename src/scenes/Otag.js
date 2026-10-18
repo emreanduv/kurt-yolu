@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { HaritaTemel } from './HaritaTemel.js';
 import { D, kaydet } from '../state.js';
-import { GIRIS, ALTAY_ATA_ILK, ALTAY_ATA_SONRA, KOYLULER } from '../data/diyaloglar.js';
+import { GIRIS, ALTAY_ATA_ILK, ALTAY_ATA_SONRA, KOYLULER, ATLAR_BULUNDU } from '../data/diyaloglar.js';
 import { W, H, yazi } from '../theme.js';
 
 const GW = 480, GH = 1000;
@@ -33,6 +33,12 @@ export class Otag extends HaritaTemel {
     this.kisi(this.add.image(400, 720, 'temur').setOrigin(0.5, 1).setTint(0xa0c0a0).setDepth(720), KOYLULER.coban);
     this.kisi(this.add.image(330, 860, 'temur').setOrigin(0.5, 1).setScale(0.75).setTint(0xffd0e0).setDepth(860), KOYLULER.cocuk);
 
+    // Yan görev: çobanın kaçan atları
+    this.toplama('atlar', 'Kaçan atlar', [[440, 900, 'at'], [40, 520, 'at'], [450, 250, 'at']], () => {
+      D().kimiz += 2; kaydet(); this.guncelleArayuz();
+      this.diyalog.goster(ATLAR_BULUNDU);
+    });
+
     // Kuzey kapısında pusuya yatmış öncü (öğretici dövüş)
     if (!D().yenilenler.includes('otag_oncu')) {
       const oncu = this.add.image(240, 150, 'oncu').setOrigin(0.5, 1).setDepth(150);
@@ -56,7 +62,7 @@ export class Otag extends HaritaTemel {
     });
 
     if (!D().bayrak.giris) {
-      const karanlik = this.add.rectangle(0, 0, W, H, 0x000000, 0.75).setOrigin(0).setScrollFactor(0).setDepth(950);
+      const karanlik = this.add.rectangle(0, 0, W, H, 0x000000, 0.75).setOrigin(0).setScrollFactor(0).setDepth(8500);
       this.diyalog.goster(GIRIS, () => {
         D().bayrak.giris = true; kaydet();
         this.tweens.add({ targets: karanlik, alpha: 0, duration: 700, onComplete: () => karanlik.destroy() });

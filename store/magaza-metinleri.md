@@ -24,7 +24,7 @@ Bir kurt, bir yiğit, bir destan
 **Uzun açıklama**
 Altınorda diyarı bir kış gecesi Kara Tümen'in baskınına uğradı. Genç Temür'ün ağabeyi Ural kaçırıldı. Ertesi sabah Temür, karda yaralı bir kurt yavrusu buldu. Altay Ata ona Bozbörü adını verdi ve dedi ki: "Her kılıç bir kapı kapar, her merhamet bir kapı açar."
 
-Temür ile Bozbörü'nün yolculuğu Kayın Ormanı'ndan Ural Dağları'na, oradan Altay'ın zirvesine uzanıyor. Yol boyunca Türk mitolojisinin yaratıklarıyla karşılaşacaksın: Alkarısı, Karakuş, Tepegöz, Tulpar, Şahmeran, Yelbegen ve Erlik'in gölgeleri.
+Temür ile Bozbörü'nün yolculuğu Kayın Ormanı'ndan İdil Kıyısı'na, Ural Dağları'ndan Kızılkum çölüne, Ergenekon'un demir dağından Altay'ın zirvesine uzanıyor. Yol boyunca Türk mitolojisinin yaratıklarıyla karşılaşacaksın: Alkarısı, Tepegöz, Evren, Tulpar, Şahmeran, Albastı, Yelbegen ve Erlik'in gölgeleri.
 
 Her dövüşte seçim senin:
 • VUR: Doğru anda dokun, kritik vuruşu indir.
@@ -33,11 +33,13 @@ Her dövüşte seçim senin:
 • Düşmanın saldırısında Bozbörü'yü parmağınla sürükle, oklardan, alevlerden ve gölgelerden kaç.
 • Gök Öfkesi dolduğunda Bozbörü ile birlikte efsanevi bir saldırı yap.
 
-Bozbörü yolculuk boyunca büyür: yavru bir kurttan, sırtına binilen dev bir boz kurda, sonunda efsanevi Akbörü'ye dönüşür.
+Bozbörü yolculuk boyunca büyür: yavru bir kurttan, sırtına binilen dev bir boz kurda, sonunda efsanevi Akbörü'ye dönüşür. Ergenekon'un karanlığında yolu onun gözleri gösterir.
 
-• 3 bölüm: Kayın Ormanı, Ural Dağları, Altay
-• 14 düşman ve 3 boss: Tepegöz, Demir Bahadır, Karaçor Han
-• 7 yoldaş, her birinin kendi yeteneği
+• 6 bölüm: Kayın Ormanı, İdil Kıyısı, Ural Dağları, Kızılkum, Ergenekon, Altay
+• 23 düşman ve 6 boss: Tepegöz, Evren, Demir Bahadır, Saruca Bey, Demir Bekçi, Karaçor Han
+• 12 yoldaş, her birinin kendi yeteneği
+• Yan görevler, salla nehir geçişi, susuz çöl ve karanlık mağara
+• Yaklaşık 3 saatlik macera
 • Seçimlerine göre değişen 3 son, biri gizli
 • Piksel sanat, tamamen Türkçe
 • Reklam yok, internet gerekmez, veri toplanmaz
@@ -58,12 +60,14 @@ A boy, a wolf, an epic
 **Full description**
 One winter night the land of Altınorda was raided by the Black Horde, and young Temür's brother Ural was taken. The next morning Temür found a wounded wolf cub in the snow. The wise Altay Ata named it Bozbörü and told him: "Every sword closes a door, every mercy opens one."
 
-Travel with Temür and Bozbörü from the Beech Forest to the Ural Mountains and up to the peak of the Altai, meeting creatures from Turkic mythology along the way.
+Travel with Temür and Bozbörü across the Volga, the Ural Mountains, the Red Sand desert and the iron mountain of Ergenekon up to the peak of the Altai, meeting creatures from Turkic mythology along the way.
 
 In every battle the choice is yours: strike with perfect timing, calm your foe with words, or spare them once their rage is gone. Some creatures you spare will join you. Drag Bozbörü to dodge arrows, fire and shadows, and unleash Sky Fury together when the gauge is full.
 
-• 3 chapters, 14 enemies and 3 bosses
-• 7 companions with unique skills
+• 6 chapters, 23 enemies and 6 bosses
+• 12 companions with unique skills
+• Side quests, river crossings, a thirsty desert and a pitch-dark cave
+• About 3 hours of adventure
 • 3 endings shaped by your choices, one of them secret
 • Pixel art, Turkish language
 • No ads, works offline, no data collected

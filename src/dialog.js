@@ -6,7 +6,7 @@ export class Diyalog {
     this.scene = scene;
     this.acik = false;
     const kh = 150;
-    this.kap = scene.add.container(0, H - kh - 12).setDepth(1000).setScrollFactor(0).setVisible(false);
+    this.kap = scene.add.container(0, H - kh - 12).setDepth(10000).setScrollFactor(0).setVisible(false);
     const g = scene.add.graphics();
     g.fillStyle(0x1a110a, 0.94).fillRoundedRect(10, 0, W - 20, kh, 10);
     g.lineStyle(2, RENK.altin, 1).strokeRoundedRect(10, 0, W - 20, kh, 10);
@@ -17,7 +17,7 @@ export class Diyalog {
     scene.tweens.add({ targets: this.ok, alpha: 0.2, duration: 500, yoyo: true, repeat: -1 });
 
     // Tüm ekranı kaplayan dokunma alanı
-    this.alan = scene.add.zone(0, 0, W, H).setOrigin(0).setScrollFactor(0).setDepth(999).setInteractive();
+    this.alan = scene.add.zone(0, 0, W, H).setOrigin(0).setScrollFactor(0).setDepth(9999).setInteractive();
     this.alan.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); this.ilerle(); });
     this.alan.disableInteractive();
   }

@@ -43,17 +43,23 @@ src/
     Orman.js         Kayın Ormanı (3 yaratık, şifalı ot, Tepegöz)
     Savas.js         dövüş: VUR / BAĞIŞLA / TÖREYLE KONUŞ / EŞYA, kaçma mini oyunu, Gök Öfkesi
     BolumSonu.js     bölüm sonları, ödüller ve sonraki bölgeye geçiş
-    Ural.js          2. bölüm: Ural Dağları
-    Altay.js         3. bölüm: Altay ve Karaçor
+    Idil.js          2. bölüm: İdil Kıyısı
+    Ural.js          3. bölüm: Ural Dağları
+    Kizilkum.js      4. bölüm: Kızılkum
+    Ergenekon.js     5. bölüm: Ergenekon
+    Altay.js         6. bölüm: Altay ve Karaçor
     Final.js         sonlar ve jenerik
 ```
 
 ## Bölümler
 
-1. **Kayın Ormanı** — Altınorda otağı, Altay Ata, Alkarısı, Karakuş, Orman İyesi, boss Tepegöz
-2. **Ural Dağları** — kurt sırtında buz yarıkları, Tulpar, Şahmeran, Kar İyesi, boss Demir Bahadır
-3. **Altay** — kutsal pınar ve Akbörü, Yelbegen, Erlik gölgeleri, final Karaçor Han
-4. **Sonlar** — Töre, Kılıç ve gizli Kılavuz sonu (7 yoldaşın hepsi)
+1. **Kayın Ormanı** — Altınorda otağı, kaçan atlar görevi, Alkarısı, Karakuş, Orman İyesi, boss Tepegöz
+2. **İdil Kıyısı** — salla nehir geçişi, balıkçının ağları, Evren'in yumurtası, boss Evren
+3. **Ural Dağları** — kurt sırtında buz yarıkları, Tulpar, Şahmeran, Kar İyesi, boss Demir Bahadır
+4. **Kızılkum** — susuzluk ve kuyular, kayıp develer, Albastı, Kum Ejderi, boss Saruca Bey
+5. **Ergenekon** — karanlık mağara, körük parçaları, Altay Ata'nın tamgası, boss Demir Bekçi
+6. **Altay** — kutsal pınar ve Akbörü, Yelbegen, Erlik gölgeleri, final Karaçor Han
+- **Sonlar** — Töre (Karaçor'u bağışla, en az 10 bağış), Kılıç ve gizli Kılavuz sonu (12 yoldaşın hepsi)
 
 ## Mağaza
 
@@ -71,7 +77,7 @@ src/
 - [x] Bozbörü'nün iz sürmesi ve gizli şifalı ot
 - [x] Tepegöz boss'u (iki aşamalı; şifalı otla bağışlanabilir)
 - [x] Bozbörü'nün boz kurda dönüşmesi ve bölüm özeti
-- [x] 2. bölüm Ural Dağları, 3. bölüm Altay, üç son ve jenerik
+- [x] 6 bölüm, 29 yaratık, 12 yoldaş, yan görevler, üç son ve jenerik
 - [x] Uygulama ikonu, açılış ekranı, mağaza görselleri
 - [x] iOS/Android projeleri ve GitHub derleme akışları
 - [ ] Müzik ve ses efektleri (1.1)

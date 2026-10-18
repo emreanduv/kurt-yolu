@@ -1,7 +1,7 @@
 # Kurt Yolu — Yayın durumu (18 Ekim 2026)
 
 ## Hazır olanlar
-- Oyun: 3 bölüm (Kayın Ormanı, Ural Dağları, Altay), 14 düşman, 3 boss, 7 yoldaş, 3 son
+- Oyun: 6 bölüm (Kayın Ormanı, İdil Kıyısı, Ural Dağları, Kızılkum, Ergenekon, Altay), 23 düşman, 6 boss, 12 yoldaş, 4 yan görev, 3 son (~3 saat)
 - Paket kimliği: `com.anduv.kurtyolu` (iOS ve Android)
 - İkon, açılış ekranı, Play öne çıkan görsel: `assets/` (yeniden üretmek: `npm run gorseller && npm run ikonlar`)
 - Ekran görüntüleri: `store/screenshots/` (Android), `store/screenshots-ios/` (iPhone 6.9", iPad 13")

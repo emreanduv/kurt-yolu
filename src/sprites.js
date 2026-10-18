@@ -38,6 +38,14 @@ const P = {
   j: '#6a4a9a',
   l: '#c9a24a', // tunç
   L: '#8a6a2a',
+  d: '#d9b36a', // kum
+  D: '#b8893e',
+  B: '#3f7fb5', // su
+  C: '#7fb8e0',
+  E: '#a0703a', // deve
+  M: '#5a5f66', // demir
+  N: '#9aa0a8',
+  O: '#ff9a3a', // kor
 };
 
 const TEMUR = [
@@ -350,6 +358,317 @@ const KEMER = [
   '..llll..',
 ];
 
+
+const KAYIKCI = [
+  '....kkkk....',
+  '...kxXXxk...',
+  '..kxXXXXxk..',
+  '...kssssk...',
+  '...kueuek...',
+  '....kssk....',
+  '..kkxBBxkk..',
+  '.ksxBBBBxsk.',
+  '.ksxuuuuxskT',
+  '..kxBBBBxkT.',
+  '..kxxBBxxT..',
+  '...kxxxxT...',
+  '...kx..Tk...',
+  '...kx.T.k...',
+  '..kxxT.xxk..',
+  '............',
+];
+
+const SUIYESI = [
+  '...kCCCCk...',
+  '..kCBBBBCk..',
+  '.kCBssssBCk.',
+  '.kBseBBesBk.',
+  '.kBssBBssBk.',
+  '..kBssssBk..',
+  '.kCBBBBBBCk.',
+  'kCBBCBBCBBCk',
+  'kB.BBCCBB.Bk',
+  '.k.BBBBBB.k.',
+  '...CBBBBC...',
+  '..CBBCCBBC..',
+  '.CBC....CBC.',
+  'C..........C',
+];
+
+const AKTURNA = [
+  '.......kk.....',
+  '......kuuk....',
+  '......kwek....',
+  '......kwwkzz..',
+  '.......kwk....',
+  '.......kwk....',
+  '..kkkk.kwk....',
+  '.kwwwwkwwwk...',
+  'kwwwwwwwwwwk..',
+  '.kkwwwwwwwkk..',
+  '....kwwwwk....',
+  '.....kkkk.....',
+  '......k.k.....',
+  '......z.z.....',
+  '.....zz.zz....',
+];
+
+const BATAKCIN = [
+  '....oooo....',
+  '..ooVVVVoo..',
+  '.oVVoVVoVVo.',
+  'oVVUVVVVUVVo',
+  'oVVVVVVVVVVo',
+  'oVVVkkkkVVVo',
+  '.oVVVVVVVVo.',
+  '..oVVVVVVo..',
+  '.ovoVVVVovo.',
+  'ov.ovVVvo.vo',
+  'o..ov..vo..o',
+  '...o....o...',
+];
+
+const EVREN = [
+  '...........kkkk....',
+  '..........kBBBBk...',
+  '.........kBCUBBBk..',
+  '.........kBBBBBzzk.',
+  '..........kBBBBkk..',
+  '...kkk....kBBBk....',
+  '..kBBBk...kBBBk....',
+  '.kBCCBBk.kBBBk.....',
+  'kBCBBBBBkBBBBk.....',
+  'kBBk.kBBBBBBk......',
+  'kBk...kBBBBk.......',
+  '.k....kBBBk..kkk...',
+  '......kBBBBkkBBBk..',
+  '.......kBBBBBBCBk..',
+  '........kBBBBBBk...',
+  '.........kkkkkk....',
+];
+
+const ALBASTI = [
+  '...kddddk...',
+  '..kddddddk..',
+  '.kddsssddk..',
+  '.kdsUssUsdk.',
+  '.kddssssdk..',
+  '..kddsudk...',
+  '.kpkddddkpk.',
+  'kp.kPPPPk.pk',
+  'ks.kPPPPk.sk',
+  '...kPPPPk...',
+  '..kPPPPPPk..',
+  '.kPPk..kPPk.',
+  '.kk......kk.',
+];
+
+const KUMEJDERI = [
+  '............kkk...',
+  '...........kdDdk..',
+  '..........kdUddzk.',
+  '.kk.......kddddk..',
+  'kdDk.....kdddk....',
+  'kddk....kdDdk.....',
+  '.kddk..kdDdk......',
+  '..kddkkdDdk.......',
+  '...kdddDdk........',
+  '....kddddk........',
+  '...kddkkddk.......',
+  '..kDdk..kddk......',
+  '..kkk....kkk......',
+];
+
+const AKINCI = [
+  '....kkkk....',
+  '...kxXXxk...',
+  '..kxXqqXxk..',
+  '...kssssk...',
+  '...kueuek...',
+  '....kssk..q.',
+  '..kkdDDdkkq.',
+  '.ksdDDDDdsq.',
+  '.ksduuuudsk.',
+  '..kdDDDDdk..',
+  '..kddDDddk..',
+  '...kbbbbk...',
+  '...kb..bk...',
+  '...kb..bk...',
+  '..kcc..cck..',
+  '............',
+];
+
+const BOZDOGAN = [
+  'k............k',
+  'kTk........kTk',
+  '.kTk.kkkk.kTk.',
+  '..kTkkTTTkkTk.',
+  '...kTTTeTTTk..',
+  '....kTTzzTk...',
+  '.....kTTTk....',
+  '......kTk.....',
+  '......kzk.....',
+  '.....kz.zk....',
+];
+
+const SARUCA = [
+  '.....kkkkkk.....',
+  '....kdzzzzdk....',
+  '...kdzlllldzk...',
+  '....kssssssk....',
+  '....ksuesuek....',
+  '....kssbbssk....',
+  '..kkkdDDDDdkkk..',
+  '.kqddDDDDDDddqk.',
+  'kqqdDDlllDDDdqqk',
+  'kqqdDDDDDDDDdqqk',
+  '.kkddDDllDDddkk.',
+  '...kddDDDDddk...',
+  '...kbbk..kbbk...',
+  '...kbbk..kbbk...',
+  '..kcccc..cccck..',
+];
+
+const YARASA = [
+  'k.....kk.....k',
+  'ak...kaak...ka',
+  'aak.kaUUak.kaa',
+  'aaakaaaaaakaaa',
+  '.aaaaAAAAaaaa.',
+  '..aa.aAAa.aa..',
+  '......aa......',
+];
+
+const DEMIRCIN = [
+  '....kkkk....',
+  '...kMNNMk...',
+  '..kMNOONMk..',
+  '..kMOMMOMk..',
+  '..kMMMMMMk..',
+  '...kMkkMk...',
+  '.kkMMMMMMkk.',
+  'kNMMNMMNMMNk',
+  'kM.MMMMMM.Mk',
+  'kN.MNNNNM.Nk',
+  '...MMMMMM...',
+  '..kMMk.kMMk.',
+  '..kNNk.kNNk.',
+];
+
+const ODIYESI = [
+  '.....f......',
+  '....fFf.....',
+  '...fFOFf....',
+  '..fFOOOFf...',
+  '..fFOeOeFf..',
+  '.fFOOOOOOFf.',
+  '.fFOOkkOOFf.',
+  'fFOOOOOOOOFf',
+  'fFFOOOOOOFFf',
+  '.fFFOOOOFFf.',
+  '..ffFFFFff..',
+  '....ffff....',
+];
+
+const KAYAIYESI = [
+  '...kkkkkk...',
+  '..kNMMMMNk..',
+  '.kNMMMMMMNk.',
+  '.kMUMMMMUMk.',
+  '.kMMMMMMMMk.',
+  '.kMMkkkkMMk.',
+  'kNMMMMMMMMNk',
+  'kMMNMMMMNMMk',
+  'kMMMMMMMMMMk',
+  '.kMMMkkMMMk.',
+  '.kMMk..kMMk.',
+  '.kkk....kkk.',
+];
+
+const BEKCI = [
+  '......kkkkkkk......',
+  '.....kMNNNNNMk.....',
+  '....kMNOOOOONMk....',
+  '....kMNOkkkONMk....',
+  '....kMMMMMMMMMk....',
+  '...kkkMMMMMMMkkk...',
+  '..kNMMMMMMMMMMMNk..',
+  '.kNMMMNNNNNNNMMMNk.',
+  'kNMMk.kMMOMMk.kMMNk',
+  'kMMMk.kMOOOMk.kMMMk',
+  'kNNk..kMMOMMk..kNNk',
+  '.kk...kMMMMMk...kk.',
+  '......kMMkMMk......',
+  '.....kMMk.kMMk.....',
+  '.....kNNk.kNNk.....',
+  '....kkkkk.kkkkk....',
+];
+
+const AT = [
+  '..........kk..',
+  '.........kEEk.',
+  '........kEEeEk',
+  '........kEEEEn',
+  '.kk....kEEEk..',
+  'kEEkkkkEEEk...',
+  'kEEEEEEEEEk...',
+  '.kEEEEEEEEk...',
+  '.kEk.kEk.kEk..',
+  '.kEk.kEk.kEk..',
+  '.kkk.kkk.kkk..',
+];
+
+const DEVE = [
+  '............kk.',
+  '...kk.kk...kEEk',
+  '..kEEkEEk..kEek',
+  '.kEEEEEEEk.kEk.',
+  'kEEEEEEEEEkEEk.',
+  'kEEEEEEEEEEEk..',
+  '.kEEEEEEEEEk...',
+  '..kEk.kEk.kEk..',
+  '..kEk.kEk.kEk..',
+  '..kkk.kkk.kkk..',
+];
+
+const AG = [
+  'TkTkTkTk',
+  'k.k.k.kk',
+  'TkTkTkTk',
+  'k.k.k.kk',
+  'TkTkTkTk',
+];
+
+const YUMURTA = [
+  '..kkkk..',
+  '.kCBBCk.',
+  'kCBCBBBk',
+  'kBBBCBBk',
+  'kBCBBBCk',
+  '.kBBBBk.',
+  '..kkkk..',
+];
+
+const KORUK = [
+  '..kkk...',
+  '.kTTTk..',
+  'kTTTTTkM',
+  'kTTlTTkM',
+  'kTTTTTkM',
+  '.kTTTk..',
+  '..kkk...',
+];
+
+const TAMGA = [
+  '.kkkkk.',
+  'kzlllzk',
+  'klzlzlk',
+  'kllzllk',
+  'klzlzlk',
+  'kzlllzk',
+  '.kkkkk.',
+];
+
 function piksel(scene, anahtar, harita, olcek) {
   const h = harita.length, w = harita[0].length;
   const tex = scene.textures.createCanvas(anahtar, w * olcek, h * olcek);
@@ -385,11 +704,15 @@ export function dokulariUret(scene) {
   piksel(scene, 'b_yavru', YAVRU, 6);
   piksel(scene, 'b_temur', TEMUR, 6);
   for (const [ad, harita] of Object.entries({ okcu: OKCU, kariyesi: KARIYESI, tulpar: TULPAR, sahmeran: SAHMERAN,
-    bahadir: BAHADIR, yelbegen: YELBEGEN, golge: GOLGE, muhafiz: MUHAFIZ, karacor: KARACOR })) {
+    bahadir: BAHADIR, yelbegen: YELBEGEN, golge: GOLGE, muhafiz: MUHAFIZ, karacor: KARACOR,
+    kayikci: KAYIKCI, suiyesi: SUIYESI, akturna: AKTURNA, batakcin: BATAKCIN, evren: EVREN,
+    albasti: ALBASTI, kumejderi: KUMEJDERI, akinci: AKINCI, bozdogan: BOZDOGAN, saruca: SARUCA,
+    yarasa: YARASA, demircin: DEMIRCIN, odiyesi: ODIYESI, kayaiyesi: KAYAIYESI, bekci: BEKCI })) {
     piksel(scene, ad, harita, 3);
     piksel(scene, 'b_' + ad, harita, harita[0].length > 14 ? 6 : 7);
   }
   piksel(scene, 'kemer', KEMER, 3);
+  for (const [ad, h] of Object.entries({ at: AT, deve: DEVE, ag: AG, yumurta: YUMURTA, koruk: KORUK, tamga: TAMGA })) piksel(scene, ad, h, 3);
   // Kaçma alanındaki küçük kurt başı (oyuncunun "kalbi")
   piksel(scene, 'kalp', YAVRU.slice(1, 8).map((s) => s), 2);
 }

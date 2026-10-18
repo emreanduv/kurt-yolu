@@ -5,13 +5,17 @@ import { Diyalog } from '../dialog.js';
 import {
   BUYUME, BOLUM_SONU_TORE, BOLUM_SONU_KILIC,
   BOLUM2_SONU_TORE, BOLUM2_SONU_KILIC, RUYA_ALTAY_ATA,
+  BOLUM_IDIL_TORE, BOLUM_IDIL_KILIC, BOLUM_KUM_TORE, BOLUM_KUM_KILIC, ERITME,
 } from '../data/diyaloglar.js';
 import { YOLDAS_ADI } from '../data/yaratiklar.js';
 
 // Bölüm sonları: hikâye, ödüller (can, güç) ve sonraki bölgeye geçiş
 const BOLUMLER = {
-  1: { ad: 'Kayın Ormanı', sonraki: 'Ural', sonrakiAd: 'Ural Dağları', maxCan: 40, guc: 1.3 },
-  2: { ad: 'Ural Dağları', sonraki: 'Altay', sonrakiAd: 'Altay Dağları', maxCan: 50, guc: 1.6 },
+  1: { ad: 'Kayın Ormanı', sonraki: 'Idil', sonrakiAd: 'İdil Kıyısı', maxCan: 36, guc: 1.15, zemin: 0x24170c, gok: 0x0b0f24 },
+  2: { ad: 'İdil Kıyısı', sonraki: 'Ural', sonrakiAd: 'Ural Dağları', maxCan: 42, guc: 1.3, zemin: 0x6f8f4a, gok: 0x10233a },
+  3: { ad: 'Ural Dağları', sonraki: 'Kizilkum', sonrakiAd: 'Kızılkum', maxCan: 48, guc: 1.45, zemin: 0xcfdbe6, gok: 0x1c2a3a },
+  4: { ad: 'Kızılkum', sonraki: 'Ergenekon', sonrakiAd: 'Ergenekon', maxCan: 54, guc: 1.6, zemin: 0xd9b36a, gok: 0x3a1c10 },
+  5: { ad: 'Ergenekon', sonraki: 'Altay', sonrakiAd: 'Altay Dağları', maxCan: 60, guc: 1.75, zemin: 0x2a2622, gok: 0x0b0f24 },
 };
 
 export class BolumSonu extends Phaser.Scene {
@@ -22,13 +26,12 @@ export class BolumSonu extends Phaser.Scene {
   create() {
     this.cameras.main.setScroll(0, -OFS);
     const g = this.add.graphics();
-    const gok = this.bolum === 1 ? 0x0b0f24 : 0x1c2a3a;
-    g.fillStyle(gok).fillRect(0, -OFS, W, H);
+    const B = BOLUMLER[this.bolum];
+    g.fillStyle(B.gok).fillRect(0, -OFS, W, H);
     for (let i = 0; i < 60; i++) this.add.rectangle(Phaser.Math.Between(0, W), Phaser.Math.Between(0, 380), 2, 2, 0xffffff, Math.random());
     g.fillStyle(0x1d2238).fillTriangle(-20, 440, 120, 260, 260, 440).fillTriangle(140, 440, 280, 230, 420, 440);
     g.fillStyle(0xdfe6ef).fillTriangle(280, 230, 258, 262, 302, 262);
-    if (this.bolum === 2) g.fillStyle(0xdfe6ef).fillTriangle(120, 260, 98, 292, 142, 292);
-    g.fillStyle(this.bolum === 1 ? 0x24170c : 0xcfdbe6).fillRect(0, 430, W, 640 + OFS - 430);
+    g.fillStyle(B.zemin).fillRect(0, 430, W, 640 + OFS - 430);
     // kamp ateşi
     const ates = this.add.ellipse(80, 430, 16, 24, 0xe0602a).setOrigin(0.5, 1);
     this.tweens.add({ targets: ates, scaleY: 1.3, duration: 200, yoyo: true, repeat: -1 });
@@ -42,14 +45,19 @@ export class BolumSonu extends Phaser.Scene {
 
     if (D().bayrak['bolum' + this.bolum]) return D().bolge === 'BolumSonu' ? this.bitir(0) : this.ozet();
 
+    const b = D().bayrak;
     if (this.bolum === 1) {
-      const once = D().bayrak.tepegozYol === 'tore' ? BOLUM_SONU_TORE : BOLUM_SONU_KILIC;
-      this.diyalog.goster(once, () => this.buyume());
+      this.diyalog.goster(b.tepegozYol === 'tore' ? BOLUM_SONU_TORE : BOLUM_SONU_KILIC, () => this.buyume());
+    } else if (this.bolum === 2) {
+      this.diyalog.goster(b.evrenYol === 'tore' ? BOLUM_IDIL_TORE : BOLUM_IDIL_KILIC, () => this.bitir(0));
+    } else if (this.bolum === 3) {
+      const tore = b.bahadirYol === 'tore';
+      this.diyalog.goster(tore ? BOLUM2_SONU_TORE : BOLUM2_SONU_KILIC, () => this.bitir(tore ? 5 : 0));
+    } else if (this.bolum === 4) {
+      this.diyalog.goster(b.sarucaYol === 'tore' ? BOLUM_KUM_TORE : BOLUM_KUM_KILIC, () => this.bitir(0));
     } else {
-      const tore = D().bayrak.bahadirYol === 'tore';
-      this.diyalog.goster(tore ? BOLUM2_SONU_TORE : BOLUM2_SONU_KILIC, () => {
-        this.diyalog.goster(RUYA_ALTAY_ATA, () => this.bitir(tore ? 5 : 0));
-      });
+      this.cameras.main.flash(1200, 255, 154, 58);
+      this.diyalog.goster(ERITME, () => this.diyalog.goster(RUYA_ALTAY_ATA, () => this.bitir(0)));
     }
   }
 
@@ -70,7 +78,8 @@ export class BolumSonu extends Phaser.Scene {
   bitir(ekCan) {
     const d = D(), b = BOLUMLER[this.bolum];
     d.bayrak['bolum' + this.bolum] = true;
-    d.maxCan = Math.max(d.maxCan, b.maxCan + ekCan);
+    const kalici = (d.gorev?.aglar?.bitti ? 5 : 0) + (d.bayrak.bahadirYol === 'tore' ? 5 : 0);
+    d.maxCan = Math.max(d.maxCan, b.maxCan + kalici);
     d.can = d.maxCan;
     d.kimiz = Math.max(d.kimiz, 3) + 1;
     d.guc = Math.max(d.guc || 1, b.guc);
@@ -84,9 +93,9 @@ export class BolumSonu extends Phaser.Scene {
     const d = D(), b = BOLUMLER[this.bolum];
     this.temur.setPosition(this.boru.x, 395);
     const p = this.add.graphics();
-    p.fillStyle(0x1a110a, 0.94).fillRoundedRect(20, 40, W - 40, 250, 12);
-    p.lineStyle(2, RENK.altin).strokeRoundedRect(20, 40, W - 40, 250, 12);
-    yazi(this, W / 2, 66, `${this.bolum}. BÖLÜM TAMAMLANDI`, 20, '#f6d37a', { fontFamily: BASLIK, fontStyle: 'bold' }).setOrigin(0.5);
+    p.fillStyle(0x1a110a, 0.94).fillRoundedRect(20, 40, W - 40, 270, 12);
+    p.lineStyle(2, RENK.altin).strokeRoundedRect(20, 40, W - 40, 270, 12);
+    yazi(this, W / 2, 66, `${this.bolum}. BÖLÜM TAMAMLANDI (${this.bolum}/6)`, 20, '#f6d37a', { fontFamily: BASLIK, fontStyle: 'bold' }).setOrigin(0.5).setFontSize(18);
     yazi(this, W / 2, 96, b.ad, 15, '#c9b98f', { fontStyle: 'italic' }).setOrigin(0.5);
     const yol = d.tore >= d.kilic ? 'Töre yolu' : 'Kılıç yolu';
     const ys = d.yoldaslar.length ? d.yoldaslar.map((i) => YOLDAS_ADI[i]).join(', ') : 'Yok';

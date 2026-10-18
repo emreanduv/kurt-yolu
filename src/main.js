@@ -9,6 +9,9 @@ import { BolumSonu } from './scenes/BolumSonu.js';
 import { Ural } from './scenes/Ural.js';
 import { Altay } from './scenes/Altay.js';
 import { Final } from './scenes/Final.js';
+import { Idil } from './scenes/Idil.js';
+import { Kizilkum } from './scenes/Kizilkum.js';
+import { Ergenekon } from './scenes/Ergenekon.js';
 
 const oyun = new Phaser.Game({
   type: Phaser.AUTO,
@@ -19,7 +22,7 @@ const oyun = new Phaser.Game({
   pixelArt: true,
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   input: { activePointers: 2 },
-  scene: [Boot, Menu, Otag, Orman, Savas, BolumSonu, Ural, Altay, Final],
+  scene: [Boot, Menu, Otag, Orman, Idil, Ural, Kizilkum, Ergenekon, Altay, Savas, BolumSonu, Final],
 });
 
 window.__oyun = oyun; // test için

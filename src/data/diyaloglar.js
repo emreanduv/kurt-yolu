@@ -23,9 +23,17 @@ export const ALTAY_ATA_SONRA = [
 
 export const KOYLULER = {
   asci: [{ kim: 'Aşçı Kadın', metin: 'Kımız bitmeden yola çıkma evladım. Altay Ata sana verdi mi?' }],
-  coban: [{ kim: 'Çoban', metin: 'Atlarımızın yarısı kaçtı. Kara Tümen ormanın içinden geçti, gördüm.' }],
+  coban: [
+    { kim: 'Çoban', metin: 'Baskında üç atım kaçtı, otağların arasında bir yerlerde olmalılar.' },
+    { kim: 'Çoban', metin: 'Bulursan sana kımız tulumlarımdan veririm. Bir de: Kara Tümen kuzeydeki ormana girdi, gördüm.' },
+  ],
   cocuk: [{ kim: 'Küçük Aybike', metin: 'Kurdun adı ne? Bozbörü mü? Ne kadar tatlı! Büyüyünce ata gibi olur mu?' }],
 };
+
+export const ATLAR_BULUNDU = [
+  { kim: 'Çoban', metin: 'Atlarım! Üçü de sağ salim! Al şu iki tulum kımızı, yolun uzun.' },
+  { kim: '', metin: 'Kımız +2' },
+];
 
 export const OT_BULUNDU = [
   { kim: '', metin: 'Bozbörü bir kayanın dibini kokladı ve havladı.' },
@@ -33,12 +41,12 @@ export const OT_BULUNDU = [
 ];
 
 export const BOLUM_SONU_TORE = [
-  { kim: 'Tepegöz', metin: 'Kara Tümen kuzeye, Ural Dağları\'na gitti. Ağabeyini zincirle götürdüler.' },
+  { kim: 'Tepegöz', metin: 'Kara Tümen kuzeye gitti. İdil\'i geçip Ural Dağları\'na varacaklar. Ağabeyini zincirle götürdüler.' },
   { kim: 'Temür', metin: 'Sağ ol Tepegöz. Yolumuz uzun, Bozbörü.' },
 ];
 
 export const BOLUM_SONU_KILIC = [
-  { kim: 'Temür', metin: 'Tepegöz yenildi... Ama izler kuzeye, Ural Dağları\'na gidiyor.' },
+  { kim: 'Temür', metin: 'Tepegöz yenildi... İzler kuzeye, İdil nehrine doğru gidiyor.' },
 ];
 
 export const BUYUME = [
@@ -64,20 +72,21 @@ export const KEMER_BULUNDU = [
 export const YARIK_YAYA = [{ kim: 'Temür', metin: 'Bu yarık çok geniş. Yürüyerek geçemem.' }];
 
 export const BOLUM2_SONU_TORE = [
-  { kim: 'Demir Bahadır', metin: 'Karaçor ağabeyini Kara Ay gecesi Erlik\'e kurban edecek. O gece yarın.' },
-  { kim: 'Demir Bahadır', metin: 'Altay\'ın zirvesine giden gizli yolu biliyorum. Al, bu kalkan da senin olsun.' },
-  { kim: 'Temür', metin: 'Sağ ol Bahadır. Bozbörü, son yolumuza!' },
+  { kim: 'Demir Bahadır', metin: 'Karaçor ağabeyini Kara Ay gecesi Altay\'ın zirvesinde Erlik\'e kurban edecek.' },
+  { kim: 'Demir Bahadır', metin: 'Altay\'a giden tek yol Kızılkum çölünden ve Ergenekon\'un demir dağından geçer. Al, bu kalkan da senin olsun.' },
+  { kim: 'Temür', metin: 'Sağ ol Bahadır. Bozbörü, doğuya!' },
 ];
 
 export const BOLUM2_SONU_KILIC = [
   { kim: 'Temür', metin: 'Bahadır yenildi. Elinde Karaçor\'un mührü olan bir mektup var...' },
-  { kim: '', metin: '"Kara Ay gecesi, Altay\'ın zirvesinde, Ural Erlik\'e sunulacak."' },
-  { kim: 'Temür', metin: 'Yarın gece! Bozbörü, Altay\'a!' },
+  { kim: '', metin: '"Kara Ay gecesi, Altay\'ın zirvesinde, Ural Erlik\'e sunulacak. Kızılkum ve Ergenekon yolunu tutun."' },
+  { kim: 'Temür', metin: 'Kızılkum... Ergenekon... Bozbörü, doğuya!' },
 ];
 
 export const RUYA_ALTAY_ATA = [
   { kim: '', metin: 'O gece kamp ateşinin başında Temür bir rüya gördü.' },
-  { kim: 'Altay Ata', metin: 'Temür... Altay\'ın kutsal pınarına uğra. Bozbörü orada gerçek adını bulacak.' },
+  { kim: 'Altay Ata', metin: 'Temür... Demir dağdan çıktın. Atalarımız da yüzyıllar önce böyle çıkmıştı, bir kurdun ardından.' },
+  { kim: 'Altay Ata', metin: 'Altay\'ın kutsal pınarına uğra. Bozbörü orada gerçek adını bulacak.' },
   { kim: 'Altay Ata', metin: 'Ve unutma: Karaçor da bir zamanlar bizim gibiydi. Her merhamet bir kapı açar.' },
 ];
 
@@ -103,7 +112,7 @@ export const ZIRVE = [
 // ---- SONLAR ----
 export const SON_GIZLI = [
   { kim: '', metin: 'Karaçor tacını bıraktığı an, yol boyunca dost olunan tüm yaratıklar zirvede belirdi.' },
-  { kim: '', metin: 'Alkarısı, Karakuş, Orman İyesi, Tepegöz, Tulpar, Şahmeran ve Yelbegen... Hepsi Temür\'ün yanında durdu.' },
+  { kim: '', metin: 'Alkarısı, Karakuş, Tepegöz, Su İyesi, Ak Turna, Tulpar, Şahmeran, Kum Ejderi, Bozdoğan, Od İyesi, Yelbegen... Hepsi Temür\'ün yanında durdu.' },
   { kim: 'Ural', metin: 'Kardeşim... Sen sadece beni kurtarmadın. Bütün diyarı birleştirdin.' },
   { kim: '', metin: 'Gök Tengri Kara Ay\'ı yırttı. Akbörü\'nün ulumasıyla bütün Altay aydınlandı.' },
   { kim: 'Altay Ata', metin: 'Halk bundan sonra ak kurda "Kılavuz" diyecek. Ve senin hikâyeni kopuzlarla anlatacak, Temür.' },
@@ -121,4 +130,74 @@ export const SON_KILIC = [
   { kim: '', metin: 'Temür zincirleri kılıcıyla kırdı. Ural kardeşine sarıldı.' },
   { kim: 'Ural', metin: 'Kurtuldum... Ama ne çok kan döküldü, kardeşim.' },
   { kim: '', metin: 'Altınorda kurtulmuştu. Ama Temür, yol boyunca kapanan kapıları hiç unutmadı.' },
+];
+
+// ---- İDİL KIYISI ----
+export const IDIL_GIRIS = [
+  { kim: '', metin: 'İdil... Bozkırı ikiye bölen ulu nehir. Kıyıda sazlar, sularda balıkçı kayıkları.' },
+  { kim: 'Balıkçı Oğuz', metin: 'Yiğit! Kara Tümen nehri kesti, ağlarımı çalıp sazlığa dağıttı. Üç ağımı bulursan duacın olurum.' },
+  { kim: 'Balıkçı Oğuz', metin: 'Bir de dikkat et: Evren uyandı. Kara Tümen onun yumurtasını çalıp nehir kampına götürmüş. Ondan beri nehir kudurdu.' },
+  { kim: 'İpucu', metin: 'Kıyıdaki salların yanına git; Bozbörü ile salla karşıya geçersin.' },
+];
+export const AGLAR_BULUNDU = [
+  { kim: 'Balıkçı Oğuz', metin: 'Ağlarımın üçü de burada! Al, şu kurutulmuş balık seni güçlendirsin.' },
+  { kim: '', metin: 'En yüksek can +5' },
+];
+export const YUMURTA_BULUNDU = [
+  { kim: '', metin: 'Kara Tümen\'in terk edilmiş kampında, bir sandığın içinde mavi bir yumurta parlıyordu.' },
+  { kim: 'Temür', metin: 'Evren\'in yumurtası! Sıcak... içinde bir şey kıpırdıyor. Bunu sahibine götürmeliyim.' },
+];
+export const BOLUM_IDIL_TORE = [
+  { kim: 'Evren', metin: 'Yavrumu geri getirdin. İdil seni unutmayacak. Sırtıma bin, Ural\'ın eteklerine kadar seni taşıyayım.' },
+  { kim: 'Temür', metin: 'Bozbörü suya girmekten hiç hoşlanmıyor ama... Haydi!' },
+];
+export const BOLUM_IDIL_KILIC = [
+  { kim: 'Temür', metin: 'Evren derinlere çekildi. Yolu açıldı ama nehir hâlâ öfkeli...' },
+  { kim: 'Temür', metin: 'Bozbörü, karşıda Ural Dağları görünüyor. Yürüyelim.' },
+];
+
+// ---- KIZILKUM ----
+export const KIZILKUM_GIRIS = [
+  { kim: '', metin: 'Kızılkum. Gün tepede, kum ateş gibi. Ufukta dalgalanan sıcaktan başka bir şey yok.' },
+  { kim: 'Tüccar Kerim', metin: 'Allah\'ım, bir insan! Kervanımın üç devesi kum fırtınasında kaçtı. Su tulumları onların sırtındaydı!' },
+  { kim: 'Tüccar Kerim', metin: 'Develeri bulursan suyu seninle paylaşırım. Saruca Bey kuyuları tuttu, askerleri bile susuz.' },
+  { kim: 'İpucu', metin: 'Çölde yürüdükçe suyun azalır. Su bitince can kaybedersin. Kuyulara uğrayıp mataranı doldur.' },
+];
+export const DEVELER_BULUNDU = [
+  { kim: 'Tüccar Kerim', metin: 'Develerim! Su tulumları da yerinde! Al, bunlar senin. Belki susuz birine lazım olur.' },
+  { kim: '', metin: 'Kımız +2 · Kervanın su tulumları sende' },
+];
+export const KUYU = [{ kim: '', metin: 'Kuyudan serin su çektin. Matara doldu.' }];
+export const SUSUZ = [{ kim: 'Temür', metin: 'Su bitti... Ağzım kurudu. Bir kuyu bulmalıyım!' }];
+export const BOLUM_KUM_TORE = [
+  { kim: 'Saruca Bey', metin: 'Askerlerim seninle. Ben de... Karaçor bize bolluk vaat etmişti, kum verdi.' },
+  { kim: 'Saruca Bey', metin: 'Ergenekon\'un demir kapısı kuzeydoğuda. Ama dikkat: Kapıyı bin yıllık bir bekçi korur.' },
+];
+export const BOLUM_KUM_KILIC = [
+  { kim: 'Temür', metin: 'Saruca Bey yenildi. Kuyular yeniden halkın.' },
+  { kim: '', metin: 'Saruca\'nın çadırında bir harita vardı: Ergenekon\'a giden yol kuzeydoğuyu gösteriyordu.' },
+];
+
+// ---- ERGENEKON ----
+export const ERGENEKON_GIRIS = [
+  { kim: '', metin: 'Ergenekon. Dört yanı demir dağlarla çevrili, ışık girmeyen bir vadi.' },
+  { kim: 'Temür', metin: 'Hiçbir şey göremiyorum... Bozbörü, yolu sen bul.' },
+  { kim: '', metin: 'Bozbörü\'nün gözleri karanlıkta parladı. Kurt önden yürüdü, Temür arkasından.' },
+  { kim: 'Yaşlı Demirci', metin: 'Bir kurt... ve bir yiğit. Atalarımızın efsanesi gibi! Bu vadiden çıkmanın tek yolu demir dağı eritmek.' },
+  { kim: 'Yaşlı Demirci', metin: 'Mağaraya dağılmış üç körük parçasını getir. Ocakları yakar, dağı eritiriz.' },
+];
+export const KORUKLER_BULUNDU = [
+  { kim: 'Yaşlı Demirci', metin: 'Üç körük tamam! Ocaklar hazır. Ama kapıda Demir Bekçi var. Onu geçmeden dağ erimez.' },
+];
+export const TAMGA_BULUNDU = [
+  { kim: '', metin: 'Bozbörü bir duvar oyuğunu kokladı. İçinde eski bir tunç tamga duruyordu.' },
+  { kim: 'Temür', metin: 'Bu... Altay Ata\'nın boynundaki tamganın aynısı! Atalarımızın işareti.' },
+];
+export const BEKCI_KORUK_YOK = [
+  { kim: 'Temür', metin: 'Kapıya varmadan önce körük parçalarını bulmalıyım. Demirci yardım edemez yoksa.' },
+];
+export const ERITME = [
+  { kim: '', metin: 'Yetmiş körük birden üfledi. Ocaklar kükredi, demir dağ kızardı.' },
+  { kim: '', metin: 'Dağ eridi, bir yol açıldı. Bozbörü uludu ve önden koştu.' },
+  { kim: 'Yaşlı Demirci', metin: 'Bin yıl önce atalarımızı da bir kurt böyle çıkarmıştı. Tarih tekerrür ediyor, yiğit.' },
 ];

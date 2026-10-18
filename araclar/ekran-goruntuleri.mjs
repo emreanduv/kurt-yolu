@@ -26,6 +26,11 @@ const SAHNELER = [
     await p.evaluate(() => { const s = window.__oyun.scene.getScene('Ural'); s.temur.x = 300; s.temur.y = 1000; s.hedef = { x: 380, y: 900 }; });
     await p.waitForTimeout(1500);
   }],
+  ['06-ergenekon', durum({ bolge: 'Ergenekon', borubuyudu: true, maxCan: 54, can: 54, guc: 1.6, bayrak: { bolum1: true, bolum2: true, bolum3: true, bolum4: true, ergGiris: true } }), async (p) => {
+    await devam(p);
+    await p.evaluate(() => { const s = window.__oyun.scene.getScene('Ergenekon'); s.temur.x = 360; s.temur.y = 860; s.hedef = { x: 380, y: 800 }; });
+    await p.waitForTimeout(1500);
+  }],
   ['05-karacor', durum({ bolge: 'Altay', borubuyudu: true, maxCan: 55, can: 41, guc: 1.6, tore: 6, yoldaslar: ['alkarisi', 'karakus', 'iye', 'tepegoz', 'tulpar'], bayrak: { bolum1: true, bolum2: true, akboru: true } }), async (p) => {
     await devam(p);
     await savas(p, 'karacor', 'Altay', (s) => { s.dCan = 58; s.ofke = 45; s.gok = 100; s.durum = 'menu'; s.mesajYazi.setText('Karaçor Han\'ın öfkesi azalıyor. Töreyle konuşmaya devam et!'); s.menu.setVisible(true); s.guncelle(); });
