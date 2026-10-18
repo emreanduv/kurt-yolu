@@ -40,6 +40,10 @@ jobs:
           d=json.load(urllib.request.urlopen(r))
           for c in d['data']:
               a=c['attributes']; print('::warning::CERT %s | %s | %s | exp %s | %s'%(c['id'],a.get('certificateType'),a.get('displayName'),a.get('expirationDate','')[:10],a.get('name')))
+          for u in ['bundleIds?filter[identifier]=com.anduv.kurtyolu','apps?filter[bundleId]=com.anduv.kurtyolu']:
+              r=urllib.request.Request('https://api.appstoreconnect.apple.com/v1/'+u,headers={'Authorization':'Bearer '+t})
+              d=json.load(urllib.request.urlopen(r))
+              print('::warning::%s -> %s'%(u.split('?')[0],[(x['id'],x['attributes'].get('name'),x['attributes'].get('identifier') or x['attributes'].get('bundleId')) for x in d['data']]))
           PY
       - name: Arşivle
         working-directory: ios/App
@@ -70,4 +74,8 @@ jobs:
             -allowProvisioningUpdates \
             -authenticationKeyPath ~/private_keys/AuthKey_${{ env.ASC_KEY_ID }}.p8 \
             -authenticationKeyID ${{ env.ASC_KEY_ID }} \
-            -authenticationKeyIssuerID ${{ env.ASC_ISSUER_ID }}
+            -authenticationKeyIssuerID ${{ env.ASC_ISSUER_ID }} > $RUNNER_TEMP/export.log 2>&1 || {
+              grep -iE 'error|fail|No App|not found|provision|certificate' $RUNNER_TEMP/export.log | sort -u | head -20 | while IFS= read -r l; do echo "::error::$l"; done
+              tail -8 $RUNNER_TEMP/export.log | while IFS= read -r l; do echo "::warning::$l"; done
+              exit 1; }
+          tail -3 $RUNNER_TEMP/export.log
