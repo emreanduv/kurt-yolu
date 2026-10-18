@@ -117,3 +117,35 @@ if av:
     t=api('GET',f'v2/appAvailabilities/{AVID}/territoryAvailabilities?limit=200')
     if t: ok('satışta ülke: %d / %d'%(sum(1 for x in t['data'] if x['attributes'].get('available')),len(t['data'])))
 print('bitti')
+
+# --- İnceleme bilgisi, build, TestFlight ---
+ESKI='6822718671'  # Malazgirt Akıncıları: iletişim bilgisi kaynağı
+ev=api('GET',f'v1/apps/{ESKI}/appStoreVersions?limit=5')
+src=None
+for x in (ev or {}).get('data',[]):
+    d=api('GET',f'v1/appStoreVersions/{x["id"]}/appStoreReviewDetail')
+    if d and d.get('data'): src=d['data']['attributes']; break
+if src:
+    attrs={k:src.get(k) for k in ('contactFirstName','contactLastName','contactPhone','contactEmail')}
+    attrs.update({'demoAccountRequired':False,'notes':'Oyun tamamen çevrimdışıdır, hesap gerekmez. Bölümler sırayla açılır; ilerleme cihazda saklanır.'})
+    d=api('GET',f'v1/appStoreVersions/{VID}/appStoreReviewDetail')
+    if d and d.get('data'):
+        r=api('PATCH',f'v1/appStoreReviewDetails/{d["data"]["id"]}',{'data':{'type':'appStoreReviewDetails','id':d['data']['id'],'attributes':attrs}})
+    else:
+        r=api('POST','v1/appStoreReviewDetails',{'data':{'type':'appStoreReviewDetails','attributes':attrs,'relationships':{'appStoreVersion':{'data':{'type':'appStoreVersions','id':VID}}}}})
+    if r is not None: ok('inceleme iletişim bilgisi (Malazgirt ile aynı)')
+builds=api('GET',f'v1/builds?filter[app]={AID}&sort=-uploadedDate&limit=5')
+if builds and builds['data']:
+    b=builds['data'][0]; ok('son build %s durum %s'%(b['attributes']['version'],b['attributes']['processingState']))
+    if b['attributes']['processingState']=='VALID':
+        r=api('PATCH',f'v1/appStoreVersions/{VID}/relationships/build',{'data':{'type':'builds','id':b['id']}})
+        if r is not None: ok('build sürüme bağlandı')
+        api('PATCH',f'v1/builds/{b["id"]}',{'data':{'type':'builds','id':b['id'],'attributes':{'usesNonExemptEncryption':False}}})
+# Malazgirt'in test gruplarını raporla
+g=api('GET',f'v1/apps/{ESKI}/betaGroups')
+for x in (g or {}).get('data',[]):
+    a=x['attributes']; t=api('GET',f'v1/betaGroups/{x["id"]}/betaTesters?limit=50')
+    ok('Malazgirt grubu %s internal=%s publicLink=%s testçi=%s'%(a['name'],a.get('isInternalGroup'),a.get('publicLinkEnabled'),[y['attributes'].get('email') for y in (t or {}).get('data',[])]))
+g=api('GET',f'v1/apps/{AID}/betaGroups')
+ok('Kurt Yolu grupları: %s'%[x['attributes']['name'] for x in (g or {}).get('data',[])])
+print('bitti 2')
