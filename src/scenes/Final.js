@@ -4,6 +4,7 @@ import { D, kaydet, sifirla } from '../state.js';
 import { Diyalog } from '../dialog.js';
 import { SFX, muzik } from '../ses.js';
 import { SON_GIZLI, SON_TORE, SON_KILIC } from '../data/diyaloglar.js';
+import { adKoy } from '../data/korkut.js';
 import { YOLDAS_ADI, TUM_YOLDASLAR } from '../data/yaratiklar.js';
 
 export class Final extends Phaser.Scene {
@@ -46,10 +47,19 @@ export class Final extends Phaser.Scene {
     this.cameras.main.fadeIn(800);
 
     if (d.bayrak.final) return this.jenerik();
+    const korkut = this.add.image(-40, 470, 'b_korkut').setOrigin(0.5, 1).setScale(0.6);
+    const adSatir = adKoy(gizli ? 'gizli' : tore ? 'tore' : 'kilic');
     this.diyalog.goster(this.son.satir, () => {
-      d.bayrak.final = true; d.bolge = 'Final'; kaydet();
-      this.jenerik();
+      this.tweens.add({ targets: korkut, x: 46, duration: 1200, ease: 'Sine.out' });
+      SFX.kopuzEzgi();
+      this.time.delayedCall(1300, () => this.diyalog.goster(adSatir, () => this.finalBitti()));
     });
+  }
+
+  finalBitti() {
+    const d = D();
+    d.bayrak.final = true; d.bolge = 'Final'; kaydet();
+    this.jenerik();
   }
 
   jenerik() {
@@ -63,10 +73,11 @@ export class Final extends Phaser.Scene {
       [this.son.ad, 22, '#' + this.son.renk.toString(16).padStart(6, '0'), BASLIK],
       ['', 12],
       [`Bağışlanan: ${d.tore}   Yenilen: ${d.kilic}`, 17],
-      [`Yoldaşlar: ${d.yoldaslar.length} / ${TUM_YOLDASLAR.length}`, 17],
+      [`Yoldaşlar: ${d.yoldaslar.length} / ${TUM_YOLDASLAR.length}   Yiğitler: ${(d.yigitler || []).length} / 5`, 16],
       ['', 12],
       ['Altınorda diyarı yeniden özgür.', 17, '#c9b98f'],
       ['Her merhamet bir kapı açar.', 17, '#c9b98f'],
+      ['Bu boyu Dede Korkut düzdü, koştu.', 15, '#c9b98f'],
       ['', 16],
       ['Bir Mr. Anduv! yapımıdır.', 19, '#e0a83a', BASLIK],
     ];

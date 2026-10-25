@@ -94,6 +94,7 @@ export const SFX = {
   atla() { ton(300, 0.3, 'sine', 0.05, 2.2); },
   bolumSonu() { kos(0, true); kos(0.3); kos(0.45); [0, 2, 3, 4, 5, 7, 5, 8].forEach((n, i) => kopuz(PENTA[n], 0.2 + i * 0.16, 0.06)); kos(1.6, true); },
   kurt() { kurt(); },
+  kopuzEzgi() { [0, 2, 3, 4, 3, 2, 4, 5].forEach((n, i) => kopuz(PENTA[n] * 2, i * 0.13, 0.06)); kopuz(PENTA[0], 0, 0.05); kopuz(PENTA[0], 0.52, 0.05); },
 };
 
 function kurt() {   // Bozbörü'nün ulumasi

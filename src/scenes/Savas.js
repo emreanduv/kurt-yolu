@@ -3,6 +3,7 @@ import { W, H, OFS, RENK, BASLIK, yazi, buton } from '../theme.js';
 import { D, kaydet } from '../state.js';
 import { YARATIKLAR, YOLDAS_ADI } from '../data/yaratiklar.js';
 import { SFX, muzik } from '../ses.js';
+import { YIGITLER } from '../data/korkut.js';
 
 // Sıra tabanlı dövüş: VUR / BAĞIŞLA / TÖREYLE KONUŞ / EŞYA
 // Düşman turunda kaçma mini oyunu, dolunca GÖK ÖFKESİ.
@@ -26,6 +27,9 @@ export class Savas extends Phaser.Scene {
     this.asamaUyari = false;
     this.kisa = false;
     this.genis = false;
+    this.olumsuz = false;
+    this.turaliGuc = false;
+    this.kopuzCalindi = false;
     this.durum = 'mesaj';
   }
 
@@ -189,6 +193,8 @@ export class Savas extends Phaser.Scene {
       else if (fark <= 70) { hasar = Math.round(5 * guc); metin = 'Kılıç darbesi isabet etti.'; }
       else if (fark <= 140) { hasar = Math.round(2 * guc); metin = 'Sıyırdı...'; }
       else metin = 'Iska!';
+      if (hasar && this.turaliGuc) { hasar *= 2; metin += ' Kan Turalı\'nın gücüyle iki kat!'; }
+      this.turaliGuc = false;
       if (fark <= 18) SFX.vurTam(); else if (!hasar) SFX.iska();
       this.time.delayedCall(250, () => { g.destroy(); isaret.destroy(); });
       if (hasar) this.vurGoster(hasar);
@@ -266,6 +272,10 @@ export class Savas extends Phaser.Scene {
       metin: `Kımız iç (+12 can)  ×${d.kimiz}`, pasif: d.kimiz <= 0 || d.can >= d.maxCan,
       fn: () => { d.kimiz--; this.iyiles(12); this.mesaj('Temür kımızı kana kana içti. Can +12', () => this.dusmanTuru()); },
     }];
+    if (d.bayrak.kopuz) liste.push({ metin: 'Kopuz çal (öfke −25)', pasif: this.kopuzCalindi, fn: () => this.kopuz() });
+    (d.yigitler || []).forEach((id) => {
+      liste.push({ metin: `${YIGITLER[id].ad}: ${YIGITLER[id].aciklama}`, pasif: this.kullanilan.has(id), fn: () => this.yigit(id) });
+    });
     d.yoldaslar.forEach((id) => {
       const y = YARATIKLAR[id].yoldas;
       liste.push({ metin: `${YOLDAS_ADI[id]}: ${y.aciklama}`, pasif: this.kullanilan.has(id), fn: () => this.yoldas(id, y.yetenek) });
@@ -290,6 +300,39 @@ export class Savas extends Phaser.Scene {
     if (yetenek === 'zehir') { this.zehir = 3; return this.mesaj(`${ad}\'ın yılanları ${this.y.ad}\'ı soktu. Üç tur zehirlenecek!`, () => this.dusmanTuru()); }
     if (yetenek === 'alev') { this.vurGoster(Math.round(12 * (D().guc || 1))); return this.mesaj(`${ad} iki başından birden ateş püskürdü!`, () => this.sonrasi()); }
     if (yetenek === 'kalkan') { this.kalkan = true; return this.mesaj(`${ad} önünüze dikildi. Bir saldırıyı karşılayacak!`, () => this.dusmanTuru()); }
+  }
+
+  // ---- 1.1: Dede Korkut'un kopuzu ve Oğuz yiğitleri ----
+  kopuz() {
+    this.kopuzCalindi = true;
+    SFX.kopuzEzgi();
+    const taban = this.y.taban || 0;
+    this.ofke = Math.max(taban, this.ofke - 25);
+    this.guncelle();
+    this.mesaj(`Temür Dede Korkut'un kopuzunu çaldı. ${this.y.ad} dinledi, öfkesi yatıştı.`, () => this.dusmanTuru());
+  }
+
+  yigit(id) {
+    this.kullanilan.add(id);
+    SFX.yoldas();
+    const ad = YIGITLER[id].ad, guc = D().guc || 1;
+    if (id === 'basat') {
+      const goz = this.tur === 'tepegoz';
+      const h = Math.round(10 * guc) * (goz ? 3 : 1);
+      this.vurGoster(h);
+      return this.mesaj(goz ? `Basat okunu tam Tepegöz'ün gözüne saldı! (${h} hasar)` : `Basat nişan aldı, oku hedefi buldu. (${h} hasar)`, () => this.sonrasi());
+    }
+    if (id === 'dumrul') { this.olumsuz = true; return this.mesaj(`${ad} topuzunu kaldırdı: "Ölüm bu dövüşte sana yaklaşamaz!"`, () => this.dusmanTuru()); }
+    if (id === 'beyrek') {
+      const h = Math.round(4 * guc) * 3;
+      this.vurGoster(h);
+      return this.mesaj(`${ad} kirişsiz yayından üç ok birden saldı! (${h} hasar)`, () => this.sonrasi());
+    }
+    if (id === 'turali') { this.turaliGuc = true; return this.mesaj(`${ad} yumruklarını sıktı: "Sıradaki vuruşun iki kat olsun!"`, () => this.dusmanTuru()); }
+    if (id === 'kazan') {
+      this.gok = 100; this.iyiles(8);
+      return this.mesaj(`${ad} Bozbörü'ye baktı: "Kurt yüzü mübarektir!" Gök Öfkesi doldu, can +8.`, () => this.dusmanTuru());
+    }
   }
 
   // ---- GÖK ÖFKESİ ----
@@ -498,6 +541,12 @@ export class Savas extends Phaser.Scene {
     d.can = Math.max(0, d.can - this.y.hasar);
     this.gok = Math.min(100, this.gok + Math.round(8 * this.gokCarpan()));
     this.cameras.main.shake(120, 0.012);
+    if (d.can <= 0 && this.olumsuz) {
+      this.olumsuz = false;
+      d.can = Math.ceil(d.maxCan / 2);
+      this.mesajYazi.setText('Deli Dumrul ölüme meydan okudu! Temür yeniden ayağa kalktı.');
+      SFX.iyiles();
+    }
     this.guncelle();
     if (d.can <= 0) this.kacBitti();
   }
@@ -530,7 +579,9 @@ export class Savas extends Phaser.Scene {
         metin += `  ${YOLDAS_ADI[this.tur]} yoldaşın oldu!`;
       }
       this.tweens.add({ targets: this.dusman, alpha: 0.3, duration: 600 });
+      if (this.y.yigit && !(d.yigitler || []).includes(this.y.yigit)) (d.yigitler = d.yigitler || []).push(this.y.yigit);
     } else {
+      if (this.y.yigit && !(d.yigitler || []).includes(this.y.yigit)) (d.yigitler = d.yigitler || []).push(this.y.yigit);
       d.kilic++;
       metin = `${this.y.ad} yenildi.`;
       this.tweens.add({ targets: this.dusman, alpha: 0, y: this.dusman.y + 20, duration: 600 });

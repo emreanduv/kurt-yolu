@@ -10,6 +10,7 @@ export const yeniDurum = () => ({
   tore: 0,                // bağışlanan düşman sayısı
   kilic: 0,               // yenilen düşman sayısı
   yoldaslar: [],          // yaratık kimlikleri
+  yigitler: [],           // Oğuz yiğitleri (1.1)
   yenilenler: [],         // haritadan kalkan düşmanlar
   bayrak: {},             // giris, sifaliOt, tepegoz, bolum1 ...
   borubuyudu: false,

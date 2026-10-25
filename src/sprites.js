@@ -669,15 +669,67 @@ const TAMGA = [
   '.kkkkk.',
 ];
 
-function piksel(scene, anahtar, harita, olcek) {
-  const h = harita.length, w = harita[0].length;
+
+// ---- 1.1: Dede Korkut ve Oğuz yiğitleri ----
+const KORKUT = [
+  '....kkkk....',
+  '...kwwwwk...',
+  '..kwiiiiwk..',
+  '...kssssk...',
+  '...ksesek...',
+  '...kwssw.k..',
+  '..kwwwwwk.kTk',
+  '.kAwwwwwAkTTk',
+  '.ksAAwwAAskTk',
+  '..kAAyyAAk.k.',
+  '..kAAAAAAk...',
+  '..kAAAAAAk...',
+  '..kAAAAAAk...',
+  '..kAAAAAAk...',
+  '..kcc..cck...',
+  '.............',
+];
+const KOPUZ = [
+  '....kk.',
+  '...kTk.',
+  '..kTk..',
+  '.kTk...',
+  'kTTTk..',
+  'kTzTk..',
+  'kTTTk..',
+  '.kkk...',
+];
+const YAY = [
+  '.kk....',
+  'kwk....',
+  'kw.k...',
+  'kw..k..',
+  'kw..k..',
+  'kw.k...',
+  'kwk....',
+  '.kk....',
+];
+// Yiğitler: Temür'ün kalıbı, kendi renkleriyle
+const SAKALLI = TEMUR.map((r, i) => (i === 5 ? '...khhhhk...' : r));
+const YIGIT_KALIP = {
+  basat:  [TEMUR,   { r: '#3f6b2a', R: '#5a8f3a', h: '#c9a24a', H: '#e0c070' }],
+  dumrul: [TEMUR,   { r: '#2b2b33', R: '#a8322a', h: '#1a120a', H: '#3a2a1c', y: '#8d8d86' }],
+  beyrek: [SAKALLI, { r: '#2f5f8f', R: '#3f7fb5', h: '#b4b2a8', H: '#dfe6ef' }],
+  turali: [TEMUR,   { r: '#8a6a2a', R: '#c9a24a', h: '#7a2020', H: '#a8322a' }],
+  kazan:  [SAKALLI, { r: '#5a3a80', R: '#7a5a98', h: '#3a2a1c', H: '#6b4423', y: '#f6d37a' }],
+};
+const BUGRA = DEVE.map((r) => r.replace(/E/g, 'x').replace(/e/g, 'U'));
+
+function piksel(scene, anahtar, harita, olcek, renk = null) {
+  const h = harita.length, w = Math.max(...harita.map((r) => r.length));
   const tex = scene.textures.createCanvas(anahtar, w * olcek, h * olcek);
   const ctx = tex.getContext();
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const ch = harita[y][x];
-      if (ch === '.' || !P[ch]) continue;
-      ctx.fillStyle = P[ch];
+      const c = (renk && renk[ch]) || P[ch];
+      if (ch === '.' || !c) continue;
+      ctx.fillStyle = c;
       ctx.fillRect(x * olcek, y * olcek, olcek, olcek);
     }
   }
@@ -713,6 +765,14 @@ export function dokulariUret(scene) {
   }
   piksel(scene, 'kemer', KEMER, 3);
   for (const [ad, h] of Object.entries({ at: AT, deve: DEVE, ag: AG, yumurta: YUMURTA, koruk: KORUK, tamga: TAMGA })) piksel(scene, ad, h, 3);
+  piksel(scene, 'korkut', KORKUT, 3);
+  piksel(scene, 'b_korkut', KORKUT, 6);
+  piksel(scene, 'kopuz', KOPUZ, 3);
+  piksel(scene, 'yay', YAY, 3);
+  for (const [ad, [kalip, renk]] of Object.entries(YIGIT_KALIP)) { piksel(scene, 'y_' + ad, kalip, 3, renk); piksel(scene, 'b_y_' + ad, kalip, 6, renk); }
+  piksel(scene, 'b_dumrul', YIGIT_KALIP.dumrul[0], 7, YIGIT_KALIP.dumrul[1]);
+  piksel(scene, 'bugra', BUGRA, 3);
+  piksel(scene, 'b_bugra', BUGRA, 8);
   // Kaçma alanındaki küçük kurt başı (oyuncunun "kalbi")
   piksel(scene, 'kalp', YAVRU.slice(1, 8).map((s) => s), 2);
 }

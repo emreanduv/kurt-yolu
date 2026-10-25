@@ -426,6 +426,36 @@ export const YARATIKLAR = {
     yoldas: null,
     bagisSoz: 'Demir Bekçi diz çöktü: "Körükleri yak, dağı erit. Atalarının yolu açılsın."',
   },
+  // ---- 1.1: Dede Korkut boyları ----
+  dumrul: {
+    ad: 'Deli Dumrul',
+    doku: 'dumrul',
+    can: 40, ofke: 85, esik: 30, hasar: 5,
+    desen: ['oklar', 'kaya'],
+    giris: 'Deli Dumrul köprünün başında topuzunu kaldırdı: "Ya akçe ya cenk!"',
+    konusma: [
+      { metin: 'Kuru çaya köprü mü olur?', etki: -15, cevap: 'Dumrul bir an durdu. "Su gelir bir gün... gelmez mi?"' },
+      { metin: 'Can verenden başkası can alamaz', etki: -30, cevap: 'Dumrul\'un yüzü değişti. "Bu sözü bir kez işittim... Azrail\'den."' },
+      { metin: 'Kırk akçeyi döverek al bakalım', etki: +20, cevap: '"Ha şöyle! Deliye deli lazım!" Dumrul köpürdü.' },
+    ],
+    yoldas: null,
+    yigit: 'dumrul',
+    bagisSoz: 'Deli Dumrul topuzunu yere bıraktı: "Deliliğim bitti, yiğitliğim başladı."',
+  },
+  bugra: {
+    ad: 'Kara Buğra',
+    doku: 'bugra',
+    can: 46, ofke: 80, esik: 30, hasar: 5,
+    desen: ['kum', 'kaya'],
+    giris: 'Karaçor\'un büyüsüyle kudurmuş Kara Buğra köpürerek üstüne saldırdı!',
+    konusma: [
+      { metin: 'Kumdan bir avuç su ver', etki: -25, cevap: 'Buğra suyu kokladı, burnundan sakin bir soluk çıktı.' },
+      { metin: 'Bozbörü ile etrafında dön', etki: -15, cevap: 'Buğra başını sağa sola çevirdi, şaşırdı.' },
+      { metin: 'Boynuna atıl', etki: +15, cevap: 'Buğra kükredi, seni silkip attı!' },
+    ],
+    yoldas: null,
+    bagisSoz: 'Kara Buğra çöktü, büyüsü dağıldı. Sakin sakin kervanına doğru yürüdü.',
+  },
 };
 
 export const YOLDAS_ADI = {
