@@ -58,7 +58,7 @@ if ar:
 # Sürüm
 vers=api('GET',f'v1/apps/{AID}/appStoreVersions?filter[platform]=IOS')['data']
 v=[x for x in vers if x['attributes']['appStoreState'] in ('PREPARE_FOR_SUBMISSION','DEVELOPER_REJECTED','REJECTED','METADATA_REJECTED')][0]; VID=v['id']
-api('PATCH',f'v1/appStoreVersions/{VID}',{'data':{'type':'appStoreVersions','id':VID,'attributes':{'versionString':'1.0.0','copyright':'2026 Mr. Anduv!'}}})
+api('PATCH',f'v1/appStoreVersions/{VID}',{'data':{'type':'appStoreVersions','id':VID,'attributes':{'versionString':os.environ.get('SURUM','1.0.0'),'copyright':'2026 Mr. Anduv!'}}})
 vlocs={l['attributes']['locale']:l['id'] for l in api('GET',f'v1/appStoreVersions/{VID}/appStoreVersionLocalizations')['data']}
 DESTEK=os.environ.get('DESTEK_URL') or GIZLILIK
 for loc,m in meta.items():
@@ -76,7 +76,9 @@ def yukle(locid,disp,files):
     s=[x for x in sets if x['attributes']['screenshotDisplayType']==disp]
     if s:
         SID=s[0]['id']
-        if api('GET',f'v1/appScreenshotSets/{SID}/appScreenshots')['data']: return 'zaten var'
+        eski=api('GET',f'v1/appScreenshotSets/{SID}/appScreenshots')['data']
+        if eski and os.environ.get('GORSEL_YENILE')!='1': return 'zaten var'
+        for e in eski: api('DELETE',f'v1/appScreenshots/{e["id"]}')
     else:
         r=api('POST','v1/appScreenshotSets',{'data':{'type':'appScreenshotSets','attributes':{'screenshotDisplayType':disp},'relationships':{'appStoreVersionLocalization':{'data':{'type':'appStoreVersionLocalizations','id':locid}}}}})
         if not r: return 'set hatası'
@@ -127,7 +129,7 @@ for x in (ev or {}).get('data',[]):
     if d and d.get('data'): src=d['data']['attributes']; break
 if src:
     attrs={k:src.get(k) for k in ('contactFirstName','contactLastName','contactPhone','contactEmail')}
-    attrs.update({'demoAccountRequired':False,'notes':'Oyun tamamen çevrimdışıdır, hesap gerekmez. Bölümler sırayla açılır; ilerleme cihazda saklanır.'})
+    attrs.update({'demoAccountRequired':False,'notes':'Oyun tamamen çevrimdışıdır, hesap gerekmez; ilerleme cihazda saklanır. Bu sürümde önemli yeni içerik var: Dede Korkut (Otağ\'da kopuzunu verir, her bölüm sonunda Dede Korkut Kitabı\'ndan bir boy anlatır, finalde ad koyar) ve haritalarda beş Oğuz yiğidi (Basat, Deli Dumrul düellosu, Bamsı Beyrek yay görevi, Kan Turalı ve Kara Buğra dövüşü, Salur Kazan); dövüşte Kopuz çal ve yiğit yardımları, sayfalı seçenek menüsü, bölgelere özel müzik ve sesler. / The game is fully offline, no account needed. This version adds major new story content: Dede Korkut, the legendary Oghuz bard, with five retold tales, five playable hero encounters, new battle options, music and sound.'})
     d=api('GET',f'v1/appStoreVersions/{VID}/appStoreReviewDetail')
     if d and d.get('data'):
         r=api('PATCH',f'v1/appStoreReviewDetails/{d["data"]["id"]}',{'data':{'type':'appStoreReviewDetails','id':d['data']['id'],'attributes':attrs}})
@@ -180,7 +182,7 @@ if eg and builds and builds['data'] and builds['data'][0]['attributes']['process
     api('POST',f'v1/betaGroups/{eg}/relationships/builds',{'data':[{'type':'builds','id':bid}]})
     bbl=api('GET',f'v1/builds/{bid}/betaBuildLocalizations')
     if bbl is not None and not bbl['data']:
-        api('POST','v1/betaBuildLocalizations',{'data':{'type':'betaBuildLocalizations','attributes':{'locale':'tr','whatsNew':'6 bölüm, 12 yoldaş, 3 son. Yeni: sesler ve bölgelere özel müzik (menüden açılıp kapatılır).'},'relationships':{'build':{'data':{'type':'builds','id':bid}}}}})
+        api('POST','v1/betaBuildLocalizations',{'data':{'type':'betaBuildLocalizations','attributes':{'locale':'tr','whatsNew':'Dede Korkut sürümü: 5 boy, 5 Oğuz yiğidi (Basat, Deli Dumrul, Bamsı Beyrek, Kan Turalı, Salur Kazan), Kopuz çal, müzik ve sesler.'},'relationships':{'build':{'data':{'type':'builds','id':bid}}}}})
     st=api('GET',f'v1/builds/{bid}/betaAppReviewSubmission')
     if st is not None and not st.get('data'):
         r=api('POST','v1/betaAppReviewSubmissions',{'data':{'type':'betaAppReviewSubmissions','relationships':{'build':{'data':{'type':'builds','id':bid}}}}})

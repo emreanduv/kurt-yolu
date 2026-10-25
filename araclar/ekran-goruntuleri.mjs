@@ -6,7 +6,9 @@ const pw = await import(process.env.PLAYWRIGHT_YOLU || 'playwright');
 const { chromium } = pw.default || pw;
 const ADRES = process.argv[2] || 'http://localhost:4174/';
 
-const durum = (o) => ({ bolge: 'Otag', konum: null, can: 30, maxCan: 30, kimiz: 3, tore: 0, kilic: 0, yoldaslar: [], yenilenler: [], bayrak: {}, borubuyudu: false, guc: 1, ...o });
+const durum = (o) => ({ bolge: 'Otag', konum: null, can: 30, maxCan: 30, kimiz: 3, tore: 0, kilic: 0, yoldaslar: [], yigitler: [], yenilenler: [], bayrak: {}, borubuyudu: false, guc: 1, ...o });
+const tamamla = (p, sahne) => p.evaluate((sc) => { const d = window.__oyun.scene.getScene(sc).diyalog; d.zam?.remove(); d.metin.setText(d.tam); d.yaziyor = false; }, sahne);
+const diyalogIlerle = async (p, sahne, n) => { for (let i = 0; i < n; i++) { await p.evaluate((sc) => { const s = window.__oyun.scene.getScene(sc); s.diyalog.zam?.remove(); s.diyalog.yaziyor = false; s.diyalog.ilerle(); }, sahne); await p.waitForTimeout(60); } await p.waitForTimeout(1600); };
 
 // [ad, kayıt, hazırlık]
 const SAHNELER = [
@@ -15,6 +17,14 @@ const SAHNELER = [
     await devam(p);
     await p.evaluate(() => { const s = window.__oyun.scene.getScene('Otag'); s.temur.x = 240; s.temur.y = 500; s.konus(s.kisiler[0]); });
     await p.waitForTimeout(2600);
+  }],
+  ['01b-dede-korkut', durum({ bolge: 'BolumSonu', borubuyudu: true, maxCan: 36, can: 36, bayrak: { giris: true, ata: true, kopuz: true, tepegoz: true, tepegozYol: 'tore', bolum1: true } }), async (p) => {
+    await p.evaluate(() => { const g = window.__oyun; g.scene.getScenes(true).forEach((s) => g.scene.stop(s.scene.key)); g.scene.start('BolumSonu', { bolum: 2 }); });
+    await p.waitForTimeout(800);
+    await p.evaluate(() => { const s = window.__oyun.scene.getScene('BolumSonu'); s.diyalog.kapat(); s.bitir(0); });
+    await p.waitForTimeout(2200);
+    await diyalogIlerle(p, 'BolumSonu', 1);
+    await tamamla(p, 'BolumSonu');
   }],
   ['03-tepegoz', durum({ bolge: 'Orman', yoldaslar: ['alkarisi', 'karakus'] }), async (p) => {
     await devam(p);
@@ -25,6 +35,13 @@ const SAHNELER = [
     await devam(p);
     await p.evaluate(() => { const s = window.__oyun.scene.getScene('Ural'); s.temur.x = 300; s.temur.y = 1000; s.hedef = { x: 380, y: 900 }; });
     await p.waitForTimeout(1500);
+  }],
+  ['04b-deli-dumrul', durum({ bolge: 'Idil', borubuyudu: true, maxCan: 36, can: 36, guc: 1.15, yigitler: ['basat'], bayrak: { bolum1: true, kopuz: true, idilGiris: true } }), async (p) => {
+    await devam(p);
+    await p.evaluate(() => { const s = window.__oyun.scene.getScene('Idil'); s.diyalog.kapat(); const k = s.kisiler.find((k) => k.img.texture.key === 'y_dumrul'); s.temur.x = k.img.x + 40; s.temur.y = k.img.y + 50; s.konus(k); });
+    await p.waitForTimeout(1200);
+    await tamamla(p, 'Idil');
+    await p.waitForTimeout(300);
   }],
   ['06-ergenekon', durum({ bolge: 'Ergenekon', borubuyudu: true, maxCan: 54, can: 54, guc: 1.6, bayrak: { bolum1: true, bolum2: true, bolum3: true, bolum4: true, ergGiris: true } }), async (p) => {
     await devam(p);

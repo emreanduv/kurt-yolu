@@ -5,6 +5,12 @@ on:
       gizlilik_url:
         description: "Gizlilik politikası URL'si"
         default: "https://claude.ai/artifact/Rza8Q7bj4unLh8L4KhZ4EM"
+      surum:
+        description: "App Store sürüm numarası"
+        default: "1.1.0"
+      gorsel_yenile:
+        description: "Ekran görüntülerini yeniden yükle (1/0)"
+        default: "0"
 env:
   ASC_KEY_ID: DJSHKK6T3P
   ASC_ISSUER_ID: f4943ef8-df6f-42c8-a561-58554097ea35
@@ -20,7 +26,7 @@ jobs:
         run: mkdir -p ~/private_keys && printf '%s' "$P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
       - run: pip3 install --quiet pyjwt cryptography
       - name: Meta verileri doldur
-        env: { GIZLILIK_URL: "${{ inputs.gizlilik_url }}" }
+        env: { GIZLILIK_URL: "${{ inputs.gizlilik_url }}", SURUM: "${{ inputs.surum }}", GORSEL_YENILE: "${{ inputs.gorsel_yenile }}" }
         run: python3 araclar/asc_metadata.py
       - name: Raporu rapor dalına koy
         if: always()

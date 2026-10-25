@@ -26,9 +26,12 @@ Altınorda diyarı bir kış gecesi Kara Tümen'in baskınına uğradı. Genç T
 
 Temür ile Bozbörü'nün yolculuğu Kayın Ormanı'ndan İdil Kıyısı'na, Ural Dağları'ndan Kızılkum çölüne, Ergenekon'un demir dağından Altay'ın zirvesine uzanıyor. Yol boyunca Türk mitolojisinin yaratıklarıyla karşılaşacaksın: Alkarısı, Tepegöz, Evren, Tulpar, Şahmeran, Albastı, Yelbegen ve Erlik'in gölgeleri.
 
+Dede Korkut da yolunda. Otağ'da kopuzunu sana emanet eder; her bölümün sonunda ateşin başına gelip bir boy soylar: Basat'ın Tepegöz'ü yenmesi, Deli Dumrul, Bamsı Beyrek, Kan Turalı ve Salur Kazan. Bu yiğitlerin beşi de haritada karşına çıkar: Deli Dumrul köprüsünde akçe ister, Bamsı Beyrek kayıp yayını bekler, Kan Turalı kudurmuş Kara Buğra'yı durdurmanı ister. Yanına aldığın yiğitler dövüşte birer kez yardım eder. Yolun sonunda adını da Dede Korkut koyar.
+
 Her dövüşte seçim senin:
 • VUR: Doğru anda dokun, kritik vuruşu indir.
 • TÖREYLE KONUŞ: Düşmanın öfkesini dindir.
+• KOPUZ ÇAL: Dede Korkut'un kopuzuyla öfkeyi yatıştır.
 • BAĞIŞLA: Öfkesi dinen düşmanı bağışla. Bazı yaratıklar yoldaşın olur.
 • Düşmanın saldırısında Bozbörü'yü parmağınla sürükle, oklardan, alevlerden ve gölgelerden kaç.
 • Gök Öfkesi dolduğunda Bozbörü ile birlikte efsanevi bir saldırı yap.
@@ -36,16 +39,17 @@ Her dövüşte seçim senin:
 Bozbörü yolculuk boyunca büyür: yavru bir kurttan, sırtına binilen dev bir boz kurda, sonunda efsanevi Akbörü'ye dönüşür. Ergenekon'un karanlığında yolu onun gözleri gösterir.
 
 • 6 bölüm: Kayın Ormanı, İdil Kıyısı, Ural Dağları, Kızılkum, Ergenekon, Altay
-• 23 düşman ve 6 boss: Tepegöz, Evren, Demir Bahadır, Saruca Bey, Demir Bekçi, Karaçor Han
-• 12 yoldaş, her birinin kendi yeteneği
+• 25 düşman ve 6 boss: Tepegöz, Evren, Demir Bahadır, Saruca Bey, Demir Bekçi, Karaçor Han
+• 12 yaratık yoldaş ve 5 Oğuz yiğidi, her birinin kendi yeteneği
+• Dede Korkut'tan 5 boy ve finalde ad koyma
 • Yan görevler, salla nehir geçişi, susuz çöl ve karanlık mağara
-• Yaklaşık 3 saatlik macera
+• Yaklaşık 3,5 saatlik macera
 • Seçimlerine göre değişen 3 son, biri gizli
-• Piksel sanat, tamamen Türkçe
+• Piksel sanat, bölgelere özel müzik, tamamen Türkçe
 • Reklam yok, internet gerekmez, veri toplanmaz
 
 **Anahtar kelimeler (App Store, en fazla 100 karakter)**
-kurt,bozkurt,türk,mitoloji,rpg,destan,altay,tepegöz,piksel,macera,töre,şahmeran,tulpar
+dede korkut,kurt,bozkurt,türk,mitoloji,rpg,destan,altay,tepegöz,piksel,macera,deli dumrul,şahmeran
 
 ---
 
@@ -62,12 +66,15 @@ One winter night the land of Altınorda was raided by the Black Horde, and young
 
 Travel with Temür and Bozbörü across the Volga, the Ural Mountains, the Red Sand desert and the iron mountain of Ergenekon up to the peak of the Altai, meeting creatures from Turkic mythology along the way.
 
+Dede Korkut, the legendary bard of the Oghuz, travels with you. He hands you his kopuz and, at the end of every chapter, tells one of his ancient tales: Basat and Tepegöz, Deli Dumrul, Bamsı Beyrek, Kan Turalı and Salur Kazan. All five heroes appear on your road, and the ones you win over fight at your side.
+
 In every battle the choice is yours: strike with perfect timing, calm your foe with words, or spare them once their rage is gone. Some creatures you spare will join you. Drag Bozbörü to dodge arrows, fire and shadows, and unleash Sky Fury together when the gauge is full.
 
-• 6 chapters, 23 enemies and 6 bosses
-• 12 companions with unique skills
+• 6 chapters, 25 enemies and 6 bosses
+• 12 creature companions and 5 Oghuz heroes
+• 5 Dede Korkut tales and a naming ceremony at the end
 • Side quests, river crossings, a thirsty desert and a pitch-dark cave
-• About 3 hours of adventure
+• About 3.5 hours of adventure
 • 3 endings shaped by your choices, one of them secret
 • Pixel art, Turkish language
 • No ads, works offline, no data collected
