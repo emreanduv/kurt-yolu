@@ -29,6 +29,7 @@ Sonra: `npm run ios` (Xcode açılır) veya `npm run android` (Android Studio a�
 src/
   main.js            oyun ayarları (360x640 dikey ekran)
   theme.js           renkler, butonlar, "Bir Mr. Anduv! yapımıdır." imzası
+  rehber.js          oyuncu rehberi (ilk karşılaşmada ipucu), Nasıl Oynanır, mola menüsü, Ayarlar: puan ver, paylaş, bize yaz, verilerimi sil
   state.js           oyun durumu ve cihazda otomatik kayıt
   sprites.js         piksel sanat karakterler (kodla çizilir)
   dialog.js          dokundukça ilerleyen diyalog kutusu

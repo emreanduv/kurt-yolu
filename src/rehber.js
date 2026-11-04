@@ -1,0 +1,246 @@
+/* Kurt Yolu — oyuncu rehberi ve test ekibinin önerileri (Malazgirt Akıncıları 1.6 / CBM 4.4 ile aynı paket):
+   - yeni bir şeyle ilk karşılaşınca kısa ipucu kartı ("Anladım" / "Rehberi kapat"), oyun o sırada durur,
+   - Nasıl Oynanır ekranı (ana menü, mola menüsü, Ayarlar): bütün ipuçları, görülmeyenler altın çerçeveli,
+   - mola menüsü, Ayarlar: ses, puan ver (yalnız telefonda), arkadaşına öner, bize yaz, verilerimi sil.
+   Hiçbir veri toplanmaz: puan ve paylaşım telefonun / mağazanın kendi ekranlarıyla yapılır. */
+import { Capacitor } from '@capacitor/core';
+import { Share } from '@capacitor/share';
+import { InAppReview } from '@capacitor-community/in-app-review';
+import { D } from './state.js';
+import { sesAcik, sesDegistir } from './ses.js';
+import pkg from '../package.json';
+
+export const SURUM = pkg.version;
+const ANAHTAR = 'kurt-yolu-rehber', PUAN = 'kurt-yolu-puan';
+const KAYIT_ANAHTARLARI = ['kurt-yolu-kayit-v1', 'kurt-yolu-ses', ANAHTAR, PUAN];
+const PLAY = 'https://play.google.com/store/apps/details?id=com.anduv.kurtyolu';
+const APP_STORE_ID = ''; // App Store Connect → Uygulama Bilgileri → Apple ID (bilinince yazılır)
+const APPSTORE = APP_STORE_ID ? `https://apps.apple.com/app/id${APP_STORE_ID}` : 'https://apps.apple.com/tr/search?term=Kurt%20Yolu';
+
+const oku = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
+const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* depolama yok */ } };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+export const platform = () => { try { return Capacitor.getPlatform(); } catch { return 'web'; } };
+export const mobil = () => ['ios', 'android'].includes(platform());
+export const magaza = () => (platform() === 'ios' ? APPSTORE : PLAY);
+
+/* ---- ipuçları: [başlık, metin] ---- */
+export const IPUCU = {
+  harita: ['🐾 Yürümek ve konuşmak', 'Gitmek istediğin yere dokun ya da parmağını sürükle; Bozbörü peşinden gelir. Bir kişiye dokununca yanına yürür, konuşursun. Parlayan eşyalar yan görevdir. Oyun kendiliğinden kaydedilir; ❚❚ ile mola verirsin.'],
+  savas: ['⚔ Dövüş', 'VUR ile saldırırsın: işaret altın bölgedeyken dokun. TÖREYLE KONUŞ düşmanın öfkesini düşürür. Öfke çubuğu yeterince inince BAĞIŞLA; bağışlanan bazı yaratıklar yoldaşın olur. EŞYA / YOLDAŞ menüsünde kımız, yoldaşlar ve yiğitler var.'],
+  kac: ['❤ Kaçış', 'Düşman saldırırken kalbi parmağınla sürükle; oklardan, alevlerden ve gölgelerden kaç. Kutunun içinde kaldığın sürece süre bitince sıra yine sende.'],
+  gok: ['✦ Gök Öfkesi', 'Gök çubuğu doldu! Vurdukça ve hasar aldıkça dolar. Ekranın altındaki GÖK ÖFKESİ düğmesiyle Bozbörü ile birlikte büyük bir saldırı yaparsın.'],
+  yoldas: ['🐺 Yoldaşlar', 'Bağışladığın yaratık yoldaşın oldu. Dövüşte EŞYA / YOLDAŞ menüsünden her yoldaşı bir kez çağırabilirsin; her birinin kendi yeteneği var. Bütün yoldaşları toplayan gizli sonu görür.'],
+  bolum: ['🔥 Bölüm sonu', 'Her bölümün sonunda canın ve gücün artar, kımızın tazelenir. Töre ya da kılıç: seçtiğin yol sonu değiştirir.'],
+  binek: ['🏇 Bozbörü\'nün sırtında', 'Bozbörü büyüdü, artık sırtındasın: daha hızlı gidersin. Haritadaki işaretli yerlerden Bozbörü seni karşıya atlatır.'],
+};
+const SIRA = ['harita', 'savas', 'kac', 'gok', 'yoldas', 'bolum', 'binek'];
+
+export function durum() {
+  let d = oku(ANAHTAR, null);
+  if (!d) {
+    // Eski oyuncu: rehber yokken başlamış bir kayıt varsa, geçtiği yerlerin ipuçlarını zorla gösterme
+    d = { gor: {}, kapali: false };
+    try {
+      const k = JSON.parse(localStorage.getItem('kurt-yolu-kayit-v1') || 'null');
+      if (k && (k.bayrak?.ata || (k.yenilenler || []).length)) {
+        ['harita', 'savas', 'kac'].forEach((x) => { d.gor[x] = 1; });
+        if ((k.yenilenler || []).length > 3) d.gor.gok = 1;
+        if ((k.yoldaslar || []).length) d.gor.yoldas = 1;
+        if (k.bayrak?.bolum1) { d.gor.bolum = 1; d.gor.binek = 1; }
+      }
+    } catch { /* bozuk kayıt */ }
+    yaz(ANAHTAR, d);
+  }
+  return d;
+}
+const kaydet = (d) => yaz(ANAHTAR, d);
+export function goruldu(k) { const d = durum(); d.gor[k] = 1; kaydet(d); }
+export function bastan() { kaydet({ gor: {}, kapali: false }); }
+
+/* ---- ortak katman (DOM) ---- */
+let stil = false;
+function stilEkle() {
+  if (stil) return; stil = true;
+  const s = document.createElement('style');
+  s.textContent = `
+  .kr-perde{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(18,13,8,.72);padding:16px;
+    padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));box-sizing:border-box;touch-action:auto}
+  .kr-perde.ust{align-items:flex-start;background:rgba(18,13,8,.35)}
+  .kr-kutu{background:#1a110a;border:2px solid #e0a83a;border-radius:12px;color:#f3e6c8;font:15px/1.45 "Trebuchet MS","Segoe UI",Verdana,sans-serif;
+    width:100%;max-width:380px;max-height:100%;overflow:auto;padding:16px;box-sizing:border-box;box-shadow:0 6px 24px rgba(0,0,0,.6);-webkit-user-select:none;user-select:none}
+  .kr-kutu h2{font:bold 21px Georgia,"Times New Roman",serif;color:#f6d37a;margin:0 0 10px;text-align:center}
+  .kr-kutu h3{font:bold 16px Georgia,"Times New Roman",serif;color:#f6d37a;margin:0 0 4px}
+  .kr-kutu p{margin:0 0 10px}
+  .kr-kutu .soluk{color:#c9b98f;font-size:13px;text-align:center}
+  .kr-kutu .imza{color:#e0a83a;font-style:italic;font-size:13px;text-align:center;margin:10px 0 0}
+  .kr-dz{display:flex;flex-direction:column;gap:8px}
+  .kr-yan{display:flex;gap:8px}.kr-yan>*{flex:1}
+  .kr-btn{font:bold 15px "Trebuchet MS","Segoe UI",Verdana,sans-serif;color:#f6d37a;background:#3b2614;border:2px solid #e0a83a;border-radius:8px;padding:10px 12px;cursor:pointer;min-height:44px}
+  .kr-btn:active{background:#5a3a1c}.kr-btn.sade{border-color:#6b4423;color:#f3e6c8}.kr-btn.tehlike{border-color:#b83a2b;color:#f3c2b8}
+  .kr-etk{font-size:12px;color:#c9b98f;text-transform:uppercase;letter-spacing:1px;margin:6px 0 -2px}
+  .kr-sat{border:1px solid #3b2614;border-radius:8px;padding:8px 10px;margin:0 0 8px}
+  .kr-sat.yeni{border:2px solid #e0a83a;background:#24170c}
+  .kr-sat p{margin:0;font-size:14px}`;
+  document.head.appendChild(s);
+}
+function perde(html, { ust = false } = {}) {
+  stilEkle();
+  const p = document.createElement('div');
+  p.className = 'kr-perde' + (ust ? ' ust' : '');
+  p.innerHTML = `<div class="kr-kutu" role="dialog" aria-modal="true">${html}</div>`;
+  // dokunuş oyuna geçmesin
+  ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup'].forEach((e) => p.addEventListener(e, (ev) => ev.stopPropagation()));
+  document.body.appendChild(p);
+  return p;
+}
+const bagla = (p, sec, fn) => { p.querySelectorAll(sec).forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); fn(b, e); })); };
+let tostZ;
+function tost(m) {
+  stilEkle();
+  let t = document.getElementById('kr-tost');
+  if (!t) { t = document.createElement('div'); t.id = 'kr-tost'; t.style.cssText = 'position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:#1a110a;border:2px solid #e0a83a;border-radius:8px;color:#f3e6c8;font:14px "Trebuchet MS",sans-serif;padding:8px 14px;max-width:320px;text-align:center'; document.body.appendChild(t); }
+  t.textContent = m; t.hidden = false; clearTimeout(tostZ); tostZ = setTimeout(() => { t.hidden = true; }, 2600);
+}
+
+// Sahneyi durdur / sürdür (kart açıkken oyun beklesin)
+function dur(scene) { try { if (scene?.sys?.isActive()) { scene.scene.pause(); return true; } } catch { /* */ } return false; }
+function surdur(scene, durdu) { try { if (durdu) scene.scene.resume(); } catch { /* */ } }
+
+/* ---- ipucu kartı: ilk karşılaşmada bir kez ---- */
+export function ipucu(scene, k, sonra) {
+  const d = durum(), x = IPUCU[k];
+  if (!x || d.kapali || d.gor[k] || document.querySelector('.kr-perde')) return false;
+  const durdu = dur(scene);
+  const p = perde(`<h3>${esc(x[0])}</h3><p>${esc(x[1])}</p>
+    <div class="kr-yan"><button class="kr-btn" data-a="tamam">Anladım</button><button class="kr-btn sade" data-a="kapat">Rehberi kapat</button></div>`, { ust: true });
+  bagla(p, '[data-a]', (b) => {
+    const dd = durum(); dd.gor[k] = 1; if (b.dataset.a === 'kapat') dd.kapali = true; kaydet(dd);
+    p.remove(); surdur(scene, durdu); sonra && sonra();
+  });
+  return true;
+}
+
+/* ---- Nasıl Oynanır ---- */
+export function nasilOynanir(geri) {
+  const d = durum();
+  const liste = SIRA.map((k) => `<div class="kr-sat${d.gor[k] ? '' : ' yeni'}"><h3>${esc(IPUCU[k][0])}</h3><p>${esc(IPUCU[k][1])}</p></div>`).join('');
+  const p = perde(`<h2>❓ Nasıl Oynanır</h2>
+    <p>Temür ile kurdu Bozbörü, kaçırılan ağabeyi Ural'ı kurtarmak için altı bölgeyi geçip Altay'ın zirvesine yürür. Yolda yaratıklarla karşılaşırsın: ister kılıçla yen, ister töreyle konuşup bağışla.</p>
+    <p class="soluk">Altın çerçeveliler henüz karşılaşmadığın ipuçları.</p>
+    ${liste}
+    <div class="kr-dz"><button class="kr-btn" data-a="bastan">↺ Rehberi baştan göster</button><button class="kr-btn sade" data-a="geri">Kapat</button></div>
+    <p class="imza">Bir Mr. Anduv! yapımıdır.</p>`);
+  bagla(p, '[data-a="bastan"]', () => { bastan(); tost('Rehber açıldı: ipuçları yeniden gösterilecek.'); p.remove(); nasilOynanir(geri); });
+  bagla(p, '[data-a="geri"]', () => { p.remove(); geri && geri(); });
+}
+
+/* ---- Ayarlar ---- */
+export function ayarlar(geri) {
+  const p = perde(`<h2>⚙ Ayarlar</h2>
+    <div class="kr-dz">
+      <button class="kr-btn" data-a="ses">${sesAcik() ? '♪ Ses: Açık' : '✕ Ses: Kapalı'}</button>
+      <button class="kr-btn" data-a="nasil">❓ Nasıl Oynanır</button>
+      ${mobil() ? '<button class="kr-btn" data-a="puan">★ Puan ver</button>' : ''}
+      <button class="kr-btn" data-a="paylas">📣 Arkadaşına öner</button>
+      <div class="kr-etk">Görüş ve öneri</div>
+      <button class="kr-btn" data-a="yaz">✉ Bize yaz</button>
+      <div class="kr-etk">Veriler</div>
+      <button class="kr-btn tehlike" data-a="sil">🗑 Verilerimi sil</button>
+      <button class="kr-btn sade" data-a="geri">Kapat</button>
+    </div>
+    <p class="soluk" style="margin-top:10px">Kurt Yolu ${esc(SURUM)} · ${esc(platform())} · Reklam yok, veri toplanmaz.</p>
+    <p class="imza">Bir Mr. Anduv! yapımıdır.</p>`);
+  bagla(p, '[data-a="ses"]', (b) => { b.textContent = sesDegistir() ? '♪ Ses: Açık' : '✕ Ses: Kapalı'; });
+  bagla(p, '[data-a="nasil"]', () => { p.remove(); nasilOynanir(() => ayarlar(geri)); });
+  bagla(p, '[data-a="puan"]', () => puanVer());
+  bagla(p, '[data-a="paylas"]', () => paylas());
+  bagla(p, '[data-a="yaz"]', () => bizeYaz());
+  bagla(p, '[data-a="sil"]', () => { p.remove(); silOnay(() => ayarlar(geri)); });
+  bagla(p, '[data-a="geri"]', () => { p.remove(); geri && geri(); });
+}
+
+function silOnay(geri) {
+  const p = perde(`<h2>🗑 Verilerimi sil</h2>
+    <p>Bu cihazdaki bütün Kurt Yolu verileri silinir: kayıtlı destanın (bölüm, yoldaşlar, seçimler), ses ayarı ve rehber. Bu işlem geri alınamaz.</p>
+    <p class="soluk">Bu veriler zaten yalnızca bu cihazda duruyor; hiçbir yere gönderilmedi.</p>
+    <div class="kr-yan"><button class="kr-btn tehlike" data-a="evet">Evet, sil</button><button class="kr-btn sade" data-a="hayir">Vazgeç</button></div>`);
+  bagla(p, '[data-a="evet"]', async () => { await verileriSil(); p.remove(); tost('Verilerin silindi.'); setTimeout(() => location.reload(), 900); });
+  bagla(p, '[data-a="hayir"]', () => { p.remove(); geri && geri(); });
+}
+
+/* ---- mola menüsü (haritada ve dövüşte) ---- */
+export function mola(scene, anaMenuyeDon) {
+  if (document.querySelector('.kr-perde')) return;
+  const durdu = dur(scene);
+  const ac = () => {
+    const p = perde(`<h2>❚❚ Mola</h2><div class="kr-dz">
+      <button class="kr-btn" data-a="devam">▶ Devam et</button>
+      <button class="kr-btn" data-a="nasil">❓ Nasıl Oynanır</button>
+      <button class="kr-btn" data-a="ayar">⚙ Ayarlar</button>
+      <button class="kr-btn sade" data-a="menu">Ana Menü</button></div>
+      <p class="soluk" style="margin-top:10px">Destanın kendiliğinden kaydedilir.</p>`);
+    bagla(p, '[data-a="devam"]', () => { p.remove(); surdur(scene, durdu); });
+    bagla(p, '[data-a="nasil"]', () => { p.remove(); nasilOynanir(ac); });
+    bagla(p, '[data-a="ayar"]', () => { p.remove(); ayarlar(ac); });
+    bagla(p, '[data-a="menu"]', () => { p.remove(); surdur(scene, durdu); anaMenuyeDon && anaMenuyeDon(); });
+  };
+  ac();
+}
+
+/* ---- paylaş: telefonun paylaşım menüsü, yoksa tarayıcınınki, yoksa panoya kopyala ---- */
+export async function paylas(metin) {
+  metin ||= 'Kurt Yolu: Temür ile kurdu Bozbörü\'nün Altay\'a uzanan destanı. Vur, bağışla ya da töreyle konuş; Dede Korkut da yolda!';
+  const url = magaza();
+  try {
+    if (mobil()) { await Share.share({ title: 'Kurt Yolu', text: metin, url, dialogTitle: 'Arkadaşına öner' }); return; }
+    if (navigator.share) { await navigator.share({ title: 'Kurt Yolu', text: metin, url }); return; }
+  } catch (e) { if (/cancel|abort/i.test(e?.message || e?.name || '')) return; }
+  try { await navigator.clipboard.writeText(metin + ' ' + url); tost('Bağlantı kopyalandı, istediğin yere yapıştır.'); } catch { tost(url); }
+}
+
+/* ---- bize yaz: hazır e-posta ---- */
+export function ilerleme() {
+  const d = D(), b = d.bayrak || {};
+  const bolum = [1, 2, 3, 4, 5].filter((n) => b['bolum' + n]).length;
+  return `bölüm ${Math.min(6, bolum + 1)}/6${b.final ? ' (bitti)' : ''}, yoldaş ${(d.yoldaslar || []).length}, yiğit ${(d.yigitler || []).length}, bağış ${d.tore || 0}, yenilen ${d.kilic || 0}`;
+}
+export function bizeYaz() {
+  const konu = `Kurt Yolu – Görüş ve öneri (${SURUM}, ${platform()})`;
+  const govde = `Merhaba, oyunla ilgili görüşüm:\n\n\n— Kurt Yolu ${SURUM} · ${platform()} · ${ilerleme()}`;
+  location.href = 'mailto:emreanduvart@gmail.com?subject=' + encodeURIComponent(konu) + '&body=' + encodeURIComponent(govde);
+}
+
+/* ---- puan: yalnız telefonda; 1. ve 3. bölüm sonunda ve finalde, en çok iki kez, yenilgide asla ---- */
+const puanDurum = () => oku(PUAN, { n: 0, tamam: false, son: 0 });
+export function puanSor(an, scene) {
+  if (!mobil()) return false;
+  const pd = puanDurum();
+  if (pd.tamam || pd.n >= 2 || pd.son === an || document.querySelector('.kr-perde')) return false;
+  pd.son = an; pd.n++; yaz(PUAN, pd);
+  const durdu = dur(scene);
+  const p = perde(`<h2>Destan hoşuna gidiyor mu?</h2>
+    <p style="text-align:center">Kurt Yolu'nu beğendiysen mağazada birkaç yıldız, başka yolculara yol gösterir.</p>
+    <div class="kr-dz"><button class="kr-btn" data-a="puan">★ Puan ver</button><button class="kr-btn" data-a="oner">✉ Önerim var</button><button class="kr-btn sade" data-a="sonra">Sonra</button></div>`);
+  const kapat = () => { p.remove(); surdur(scene, durdu); };
+  bagla(p, '[data-a="puan"]', () => { kapat(); puanVer(); });
+  bagla(p, '[data-a="oner"]', () => { kapat(); bizeYaz(); });
+  bagla(p, '[data-a="sonra"]', kapat);
+  return true;
+}
+export async function puanVer() {
+  const pd = puanDurum(); pd.tamam = true; yaz(PUAN, pd);
+  try { if (mobil()) { await InAppReview.requestReview(); return; } } catch { /* mağaza bağlantısına düş */ }
+  try { window.open(magaza(), '_blank'); } catch { location.href = magaza(); }
+}
+
+/* ---- verilerimi sil: kayıt, ses, rehber, puan sorusu (oyunda satın alma yok) ---- */
+export async function verileriSil() {
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith('kurt-yolu') || KAYIT_ANAHTARLARI.includes(k)) localStorage.removeItem(k); } catch { /* */ }
+  try { sessionStorage.clear(); } catch { /* */ }
+  try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch { /* */ }
+}
+
+/* test için */
+if (typeof window !== 'undefined') window.__rehber = { durum, bastan, IPUCU, ayarlar, nasilOynanir, puanSor, paylas, bizeYaz, verileriSil, ilerleme };

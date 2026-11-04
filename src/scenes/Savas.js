@@ -4,6 +4,7 @@ import { D, kaydet } from '../state.js';
 import { YARATIKLAR, YOLDAS_ADI } from '../data/yaratiklar.js';
 import { SFX, muzik } from '../ses.js';
 import { YIGITLER } from '../data/korkut.js';
+import { ipucu, mola } from '../rehber.js';
 
 // Sıra tabanlı dövüş: VUR / BAĞIŞLA / TÖREYLE KONUŞ / EŞYA
 // Düşman turunda kaçma mini oyunu, dolunca GÖK ÖFKESİ.
@@ -68,6 +69,11 @@ export class Savas extends Phaser.Scene {
     this.kacKatmani.setMask(this.maske.createGeometryMask());
     this.mermiler = [];
 
+    // Mola düğmesi (dövüşü durdurur)
+    const molaYazi = yazi(this, W - 12, 12, '❚❚', 16, '#e0a83a', { fontStyle: 'bold' }).setOrigin(1, 0).setDepth(90)
+      .setInteractive({ useHandCursor: true });
+    molaYazi.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); mola(this, () => this.cik('Menu')); });
+
     muzik(this.y.boss || this.y.final ? 'boss' : 'savas');
     this.cameras.main.fadeIn(300);
     this.mesaj(this.y.giris, () => this.sira());
@@ -126,6 +132,7 @@ export class Savas extends Phaser.Scene {
     this.altMenu.setVisible(false);
     this.menu.setVisible(true);
     this.guncelle();
+    ipucu(this, 'savas') || (this.gok >= 100 && ipucu(this, 'gok'));
   }
 
   anaMenu() {
@@ -409,6 +416,7 @@ export class Savas extends Phaser.Scene {
     const carpan = (faz2 ? 0.75 : 1) * (sakin ? 2 : 1);
     this.uretenler = desenler.map((d) => this.time.addEvent({ delay: this.aralik(d) * carpan, loop: true, callback: () => this.uret(d) }));
     this.time.delayedCall(sure, () => this.kacBitti());
+    ipucu(this, 'kac');
   }
 
   aralik(d) { return { oklar: 420, yapraklar: 240, kanat: 560, kokler: 620, kaya: 480, goz: 1000, kar: 200, zehir: 650, alev: 520, golge: 1100, zincir: 1400, su: 300, kum: 160, yarasa: 600, kivilcim: 900 }[d] || 500; }
@@ -596,6 +604,7 @@ export class Savas extends Phaser.Scene {
     if (bolumBoss[this.tur]) { sonraki = 'BolumSonu'; veri = { bolum: bolumBoss[this.tur] }; }
     else if (this.tur === 'karacor') { sonraki = 'Final'; }
     this.mesaj(metin, () => this.cik(sonraki, veri));
+    if (yol === 'tore' && d.yoldaslar.includes(this.tur)) ipucu(this, 'yoldas');
   }
 
   yenilgi() {

@@ -16,12 +16,14 @@
 ## Türkçe
 
 **Kısa açıklama (Google Play, en fazla 80 karakter)**
-Temür ve kurdu Bozbörü ile Altay'a uzanan destan: vur, bağışla, töreyle konuş!
+Dede Korkut ve Türk mitolojisi RPG'si: kurdunla vur, bağışla, töreyle konuş!
 
 **Alt başlık (App Store, en fazla 30 karakter)**
 Bir yiğit ile kurdunun destanı
 
 **Uzun açıklama**
+Kurt Yolu, Türk mitolojisinden ve Dede Korkut hikâyelerinden doğan, piksel sanatlı bir rol yapma (RPG) macerası. Genç Temür ile kurdu Bozbörü'nün Altay'a uzanan destanında her dövüşte seçim senin: vur, bağışla ya da töreyle konuş.
+
 Altınorda diyarı bir kış gecesi Kara Tümen'in baskınına uğradı. Genç Temür'ün ağabeyi Ural kaçırıldı. Ertesi sabah Temür, karda yaralı bir kurt yavrusu buldu. Altay Ata ona Bozbörü adını verdi ve dedi ki: "Her kılıç bir kapı kapar, her merhamet bir kapı açar."
 
 Temür ile Bozbörü'nün yolculuğu Kayın Ormanı'ndan İdil Kıyısı'na, Ural Dağları'ndan Kızılkum çölüne, Ergenekon'un demir dağından Altay'ın zirvesine uzanıyor. Yol boyunca Türk mitolojisinin yaratıklarıyla karşılaşacaksın: Alkarısı, Tepegöz, Evren, Tulpar, Şahmeran, Albastı, Yelbegen ve Erlik'in gölgeleri.
@@ -51,17 +53,36 @@ Bozbörü yolculuk boyunca büyür: yavru bir kurttan, sırtına binilen dev bir
 **Anahtar kelimeler (App Store, en fazla 100 karakter)**
 dede korkut,kurt,bozkurt,türk,mitoloji,rpg,destan,altay,tepegöz,piksel,macera,deli dumrul,şahmeran
 
+
+**Bu sürümde yenilikler (1.1.0, App Store / Google Play; emoji kullanma)**
+Dede Korkut sürümü: 5 boy, 5 Oğuz yiğidi (Basat, Deli Dumrul, Bamsı Beyrek, Kan Turalı, Salur Kazan) ve Kopuz çal.
+Yeni oyuncu rehberi: yeni bir şeyle ilk karşılaştığında kısa ipucu, ana menüde, mola menüsünde ve Ayarlar'da Nasıl Oynanır.
+Haritada ve dövüşte mola menüsü.
+Ayarlar: puan ver, arkadaşına öner, Görüş ve öneri (bize yaz), Verilerimi sil.
+Bölüm sonunda ve finalde başarını paylaş.
+Test ekibimize teşekkürler!
+
+**What's new (1.1.0)**
+The Dede Korkut update: 5 tales, 5 Oghuz heroes and the kopuz.
+New player guide: short tips the first time you meet something new, plus How to Play from the main menu, the pause menu and Settings.
+Pause menu on the map and in battle.
+Settings: rate the game, tell a friend, send feedback, delete my data.
+Share your progress at the end of each chapter and at the finale.
+Thanks to our testers!
+
 ---
 
 ## English
 
 **Short description (Google Play, max 80)**
-A boy and his wolf on an epic journey to Altai: strike, spare or talk it out.
+Turkic mythology pixel RPG: a boy, his wolf and Dede Korkut. Strike or spare!
 
 **Subtitle (App Store, max 30)**
 A boy, a wolf, an epic
 
 **Full description**
+Kurt Yolu is a pixel-art RPG adventure rooted in Turkic mythology and the tales of Dede Korkut. In the epic of young Temür and his wolf Bozbörü every battle is your choice: strike, spare or talk it out.
+
 One winter night the land of Altınorda was raided by the Black Horde, and young Temür's brother Ural was taken. The next morning Temür found a wounded wolf cub in the snow. The wise Altay Ata named it Bozbörü and told him: "Every sword closes a door, every mercy opens one."
 
 Travel with Temür and Bozbörü across the Volga, the Ural Mountains, the Red Sand desert and the iron mountain of Ergenekon up to the peak of the Altai, meeting creatures from Turkic mythology along the way.

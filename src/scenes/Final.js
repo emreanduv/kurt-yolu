@@ -6,6 +6,7 @@ import { SFX, muzik } from '../ses.js';
 import { SON_GIZLI, SON_TORE, SON_KILIC } from '../data/diyaloglar.js';
 import { adKoy } from '../data/korkut.js';
 import { YOLDAS_ADI, TUM_YOLDASLAR } from '../data/yaratiklar.js';
+import { puanSor, paylas } from '../rehber.js';
 
 export class Final extends Phaser.Scene {
   constructor() { super('Final'); }
@@ -92,7 +93,10 @@ export class Final extends Phaser.Scene {
         yazi(this, W / 2, 470, 'Gizli bir son daha var: tüm yoldaşları topla.', 13, '#9fd0ef', { fontStyle: 'italic' }).setOrigin(0.5).setDepth(12);
       }
       buton(this, W / 2, 520, 220, 48, 'Yeni Destan', () => { sifirla(); this.git('Otag'); }, { boyut: 17 }).setDepth(12);
-      buton(this, W / 2, 578, 160, 40, 'Ana Menü', () => this.git('Menu'), { boyut: 14 }).setDepth(12);
+      buton(this, W / 2 - 64, 578, 120, 40, 'Ana Menü', () => this.git('Menu'), { boyut: 14 }).setDepth(12);
+      buton(this, W / 2 + 64, 578, 120, 40, '📣 Paylaş', () => paylas(
+        `Kurt Yolu'nu bitirdim: ${this.son.ad}! ${d.yoldaslar.length}/${TUM_YOLDASLAR.length} yoldaş, ${(d.yigitler || []).length}/5 yiğit. Temür ile Bozbörü'nün destanı:`), { boyut: 14 }).setDepth(12);
+      this.time.delayedCall(900, () => puanSor('final', this));
     } });
   }
 

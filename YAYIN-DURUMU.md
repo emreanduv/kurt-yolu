@@ -28,3 +28,13 @@
 - Üretime çıkış için kişisel hesap kuralı: 12 test kullanıcısıyla 14 gün kapalı test.
 - 1.1 (Dede Korkut ve Oğuz yiğitleri) `surum-1.1` dalında hazır; 1.0 onaylanınca gönderilecek.
 - İmzalı Android paketleri: imza-anahtari/kurt-yolu-1.0.0-*.aab (git dışında).
+
+## 4 Kasım 2026: test ekibinin önerileri (1.1.0'a eklendi)
+- Rehber: yeni bir şeyle ilk karşılaşınca kısa ipucu kartı (harita, dövüş, kaçış, Gök Öfkesi, yoldaş, bölüm sonu, Bozbörü'nün sırtında); "Anladım" / "Rehberi kapat". Eski kayıtlı oyunculara temel ipuçları gösterilmez.
+- Nasıl Oynanır: ana menü, mola menüsü (haritada ve dövüşte ❚❚) ve Ayarlar'dan; "Rehberi baştan göster".
+- Ayarlar (ana menü): ses, ★ Puan ver (yalnız telefonda, `@capacitor-community/in-app-review`), 📣 Arkadaşına öner (`@capacitor/share`), Görüş ve öneri → Bize yaz, Verilerimi sil.
+- Puan sorusu: 1. ve 3. bölüm sonunda ya da finalde, en çok 2 kez, yalnız telefonda; yenilgide asla.
+- Bölüm sonunda ve finalde "📣 Paylaş".
+- Gizlilik politikası güncellendi (sahip, veriler, silme talebi, TR + EN): `store/gizlilik-politikasi.html` → yayındaki sayfa da bu metinle güncellenmeli.
+- App Store kimliği bilinince `src/rehber.js` içindeki `APP_STORE_ID` doldurulmalı (şimdilik mağaza araması yedek).
+- Paket kimliği değişmedi: `com.anduv.kurtyolu`.

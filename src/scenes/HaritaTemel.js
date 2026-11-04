@@ -4,6 +4,7 @@ import { D, kaydet } from '../state.js';
 import { Diyalog } from '../dialog.js';
 import { SFX, muzik, sesAcik, sesDegistir } from '../ses.js';
 import { korkutEkle } from '../korkutHarita.js';
+import { ipucu, mola } from '../rehber.js';
 
 const TEMA = { Otag: 'harita', Orman: 'orman', Idil: 'su', Ural: 'dag', Kizilkum: 'col', Ergenekon: 'magara', Altay: 'altay' };
 
@@ -42,6 +43,7 @@ export class HaritaTemel extends Phaser.Scene {
     this.arayuz();
     muzik(TEMA[this.scene.key] || 'harita');
 
+    this.rehberBekle();
     this.input.on('pointerdown', (p) => this.dokun(p));
     this.input.on('pointermove', (p) => { if (p.isDown && !this.kilit && !this.diyalog.acik) this.hedef = { x: p.worldX, y: p.worldY }; });
   }
@@ -54,10 +56,32 @@ export class HaritaTemel extends Phaser.Scene {
     this.bolgeYazi = yazi(this, W - 12, 11, this.bolgeAdi || '', 14, '#e0a83a').setOrigin(1, 0);
     this.gorevYazi = yazi(this, 12, 44, '', 12, '#f6d37a', { backgroundColor: '#120d08bb', padding: { x: 6, y: 3 } });
     const sesYazi = yazi(this, W - 14, 46, sesAcik() ? '♪' : '✕', 18, '#e0a83a', { fontStyle: 'bold' }).setOrigin(1, 0)
-      .setInteractive({ useHandCursor: true });
+      .setScrollFactor(0).setInteractive({ useHandCursor: true });
     sesYazi.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); this.sesTik = true; sesYazi.setText(sesDegistir() ? '♪' : '✕'); });
-    ust.add([g, this.canYazi, this.bolgeYazi, this.gorevYazi, sesYazi]);
+    // Mola: Devam, Nasıl Oynanır, Ayarlar, Ana Menü
+    const molaYazi = yazi(this, W - 44, 46, '❚❚', 16, '#e0a83a', { fontStyle: 'bold' }).setOrigin(1, 0)
+      .setScrollFactor(0).setInteractive({ useHandCursor: true });
+    molaYazi.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); this.sesTik = true; this.hedef = null; mola(this, () => this.anaMenuyeDon()); });
+    ust.add([g, this.canYazi, this.bolgeYazi, this.gorevYazi, sesYazi, molaYazi]);
     this.guncelleArayuz();
+  }
+
+  // Rehber: diyalog ve sahne geçişi bitince, bu haritada ilk kez görülecek ipucu
+  rehberBekle() {
+    const z = this.time.addEvent({ delay: 500, loop: true, callback: () => {
+      if (this.kilit || this.diyalog.acik) return;
+      z.remove();
+      if (!ipucu(this, 'harita') && this.binek) ipucu(this, 'binek');
+    } });
+  }
+
+  anaMenuyeDon() {
+    D().bolge = this.scene.key;
+    D().konum = { x: this.temur.x, y: this.temur.y };
+    kaydet();
+    this.kilit = true;
+    this.cameras.main.fadeOut(300);
+    this.time.delayedCall(320, () => this.scene.start('Menu'));
   }
 
   guncelleArayuz() {

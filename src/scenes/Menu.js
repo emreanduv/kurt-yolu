@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { W, H, OFS, RENK, BASLIK, yazi, buton, imza } from '../theme.js';
 import { D, kayitVar, yukle, sifirla } from '../state.js';
 import { muzik, sesAcik, sesDegistir } from '../ses.js';
+import { nasilOynanir, ayarlar, paylas } from '../rehber.js';
 
 export class Menu extends Phaser.Scene {
   constructor() { super('Menu'); }
@@ -37,13 +38,18 @@ export class Menu extends Phaser.Scene {
 
     const devam = kayitVar();
     let onay = false;
-    const yeni = buton(this, W / 2, 470, 220, 52, 'Yeni Destan', () => {
+    const yeni = buton(this, W / 2, 452, 220, 50, 'Yeni Destan', () => {
       if (devam && !onay) { onay = true; yeni.etiket.setText('Emin misin? Kayıt silinir'); yeni.etiket.setFontSize(14); return; }
       sifirla();
       this.basla();
     }, { boyut: 20 });
-    const dv = buton(this, W / 2, 536, 220, 52, 'Devam Et', () => { yukle(); this.basla(); }, { boyut: 20 });
+    const dv = buton(this, W / 2, 512, 220, 50, 'Devam Et', () => { yukle(); this.basla(); }, { boyut: 20 });
     dv.pasif(!devam);
+    // Nasıl Oynanır, Ayarlar ve Arkadaşına öner (test ekibinin önerisi)
+    const sesEtiket = () => sesBtn?.etiket.setText(sesAcik() ? '♪' : '✕');
+    buton(this, W / 2 - 82, 566, 156, 38, '❓ Nasıl Oynanır', () => nasilOynanir(), { boyut: 14 });
+    buton(this, W / 2 + 82, 566, 156, 38, '⚙ Ayarlar', () => ayarlar(sesEtiket), { boyut: 14 });
+    buton(this, 92, 28, 160, 36, '📣 Arkadaşına öner', () => paylas(), { boyut: 13 });
 
     imza(this, 640 + OFS - 18);
 

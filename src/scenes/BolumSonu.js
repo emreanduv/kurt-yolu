@@ -10,6 +10,7 @@ import {
 } from '../data/diyaloglar.js';
 import { YOLDAS_ADI } from '../data/yaratiklar.js';
 import { SOYLAMALAR, YIGITLER } from '../data/korkut.js';
+import { ipucu, puanSor, paylas } from '../rehber.js';
 
 // Bölüm sonları: hikâye, ödüller (can, güç) ve sonraki bölgeye geçiş
 const BOLUMLER = {
@@ -129,10 +130,14 @@ export class BolumSonu extends Phaser.Scene {
       this.cameras.main.fadeOut(400);
       this.time.delayedCall(420, () => this.scene.start(b.sonraki));
     }, { boyut: 17 });
-    buton(this, W / 2, 562, 160, 40, 'Ana Menü', () => {
+    buton(this, W / 2 - 64, 562, 120, 40, 'Ana Menü', () => {
       this.cameras.main.fadeOut(400);
       this.time.delayedCall(420, () => this.scene.start('Menu'));
     }, { boyut: 14 });
+    buton(this, W / 2 + 64, 562, 120, 40, '📣 Paylaş', () => paylas(
+      `Kurt Yolu'nda ${this.bolum}. bölümü (${b.ad}) bitirdim! ${d.yoldaslar.length} yoldaş, ${yol.toLowerCase()}. Temür ile Bozbörü'nün destanı:`), { boyut: 14 });
     imza(this, 640 + OFS - 18);
+    // Olumlu an: ilk kez görülen bölüm sonunda rehber, 1. ve 3. bölümde nazik puan sorusu (yalnız telefonda)
+    this.time.delayedCall(700, () => { if (!ipucu(this, 'bolum') && (this.bolum === 1 || this.bolum === 3)) puanSor('bolum' + this.bolum, this); });
   }
 }
