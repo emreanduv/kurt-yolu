@@ -15,6 +15,8 @@ export const yeniDurum = () => ({
   bayrak: {},             // giris, sifaliOt, tepegoz, bolum1 ...
   borubuyudu: false,
   guc: 1,                 // Temür'ün vuruş gücü çarpanı (bölümlerle artar)
+  seviye: 1,              // SV: yalnız düşman yenerek (kılıç yolu) kazanılan tecrübeyle artar, bağışlamak tecrübe vermez
+  tecrube: 0,
 });
 
 let durum = yeniDurum();
@@ -35,6 +37,19 @@ export function yukle() {
 
 export function kayitVar() {
   try { return !!localStorage.getItem(ANAHTAR); } catch (e) { return false; }
+}
+
+// Seviye eşikleri (toplam tecrübe) ve seviye başına kalıcı can artışı
+export const SV_ESIK = [0, 10, 30, 70, 120, 200, 300, 500, 800, 1200, 1700, 2500];
+export const SV_CAN = 4;
+export const svGuc = () => 1 + 0.07 * ((durum.seviye || 1) - 1);
+export function tecrubeEkle(n) {
+  durum.tecrube = (durum.tecrube || 0) + n;
+  let atladi = 0;
+  while ((durum.seviye || 1) < SV_ESIK.length && durum.tecrube >= SV_ESIK[durum.seviye || 1]) {
+    durum.seviye = (durum.seviye || 1) + 1; durum.maxCan += SV_CAN; durum.can += SV_CAN; atladi++;
+  }
+  return atladi;
 }
 
 export function sifirla() { durum = yeniDurum(); kaydet(); }

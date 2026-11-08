@@ -28,7 +28,7 @@ export const magaza = () => (platform() === 'ios' ? APPSTORE : PLAY);
 /* ---- ipuçları: [başlık, metin] ---- */
 export const IPUCU = {
   harita: ['🐾 Yürümek ve konuşmak', 'Gitmek istediğin yere dokun ya da parmağını sürükle; Bozbörü peşinden gelir. Bir kişiye dokununca yanına yürür, konuşursun. Parlayan eşyalar yan görevdir. Oyun kendiliğinden kaydedilir; ❚❚ ile mola verirsin.'],
-  savas: ['⚔ Dövüş', 'VUR ile saldırırsın: işaret altın bölgedeyken dokun. TÖREYLE KONUŞ düşmanın öfkesini düşürür. Öfke çubuğu yeterince inince BAĞIŞLA; bağışlanan bazı yaratıklar yoldaşın olur. EŞYA / YOLDAŞ menüsünde kımız, yoldaşlar ve yiğitler var.'],
+  savas: ['⚔ Dövüş', 'VUR ile saldırırsın: işaret bir kez geçer, altın bölgedeyken dokun. TÖREYLE KONUŞ menüsünde önce Gözle ile düşmanı tanı, sonra konuşarak öfkesini düşür. Düşmanın adı sararınca BAĞIŞLA; bağışlanan bazı yaratıklar yoldaşın olur. BAĞIŞLA menüsünden kaçabilirsin de (boss dövüşlerinden kaçılmaz). Tecrübe ve seviye (SV) yalnız düşman yenerek gelir. EŞYA / YOLDAŞ menüsünde kımız, yoldaşlar ve yiğitler var.'],
   kac: ['❤ Kaçış', 'Düşman saldırırken kalbi parmağınla sürükle; oklardan, alevlerden ve gölgelerden kaç. Kutunun içinde kaldığın sürece süre bitince sıra yine sende.'],
   gok: ['✦ Gök Öfkesi', 'Gök çubuğu doldu! Vurdukça ve hasar aldıkça dolar. Ekranın altındaki GÖK ÖFKESİ düğmesiyle Bozbörü ile birlikte büyük bir saldırı yaparsın.'],
   yoldas: ['🐺 Yoldaşlar', 'Bağışladığın yaratık yoldaşın oldu. Dövüşte EŞYA / YOLDAŞ menüsünden her yoldaşı bir kez çağırabilirsin; her birinin kendi yeteneği var. Bütün yoldaşları toplayan gizli sonu görür.'],

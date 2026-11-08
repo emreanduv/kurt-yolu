@@ -1,12 +1,13 @@
 import Phaser from 'phaser';
 import { W, H, OFS, RENK, BASLIK, yazi, buton } from '../theme.js';
-import { D, kaydet } from '../state.js';
+import { D, kaydet, svGuc, tecrubeEkle } from '../state.js';
 import { YARATIKLAR, YOLDAS_ADI } from '../data/yaratiklar.js';
 import { SFX, muzik } from '../ses.js';
 import { YIGITLER } from '../data/korkut.js';
 import { ipucu, mola } from '../rehber.js';
 
-// Sıra tabanlı dövüş: VUR / BAĞIŞLA / TÖREYLE KONUŞ / EŞYA
+// Sıra tabanlı dövüş: VUR / BAĞIŞLA (bağışla, kaç) / TÖREYLE KONUŞ (gözle + konuşmalar) / EŞYA
+// Bağışlanabilir düşmanın adı sararır. Tecrübe ve seviye yalnız düşman yenerek gelir.
 // Düşman turunda kaçma mini oyunu, dolunca GÖK ÖFKESİ.
 const KUTU = { x: 50, y: 340, w: 260, h: 160 };
 
@@ -42,7 +43,7 @@ export class Savas extends Phaser.Scene {
     if (this.y.boss) this.dusman.y = 262;
     this.tweens.add({ targets: this.dusman, y: this.dusman.y - 6, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 
-    yazi(this, 16, 14, this.y.ad, 18, '#f6d37a', { fontFamily: BASLIK, fontStyle: 'bold' });
+    this.adYazi = yazi(this, 16, 14, this.y.ad, 18, '#f3e6c8', { fontFamily: BASLIK, fontStyle: 'bold' });
     this.canBar = this.bar(16, 42, 'Can', 0xb83a2b);
     this.ofkeBar = this.bar(16, 62, 'Öfke', 0xe0602a);
 
@@ -107,7 +108,8 @@ export class Savas extends Phaser.Scene {
     this.barAyarla(this.canBar, this.dCan / this.y.can);
     this.barAyarla(this.ofkeBar, this.ofke / 100);
     this.barAyarla(this.gokBar, this.gok / 100);
-    this.oyuncuYazi.setText(`Temür & Bozbörü  ❤ ${d.can}/${d.maxCan}`);
+    this.oyuncuYazi.setText(`Temür & Bozbörü  SV ${d.seviye || 1}  ❤ ${d.can}/${d.maxCan}`);
+    this.adYazi?.setColor(this.ofke <= this.y.esik ? '#ffe14d' : '#f3e6c8');   // bağışlanabilir: ad sarı
     this.gokBtn?.setVisible(this.gok >= 100 && this.durum === 'menu');
   }
 
@@ -186,8 +188,8 @@ export class Savas extends Phaser.Scene {
     g.lineStyle(2, RENK.altin).strokeRoundedRect(cx - w / 2, y - 18, w, 36, 6);
     const isaret = this.add.rectangle(cx - w / 2 + 6, y, 6, 44, 0xffffff);
     const hiz = this.y.boss ? 1.25 : 1;
-    const tw = this.tweens.add({ targets: isaret, x: cx + w / 2 - 6, duration: 900 / hiz, yoyo: true, repeat: 2,
-      onComplete: () => sonuc() });
+    const tw = this.tweens.add({ targets: isaret, x: cx + w / 2 - 6, duration: 1300 / hiz,   // tek geçiş: dokunmazsan ıska
+      onComplete: () => { isaret.x = cx + w; sonuc(); } });
     let bitti = false;
     const sonuc = () => {
       if (bitti) return; bitti = true;
@@ -195,7 +197,7 @@ export class Savas extends Phaser.Scene {
       tw.stop();
       const fark = Math.abs(isaret.x - cx);
       let hasar = 0, metin;
-      const guc = D().guc || 1;
+      const guc = (D().guc || 1) * svGuc();
       if (fark <= 18) { hasar = Math.round(8 * guc); metin = 'Tam isabet! Temür\'ün oku hedefi deldi!'; }
       else if (fark <= 70) { hasar = Math.round(5 * guc); metin = 'Kılıç darbesi isabet etti.'; }
       else if (fark <= 140) { hasar = Math.round(2 * guc); metin = 'Sıyırdı...'; }
@@ -234,6 +236,19 @@ export class Savas extends Phaser.Scene {
 
   // ---- BAĞIŞLA ----
   bagisla() {
+    const olur = this.ofke <= this.y.esik;
+    this.secenekler([
+      { metin: olur ? '🕊 Bağışla  (artık savaşmak istemiyor)' : '🕊 Bağışla', fn: () => this.bagislaDene() },
+      { metin: this.y.boss || this.y.final ? '🏃 Kaç  (bu dövüşten kaçılmaz)' : '🏃 Kaç', fn: () => this.kacDene() },
+    ]);
+  }
+  kacDene() {
+    if (this.y.boss || this.y.final) { SFX.bagisFail(); return this.mesaj('Kaçacak yer yok! Bu dövüşten kaçılmaz.', () => this.dusmanTuru()); }
+    if (Math.random() < 0.6) { SFX.konus(); kaydet(); return this.mesaj('Temür ve Bozbörü çalıların arasından sıvıştı.', () => this.cik(this.donus)); }
+    SFX.bagisFail();
+    this.mesaj(`${this.y.ad} yolu kesti, kaçamadın!`, () => this.dusmanTuru());
+  }
+  bagislaDene() {
     if (this.ofke <= this.y.esik) return this.zafer('tore');
     SFX.bagisFail();
     this.mesaj(`${this.y.ad} hâlâ öfkeli. Önce TÖREYLE KONUŞ, öfkesini dindir.`, () => this.dusmanTuru());
@@ -241,7 +256,12 @@ export class Savas extends Phaser.Scene {
 
   // ---- TÖREYLE KONUŞ ----
   konusMenu() {
-    this.secenekler(this.y.konusma.map((k) => ({ metin: k.metin, fn: () => this.konus(k) })));
+    this.secenekler([{ metin: '👁 Gözle', fn: () => this.gozle() }, ...this.y.konusma.map((k) => ({ metin: k.metin, fn: () => this.konus(k) }))]);
+  }
+  gozle() {
+    SFX.konus();
+    const durum = this.ofke <= this.y.esik ? 'Artık savaşmak istemiyor.' : this.ofke >= 80 ? 'Gözü dönmüş.' : 'Öfkeli ama dinliyor.';
+    this.mesaj(`${this.y.ad}: Can ${this.dCan}/${this.y.can} · Vuruş ${this.y.hasar} · Öfke ${this.ofke}. ${durum}`, () => this.dusmanTuru());
   }
 
   sartSaglandi(sart) {
@@ -591,7 +611,9 @@ export class Savas extends Phaser.Scene {
     } else {
       if (this.y.yigit && !(d.yigitler || []).includes(this.y.yigit)) (d.yigitler = d.yigitler || []).push(this.y.yigit);
       d.kilic++;
-      metin = `${this.y.ad} yenildi.`;
+      const tp = Math.round(this.y.can / 3) + this.y.hasar + (this.y.boss ? 15 : 0) + (this.y.final ? 50 : 0);
+      const sv = tecrubeEkle(tp);
+      metin = `${this.y.ad} yenildi. ${tp} tecrübe kazandın.` + (sv ? ` Seviye ${d.seviye}! Can +${sv * 4}.` : '');
       this.tweens.add({ targets: this.dusman, alpha: 0, y: this.dusman.y + 20, duration: 600 });
     }
     if (this.y.boss) { d.bayrak[this.tur] = true; d.bayrak[this.tur + 'Yol'] = yol; }

@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { W, H, OFS, RENK, BASLIK, yazi, buton, imza } from '../theme.js';
-import { D, kaydet } from '../state.js';
+import { D, kaydet, SV_CAN } from '../state.js';
 import { Diyalog } from '../dialog.js';
 import { SFX, muzik } from '../ses.js';
 import {
@@ -101,7 +101,7 @@ export class BolumSonu extends Phaser.Scene {
   bitirAsil(ekCan) {
     const d = D(), b = BOLUMLER[this.bolum];
     d.bayrak['bolum' + this.bolum] = true;
-    const kalici = (d.gorev?.aglar?.bitti ? 5 : 0) + (d.bayrak.bahadirYol === 'tore' ? 5 : 0);
+    const kalici = ((d.seviye || 1) - 1) * SV_CAN + (d.gorev?.aglar?.bitti ? 5 : 0) + (d.bayrak.bahadirYol === 'tore' ? 5 : 0);
     d.maxCan = Math.max(d.maxCan, b.maxCan + kalici);
     d.can = d.maxCan;
     d.kimiz = Math.max(d.kimiz, 3) + 1;

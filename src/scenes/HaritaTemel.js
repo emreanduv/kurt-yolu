@@ -19,7 +19,7 @@ export class HaritaTemel extends Phaser.Scene {
     this.ziplama = 0;
     this.engeller = [];
     this.kisiler = [];
-    this.tetikler = [];
+    this.tetikler = []; this.tetikHazir = false;
     this.events.once('create', () => korkutEkle(this));
   }
 
@@ -189,8 +189,12 @@ export class HaritaTemel extends Phaser.Scene {
     this.temur.setDepth(this.temur.y);
     if (!this.binek) this.temur.y += Math.sin(t / 70) * 0.15;
 
+    // Sahne açıldığında Temür bir tetiğin içindeyse (dövüşten kaçıp dönünce) o tetik, Temür dışarı çıkana kadar bekler
+    if (!this.tetikHazir) { this.tetikHazir = true; for (const tk of this.tetikler) if (tk.r.contains(this.temur.x, this.temur.y)) tk.bekle = true; }
     for (const tk of this.tetikler) {
-      if (tk.aktif && tk.r.contains(this.temur.x, this.temur.y)) { tk.aktif = false; tk.fn(); }
+      const icinde = tk.r.contains(this.temur.x, this.temur.y);
+      if (!icinde) tk.bekle = false;
+      else if (tk.aktif && !tk.bekle) { tk.aktif = false; tk.fn(); }
     }
     this.takip(dt);
   }
