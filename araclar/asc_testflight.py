@@ -11,7 +11,16 @@ def api(m,p,b=None):
         with urllib.request.urlopen(r) as f: x=f.read(); return json.loads(x) if x else {}
     except urllib.error.HTTPError as e: out.append(f'HATA {m} {p.split("?")[0]} {e.code} {e.read().decode()[:300]}'); return None
 A=api('GET','v1/apps?filter[bundleId]=com.anduv.kurtyolu')['data'][0]['id']
-b=api('GET',f'v1/builds?filter[app]={A}&sort=-uploadedDate&limit=1')['data'][0]; B=b['id']; out.append('build '+b['attributes']['version'])
+# İstenen build numarası (BUILD) işlenip hazır olana kadar 30 dakikaya dek bekle; verilmezse son build
+HEDEF=os.environ.get('BUILD','').strip()
+for _ in range(60):
+    q=f'v1/builds?filter[app]={A}&sort=-uploadedDate&limit=1'+(f'&filter[version]={HEDEF}' if HEDEF else '')
+    d=(api('GET',q) or {}).get('data') or []
+    if d and d[0]['attributes'].get('processingState')=='VALID': break
+    print('bekleniyor:', d[0]['attributes'].get('processingState') if d else 'henüz görünmüyor'); time.sleep(30)
+b=d[0]; B=b['id']; out.append('build '+b['attributes']['version']+' '+str(b['attributes'].get('processingState')))
+if b['attributes'].get('usesNonExemptEncryption') is None:
+    api('PATCH',f'v1/builds/{B}',{'data':{'type':'builds','id':B,'attributes':{'usesNonExemptEncryption':False}}})
 g=[x for x in api('GET',f'v1/apps/{A}/betaGroups')['data'] if x['attributes']['name']=='Mr. Anduv! Testçiler'][0]['id']
 if api('POST',f'v1/betaGroups/{g}/relationships/builds',{'data':[{'type':'builds','id':B}]}) is not None: out.append('dış gruba eklendi')
 l=api('GET',f'v1/builds/{B}/betaBuildLocalizations')

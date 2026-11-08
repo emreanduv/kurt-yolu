@@ -2,6 +2,9 @@ name: TestFlight dış test gönderimi
 on:
   workflow_dispatch:
     inputs:
+      build:
+        description: "Build numarası (boşsa son build)"
+        default: ""
       not:
         description: "Test edenlere not"
         default: "Yenilikler: oyuncu rehberi, Nasıl Oynanır, mola menüsü ve Ayarlar."
@@ -13,13 +16,14 @@ permissions:
 jobs:
   gonder:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Anahtar
         env: { P8: "${{ secrets.ASC_KEY_P8 }}" }
         run: mkdir -p ~/private_keys && printf '%s' "$P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
       - run: pip3 install --quiet pyjwt cryptography
-      - env: { NOT: "${{ inputs.not }}" }
+      - env: { NOT: "${{ inputs.not }}", BUILD: "${{ inputs.build }}" }
         run: python3 araclar/asc_testflight.py
       - name: Rapor
         if: always()
