@@ -3,6 +3,7 @@ import { HaritaTemel } from './HaritaTemel.js';
 import { D, kaydet } from '../state.js';
 import { GIRIS, ALTAY_ATA_ILK, ALTAY_ATA_SONRA, KOYLULER, ATLAR_BULUNDU } from '../data/diyaloglar.js';
 import { W, H, yazi } from '../theme.js';
+import { otagSanatHazirla, golge } from '../harita/otagSanat.js';
 
 const GW = 480, GH = 1000;
 
@@ -10,17 +11,18 @@ export class Otag extends HaritaTemel {
   constructor() { super('Otag'); this.bolgeAdi = 'Altınorda Otağı'; }
 
   create() {
+    otagSanatHazirla(this, GW, GH);
     this.zemin();
     this.kur({ genislik: GW, yukseklik: GH, baslangic: { x: 240, y: 900 } });
 
     // Otağlar (keçe çadırlar)
-    [[90, 640], [390, 620], [120, 400], [370, 380], [240, 250]].forEach(([x, y]) => this.otag(x, y));
+    [[90, 640, 'kirmizi'], [390, 620, 'mavi'], [120, 400, 'yesil'], [370, 380, 'kirmizi'], [240, 250, 'mavi']].forEach(([x, y, r]) => this.otag(x, y, r));
+    this.susle();
     // Ateş ve kazan
     this.ates(240, 520);
 
     // Altay Ata
-    const ata = this.add.image(240, 470, 'temur').setOrigin(0.5, 1).setTint(0xd8d8f0).setDepth(470);
-    this.add.rectangle(254, 470, 3, 46, 0x7a5230).setOrigin(0.5, 1).setDepth(471);
+    const ata = this.add.image(240, 470, 'k_ata').setOrigin(0.5, 1).setDepth(470);
     yazi(this, 240, 410, 'Altay Ata', 11, '#f6d37a').setOrigin(0.5).setDepth(472);
     this.kisi(ata, () => (D().bayrak.ata ? ALTAY_ATA_SONRA : ALTAY_ATA_ILK), {
       sonra: () => {
@@ -29,9 +31,9 @@ export class Otag extends HaritaTemel {
     });
 
     // Köylüler
-    this.kisi(this.add.image(80, 760, 'temur').setOrigin(0.5, 1).setTint(0xf0c0a0).setDepth(760), KOYLULER.asci);
-    this.kisi(this.add.image(400, 720, 'temur').setOrigin(0.5, 1).setTint(0xa0c0a0).setDepth(720), KOYLULER.coban);
-    this.kisi(this.add.image(330, 860, 'temur').setOrigin(0.5, 1).setScale(0.75).setTint(0xffd0e0).setDepth(860), KOYLULER.cocuk);
+    this.kisi(this.add.image(80, 760, 'k_asci').setOrigin(0.5, 1).setDepth(760), KOYLULER.asci);
+    this.kisi(this.add.image(400, 720, 'k_coban').setOrigin(0.5, 1).setDepth(720), KOYLULER.coban);
+    this.kisi(this.add.image(330, 860, 'k_cocuk').setOrigin(0.5, 1).setScale(0.75).setDepth(860), KOYLULER.cocuk);
 
     // Yan görev: çobanın kaçan atları
     this.toplama('atlar', 'Kaçan atlar', [[440, 900, 'at'], [40, 520, 'at'], [450, 250, 'at']], () => {
@@ -79,41 +81,38 @@ export class Otag extends HaritaTemel {
   }
 
   zemin() {
-    const g = this.add.graphics().setDepth(0);
-    g.fillStyle(0x8a7a3a).fillRect(0, 0, GW, GH);
-    const r = new Phaser.Math.RandomDataGenerator(['otag']);
-    for (let i = 0; i < 900; i++) {
-      g.fillStyle(r.pick([0x9c8a42, 0x7a6c32, 0xb09a4c, 0x6f6a30]), 1);
-      g.fillRect(r.between(0, GW), r.between(0, GH), r.between(2, 5), r.between(2, 6));
+    this.add.image(0, 0, 'o_zemin').setOrigin(0).setDepth(0);
+    // çit (kuzey kapısının iki yanında)
+    for (let x = 0; x < GW; x += 48) {
+      if (x + 48 <= 196 || x >= 290) this.add.image(x, 120, 'o_cit').setOrigin(0, 1).setDepth(120);
     }
-    // yol
-    g.fillStyle(0x6b5530, 1).fillRect(210, 0, 60, GH);
-    for (let i = 0; i < 160; i++) { g.fillStyle(0x5a4628).fillRect(r.between(212, 266), r.between(0, GH), 3, 3); }
-    // çit
-    g.fillStyle(0x5a3a20);
-    for (let x = 0; x < GW; x += 16) { if (x < 160 || x > 310) { g.fillRect(x, 96, 4, 22); this.engel(x - 4, 92, 24, 30); } }
-    g.fillRect(0, 104, 160, 3).fillRect(320, 104, 160, 3);
+    for (let x = 0; x < GW; x += 16) { if (x < 160 || x > 310) this.engel(x - 4, 92, 24, 30); }
   }
 
-  otag(x, y) {
-    const g = this.add.graphics().setDepth(y);
-    g.fillStyle(0x24170c, 0.35).fillEllipse(x, y + 4, 100, 26);
-    g.fillStyle(0xe9dcc0).fillRect(x - 44, y - 50, 88, 50);
-    g.fillStyle(0xd8c7a2).fillTriangle(x - 52, y - 48, x, y - 92, x + 52, y - 48);
-    g.lineStyle(3, 0xa8322a).lineBetween(x - 44, y - 30, x + 44, y - 30);
-    g.lineStyle(2, 0xe0a83a).lineBetween(x - 44, y - 26, x + 44, y - 26);
-    g.fillStyle(0x6b4423).fillRect(x - 10, y - 26, 20, 26);
-    g.fillStyle(0xa8322a).fillCircle(x, y - 92, 4);
+  otag(x, y, renk = 'kirmizi') {
+    golge(this, x + 4, y + 2, 108, 26, 1);
+    this.add.image(x, y + 6, 'o_otag_' + renk).setOrigin(0.5, 1).setDepth(y);
     this.engel(x - 48, y - 60, 96, 62);
   }
 
+  // Obanın gündelik hayatı: tuğlar, saman, keçe sereni, kımız tulumu
+  susle() {
+    [[186, 128], [294, 128]].forEach(([x, y]) => { golge(this, x, y, 22, 8, 1); this.add.image(x, y, 'o_tug').setOrigin(0.5, 1).setDepth(y); this.engel(x - 6, y - 10, 12, 12); });
+    [[30, 300], [52, 318], [450, 470]].forEach(([x, y]) => { golge(this, x, y, 50, 12, 1); this.add.image(x, y, 'o_saman').setOrigin(0.5, 1).setDepth(y); this.engel(x - 26, y - 22, 52, 22); });
+    golge(this, 400, 520, 70, 12, 1); this.add.image(400, 520, 'o_seren').setOrigin(0.5, 1).setDepth(520); this.engel(364, 498, 72, 22);
+    golge(this, 282, 478, 26, 8, 1); this.add.image(282, 478, 'o_tulum').setOrigin(0.5, 1).setDepth(478);
+  }
+
   ates(x, y) {
-    const g = this.add.graphics().setDepth(y);
-    g.fillStyle(0x3a2a1c).fillCircle(x, y, 18);
-    g.fillStyle(0x6d6a63);
-    for (let a = 0; a < 8; a++) g.fillCircle(x + Math.cos(a) * 18, y + Math.sin(a) * 12, 4);
-    const alev = this.add.ellipse(x, y - 6, 18, 26, 0xe0602a).setDepth(y + 1);
-    const ic = this.add.ellipse(x, y - 4, 9, 14, 0xf6d37a).setDepth(y + 2);
+    const g = this.add.graphics().setDepth(y - 2);
+    g.fillStyle(0x3a2a1c).fillEllipse(x, y + 2, 40, 22);
+    for (let a = 0; a < 10; a++) {
+      const ax = x + Math.cos(a * 0.63) * 20, ay = y + 2 + Math.sin(a * 0.63) * 11;
+      g.fillStyle(0x8d8a80).fillRect(ax - 4, ay - 3, 8, 6); g.fillStyle(0xb4b0a4).fillRect(ax - 4, ay - 3, 6, 2);
+    }
+    this.add.image(x, y + 10, 'o_kazan').setOrigin(0.5, 1).setDepth(y + 3);
+    const alev = this.add.ellipse(x, y + 2, 18, 22, 0xe0602a).setDepth(y + 1);
+    const ic = this.add.ellipse(x, y + 4, 9, 12, 0xf6d37a).setDepth(y + 2);
     this.tweens.add({ targets: [alev, ic], scaleY: 1.25, scaleX: 0.85, duration: 180, yoyo: true, repeat: -1 });
     this.engel(x - 22, y - 16, 44, 30);
   }

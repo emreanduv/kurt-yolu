@@ -765,6 +765,11 @@ export function dokulariUret(scene) {
   }
   piksel(scene, 'kemer', KEMER, 3);
   for (const [ad, h] of Object.entries({ at: AT, deve: DEVE, ag: AG, yumurta: YUMURTA, koruk: KORUK, tamga: TAMGA })) piksel(scene, ad, h, 3);
+  // Oba halkı (yeni çizimler)
+  piksel(scene, 'k_ata', KORKUT, 3, { A: '#2f4f7a', w: '#e9eef6', y: '#c9a24a', T: '#7a5230' });
+  piksel(scene, 'k_asci', TEMUR, 3, { r: '#e9e6dc', R: '#f6f2e8', y: '#a8322a', h: '#a8322a', H: '#c94a35' });
+  piksel(scene, 'k_coban', TEMUR, 3, { r: '#4e7d3a', R: '#77a64f', h: '#e9e6dc', H: '#f6f2e8', y: '#8a5a2e' });
+  piksel(scene, 'k_cocuk', TEMUR, 3, { r: '#c9a24a', R: '#e6c46a', h: '#3a2a1c', H: '#5a4030', y: '#3f7fb5' });
   piksel(scene, 'korkut', KORKUT, 3);
   piksel(scene, 'b_korkut', KORKUT, 6);
   piksel(scene, 'kopuz', KOPUZ, 3);
