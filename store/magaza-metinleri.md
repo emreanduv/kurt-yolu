@@ -54,6 +54,15 @@ Bozbörü yolculuk boyunca büyür: yavru bir kurttan, sırtına binilen dev bir
 dede korkut,kurt,bozkurt,türk,mitoloji,rpg,destan,altay,tepegöz,piksel,macera,deli dumrul,şahmeran
 
 
+**Bu sürümde yenilikler (1.2.0, App Store / Google Play; emoji kullanma)**
+Bütün bölgeler baştan çizildi: sonbahar kayınları, akıntılı nehirler, karlı çamlar, kum tepeleri, demir dağın kapısı ve Altay'ın taş basamakları.
+Yeni mod: Bozkır Sınavı. Destanı bitirince açılır; 1923 dalga, 25 dalgada bir menzil ve bekçi, 100 dalgada bir Dede Korkut sözü. Sonunda Bozbörü Ak Börü olur.
+Tüccar Kerim ve Yaşlı Demirci'ye yeni görünüm.
+
+**What's new (1.2.0)**
+Every region redrawn: autumn beeches, flowing rivers, snowy pines, desert dunes, the iron mountain gate and Altay's stone stairs.
+New mode: Steppe Trial. Unlocks after the finale; 1923 waves, a checkpoint and guardian every 25 waves, a Dede Korkut saying every 100. Finish it and Bozbörü becomes the White Wolf.
+
 **Bu sürümde yenilikler (1.1.0, App Store / Google Play; emoji kullanma)**
 Dede Korkut sürümü: 5 boy, 5 Oğuz yiğidi (Basat, Deli Dumrul, Bamsı Beyrek, Kan Turalı, Salur Kazan) ve Kopuz çal.
 Yeni oyuncu rehberi: yeni bir şeyle ilk karşılaştığında kısa ipucu, ana menüde, mola menüsünde ve Ayarlar'da Nasıl Oynanır.

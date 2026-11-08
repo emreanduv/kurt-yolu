@@ -4,7 +4,7 @@ on:
     inputs:
       version_name:
         description: "Sürüm adı (ör. 1.0.0)"
-        default: "1.0.0"
+        default: "1.2.0"
 env:
   ASC_KEY_ID: DJSHKK6T3P
   ASC_ISSUER_ID: f4943ef8-df6f-42c8-a561-58554097ea35
@@ -14,6 +14,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Yayın öncesi kontrol
+        run: bash araclar/yayin-kontrol.sh "${{ inputs.version_name }}"
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Xcode 26 seç
