@@ -3,7 +3,7 @@
 Bir Mr. Anduv! yapımıdır.
 
 Altınorda diyarından genç Temür ve kurt yoldaşı Bozbörü'nün, kaçırılan ağabeyi Ural'ı kurtarmak için
-Altay'ın zirvesine uzanan yolculuğu. Undertale tarzı dövüş + hafif yoldaş toplama.
+Altay'ın zirvesine uzanan yolculuğu. Sıra tabanlı merhamet dövüşü + hafif yoldaş toplama.
 
 ## Çalıştırma
 
