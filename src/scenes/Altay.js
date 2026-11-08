@@ -22,6 +22,7 @@ export class Altay extends HaritaTemel {
   create() {
     this.zemin();
     this.kur({ genislik: GW, yukseklik: GH, baslangic: { x: 260, y: 1450 } });
+    this.tuccar(160, 1400);                                  // seyyar tüccar (akçe → erzak, teçhizat)
 
     this.atlama(220, UCURUM + 50, 220, UCURUM - 64);
     this.atlama(320, UCURUM - 50, 320, UCURUM + 64, '⤵');

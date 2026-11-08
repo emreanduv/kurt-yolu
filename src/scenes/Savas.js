@@ -5,6 +5,7 @@ import { YARATIKLAR, YOLDAS_ADI } from '../data/yaratiklar.js';
 import { SFX, muzik } from '../ses.js';
 import { YIGITLER } from '../data/korkut.js';
 import { ipucu, mola } from '../rehber.js';
+import { silahCarpani, zirhAzalt, tilsimCarpani, akceOdulu } from '../dukkan.js';
 
 // Sıra tabanlı dövüş: VUR / BAĞIŞLA (bağışla, kaç) / TÖREYLE KONUŞ (gözle + konuşmalar) / EŞYA
 // Bağışlanabilir düşmanın adı sararır. Tecrübe ve seviye yalnız düşman yenerek gelir.
@@ -197,7 +198,7 @@ export class Savas extends Phaser.Scene {
       tw.stop();
       const fark = Math.abs(isaret.x - cx);
       let hasar = 0, metin;
-      const guc = (D().guc || 1) * svGuc();
+      const guc = (D().guc || 1) * svGuc() * silahCarpani();
       if (fark <= 18) { hasar = Math.round(8 * guc); metin = 'Tam isabet! Temür\'ün oku hedefi deldi!'; }
       else if (fark <= 70) { hasar = Math.round(5 * guc); metin = 'Kılıç darbesi isabet etti.'; }
       else if (fark <= 140) { hasar = Math.round(2 * guc); metin = 'Sıyırdı...'; }
@@ -214,7 +215,7 @@ export class Savas extends Phaser.Scene {
     this.time.delayedCall(200, () => this.input.on('pointerdown', sonuc));
   }
 
-  gokCarpan() { return D().bayrak.akboru ? 1.6 : 1; }
+  gokCarpan() { return (D().bayrak.akboru ? 1.6 : 1) * tilsimCarpani(); }
 
   vurGoster(hasar, ofkelendir = true) {
     this.dCan = Math.max(0, this.dCan - hasar);
@@ -299,6 +300,8 @@ export class Savas extends Phaser.Scene {
       metin: `Kımız iç (+12 can)  ×${d.kimiz}`, pasif: d.kimiz <= 0 || d.can >= d.maxCan,
       fn: () => { d.kimiz--; this.iyiles(12); this.mesaj('Temür kımızı kana kana içti. Can +12', () => this.dusmanTuru()); },
     }];
+    if (d.kurut) liste.push({ metin: `Kurut ye (+25 can)  ×${d.kurut}`, pasif: d.can >= d.maxCan, fn: () => { d.kurut--; this.iyiles(25); this.mesaj('Temür sert kurutu dişledi. Can +25', () => this.dusmanTuru()); } });
+    if (d.bal) liste.push({ metin: `Bal şerbeti iç (canı doldurur)  ×${d.bal}`, pasif: d.can >= d.maxCan, fn: () => { d.bal--; this.iyiles(d.maxCan); this.mesaj('Bal şerbeti damarlarına can verdi. Can doldu!', () => this.dusmanTuru()); } });
     if (d.bayrak.kopuz) liste.push({ metin: 'Kopuz çal (öfke −25)', pasif: this.kopuzCalindi, fn: () => this.kopuz() });
     (d.yigitler || []).forEach((id) => {
       liste.push({ metin: `${YIGITLER[id].ad}: ${YIGITLER[id].aciklama}`, pasif: this.kullanilan.has(id), fn: () => this.yigit(id) });
@@ -566,7 +569,7 @@ export class Savas extends Phaser.Scene {
     if (this.kalkan) { this.kalkan = false; this.mesajYazi.setText('Tepegöz saldırıyı karşıladı!'); return; }
     SFX.hasarAl();
     const d = D();
-    d.can = Math.max(0, d.can - this.y.hasar);
+    d.can = Math.max(0, d.can - Math.max(1, this.y.hasar - zirhAzalt()));   // zırh hasarı azaltır (en az 1)
     this.gok = Math.min(100, this.gok + Math.round(8 * this.gokCarpan()));
     this.cameras.main.shake(120, 0.012);
     if (d.can <= 0 && this.olumsuz) {
@@ -616,6 +619,7 @@ export class Savas extends Phaser.Scene {
       metin = `${this.y.ad} yenildi. ${tp} tecrübe kazandın.` + (sv ? ` Seviye ${d.seviye}! Can +${sv * 4}.` : '');
       this.tweens.add({ targets: this.dusman, alpha: 0, y: this.dusman.y + 20, duration: 600 });
     }
+    const akce = akceOdulu(this.y); d.akce = (d.akce || 0) + akce; metin += `  +${akce} akçe.`;
     if (this.y.boss) { d.bayrak[this.tur] = true; d.bayrak[this.tur + 'Yol'] = yol; }
     // Her zaferden sonra biraz toparlan
     d.can = Math.min(d.maxCan, d.can + 4);

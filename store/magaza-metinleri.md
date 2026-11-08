@@ -58,10 +58,14 @@ dede korkut,kurt,bozkurt,türk,mitoloji,rpg,destan,altay,tepegöz,piksel,macera,
 Bütün bölgeler baştan çizildi: sonbahar kayınları, akıntılı nehirler, karlı çamlar, kum tepeleri, demir dağın kapısı ve Altay'ın taş basamakları.
 Yeni mod: Bozkır Sınavı. Destanı bitirince açılır; 1923 dalga, 25 dalgada bir menzil ve bekçi, 100 dalgada bir Dede Korkut sözü. Sonunda Bozbörü Ak Börü olur.
 Tüccar Kerim ve Yaşlı Demirci'ye yeni görünüm.
+Dövüş kuralları yenilendi: bağışlanabilir düşmanın adı sararır, BAĞIŞLA menüsünde Kaç, TÖREYLE KONUŞ menüsünde Gözle, tek geçişli vuruş çubuğu; düşman yenerek tecrübe ve seviye kazanılır.
+Akçe ve seyyar tüccar: dövüşlerden akçe kazan, her bölgedeki tüccardan kımız, kurut, bal şerbeti, daha güçlü silah, zırh ve Kam Tılsımı al.
 
 **What's new (1.2.0)**
 Every region redrawn: autumn beeches, flowing rivers, snowy pines, desert dunes, the iron mountain gate and Altay's stone stairs.
 New mode: Steppe Trial. Unlocks after the finale; 1923 waves, a checkpoint and guardian every 25 waves, a Dede Korkut saying every 100. Finish it and Bozbörü becomes the White Wolf.
+Reworked battles: a spareable enemy's name turns yellow, Flee under SPARE, Check under TALK, a single-pass attack bar; defeating enemies earns experience and levels.
+Coins and travelling merchants: earn coins in battle and buy kumis, kurut, honey sherbet, stronger weapons, armour and a shaman's charm in every region.
 
 **Bu sürümde yenilikler (1.1.0, App Store / Google Play; emoji kullanma)**
 Dede Korkut sürümü: 5 boy, 5 Oğuz yiğidi (Basat, Deli Dumrul, Bamsı Beyrek, Kan Turalı, Salur Kazan) ve Kopuz çal.

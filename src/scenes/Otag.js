@@ -14,6 +14,7 @@ export class Otag extends HaritaTemel {
     otagSanatHazirla(this, GW, GH);
     this.zemin();
     this.kur({ genislik: GW, yukseklik: GH, baslangic: { x: 240, y: 900 } });
+    this.tuccar(150, 880);                                  // seyyar tüccar (akçe → erzak, teçhizat)
 
     // Otağlar (keçe çadırlar)
     [[90, 640, 'kirmizi'], [390, 620, 'mavi'], [120, 400, 'yesil'], [370, 380, 'kirmizi'], [240, 250, 'mavi']].forEach(([x, y, r]) => this.otag(x, y, r));

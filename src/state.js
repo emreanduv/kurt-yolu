@@ -15,6 +15,9 @@ export const yeniDurum = () => ({
   bayrak: {},             // giris, sifaliOt, tepegoz, bolum1 ...
   borubuyudu: false,
   guc: 1,                 // Temür'ün vuruş gücü çarpanı (bölümlerle artar)
+  akce: 0,                // dövüşlerden kazanılan para (seyyar tüccarda harcanır)
+  kurut: 0, bal: 0,       // erzak (kımız yukarıda)
+  silah: 0, zirh: 0, tilsim: false,   // teçhizat (dukkan.js)
   seviye: 1,              // SV: yalnız düşman yenerek (kılıç yolu) kazanılan tecrübeyle artar, bağışlamak tecrübe vermez
   tecrube: 0,
 });

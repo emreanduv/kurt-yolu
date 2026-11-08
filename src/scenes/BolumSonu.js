@@ -123,7 +123,7 @@ export class BolumSonu extends Phaser.Scene {
     const yol = d.tore >= d.kilic ? 'Töre yolu' : 'Kılıç yolu';
     const ys = d.yoldaslar.length ? d.yoldaslar.map((i) => YOLDAS_ADI[i]).join(', ') : 'Yok';
     const yg = (d.yigitler || []).length ? d.yigitler.map((i) => YIGITLER[i].ad).join(', ') : 'Yok';
-    yazi(this, 40, 122, `Bağışlanan: ${d.tore}   Yenilen: ${d.kilic}\nYolun: ${yol}\nYoldaşlar: ${ys}\nYiğitler: ${yg}\nCan: ${d.maxCan}   Güç: ×${d.guc.toFixed(1)}`, 15, '#f3e6c8',
+    yazi(this, 40, 122, `Bağışlanan: ${d.tore}   Yenilen: ${d.kilic}\nYolun: ${yol}\nYoldaşlar: ${ys}\nYiğitler: ${yg}\nCan: ${d.maxCan}   Güç: ×${d.guc.toFixed(1)}   Akçe: ${d.akce || 0}`, 15, '#f3e6c8',
       { lineSpacing: 8, wordWrap: { width: W - 80 } });
 
     buton(this, W / 2, 500, 250, 52, `Devam: ${b.sonrakiAd}`, () => {

@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { dukkanAc } from '../dukkan.js';
 import { W, H, RENK, yazi, buton } from '../theme.js';
 import { D, kaydet } from '../state.js';
 import { Diyalog } from '../dialog.js';
@@ -86,7 +87,7 @@ export class HaritaTemel extends Phaser.Scene {
 
   guncelleArayuz() {
     const d = D();
-    this.canYazi?.setText(`❤ ${d.can}/${d.maxCan}   Kımız ${d.kimiz}   Yoldaş ${d.yoldaslar.length}`);
+    this.canYazi?.setText(`❤ ${d.can}/${d.maxCan}  Kımız ${d.kimiz}  Akçe ${d.akce || 0}`);
     const satirlar = (this.gorevler || []).filter((g) => !g.kayit.bitti).map((g) => `◆ ${g.ad} ${g.kayit.alinan.length}/${g.toplam}`);
     if (this.ekSatir) satirlar.push(this.ekSatir);
     this.gorevYazi?.setText(satirlar.join('\n')).setVisible(satirlar.length > 0);
@@ -128,6 +129,13 @@ export class HaritaTemel extends Phaser.Scene {
     const o = { img, satirlar, menzil: opts.menzil ?? 46, ...opts };
     this.kisiler.push(o);
     return o;
+  }
+
+  /* seyyar tüccar: her bölgede, akçeyle erzak ve teçhizat satar */
+  tuccar(x, y) {
+    const img = this.add.image(x, y, 'k_tuccar').setOrigin(0.5, 1).setDepth(y);
+    yazi(this, x, y - 64, 'Tüccar', 11, '#f6d37a').setOrigin(0.5).setDepth(y + 2);
+    this.kisi(img, [{ kim: 'Seyyar Tüccar', metin: 'Selam yiğit! Yol uzun, kesen dolu mu? Erzak da var, iyi demir de.' }], { sonra: () => dukkanAc(this, this.scene.key) });
   }
 
   tetik(x, y, w, h, fn) { this.tetikler.push({ r: new Phaser.Geom.Rectangle(x, y, w, h), fn, aktif: true }); }

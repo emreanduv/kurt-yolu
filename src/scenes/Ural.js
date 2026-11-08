@@ -22,6 +22,7 @@ export class Ural extends HaritaTemel {
   create() {
     this.zemin();
     this.kur({ genislik: GW, yukseklik: GH, baslangic: { x: 260, y: 1540 } });
+    this.tuccar(160, 1490);                                  // seyyar tüccar (akçe → erzak, teçhizat)
 
     YARIKLAR.forEach((y) => {
       this.atlama(200, y + 50, 200, y - 64);

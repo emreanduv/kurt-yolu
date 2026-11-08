@@ -23,6 +23,7 @@ export class Orman extends HaritaTemel {
   create() {
     this.zemin();
     this.kur({ genislik: GW, yukseklik: GH, baslangic: { x: 260, y: 1440 } });
+    this.tuccar(160, 1390);                                  // seyyar tüccar (akçe → erzak, teçhizat)
 
     DUSMANLAR.forEach(([id, tur, x, y]) => {
       if (D().yenilenler.includes(id)) return;
