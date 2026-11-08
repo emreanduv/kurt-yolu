@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { HaritaTemel } from './HaritaTemel.js';
+import { kumSanatHazirla, kumZemini, kumTepesi, vaha } from '../harita/kumSanat.js';
 import { D, kaydet } from '../state.js';
 import { KIZILKUM_GIRIS, DEVELER_BULUNDU, KUYU, SUSUZ } from '../data/diyaloglar.js';
 import { YARATIKLAR } from '../data/yaratiklar.js';
@@ -47,7 +48,7 @@ export class Kizilkum extends HaritaTemel {
     });
 
     // Tüccar Kerim
-    const kerim = this.add.image(340, 1490, 'temur').setOrigin(0.5, 1).setTint(0xe8c890).setDepth(1490);
+    const kerim = this.add.image(340, 1490, 'k_tuccar').setOrigin(0.5, 1).setDepth(1490);
     yazi(this, 340, 1432, 'Tüccar Kerim', 11, '#f6d37a').setOrigin(0.5).setDepth(1491);
     this.kisi(kerim, () => (D().bayrak.kervan
       ? [{ kim: 'Tüccar Kerim', metin: 'Develerim sayende kurtuldu. Su tulumlarını sakla, Saruca\'nın askerleri susuz.' }]
@@ -109,44 +110,38 @@ export class Kizilkum extends HaritaTemel {
   }
 
   kuyu(x, y) {
-    const g = this.add.graphics().setDepth(y);
-    g.fillStyle(0x8a7a5a).fillEllipse(x, y, 54, 26);
-    g.fillStyle(0x2a4560).fillEllipse(x, y - 2, 34, 14);
-    g.fillStyle(0x5a3a20).fillRect(x - 24, y - 40, 4, 38).fillRect(x + 20, y - 40, 4, 38).fillRect(x - 24, y - 42, 48, 4);
+    this.add.ellipse(x + 4, y + 8, 64, 16, 0x7a5a2a, 0.35).setDepth(1);
+    this.add.image(x, y, 'k_kuyu').setOrigin(0.5, 43.5 / 57).setDepth(y);
     this.engel(x - 24, y - 10, 48, 16);
     yazi(this, x, y - 56, 'Kuyu', 11, '#dff2ff').setOrigin(0.5).setDepth(y + 1);
   }
 
   zemin() {
-    const g = this.add.graphics().setDepth(0);
-    g.fillStyle(0xd9b36a).fillRect(0, 0, GW, GH);
+    kumSanatHazirla(this);
+    const z = kumZemini(this, GW, GH);
+    this.add.image(0, 0, 'k_zemin').setOrigin(0).setDepth(0);
     const r = new Phaser.Math.RandomDataGenerator(['kizilkum']);
-    for (let i = 0; i < 1000; i++) {
-      g.fillStyle(r.pick([0xe2c07a, 0xc9a05a, 0xd0a860, 0xb8893e]));
-      g.fillRect(r.between(0, GW), r.between(0, GH), r.between(2, 7), r.between(1, 3));
-    }
     // kum tepeleri
     for (let i = 0; i < 26; i++) {
       const x = r.between(0, GW), y = r.between(300, GH - 60);
       if (Math.abs(x - 260) < 90) continue;
       const onemli = [...KUYULAR, [480, 1150], [50, 820], [480, 380], ...DUSMANLAR.map((d) => [d[2], d[3]])];
       if (onemli.some(([kx, ky]) => Math.abs(x - kx) < 110 && Math.abs(y - ky) < 90)) continue;
-      g.fillStyle(0xc9a05a).fillEllipse(x, y, 120, 40);
-      g.fillStyle(0xe2c07a).fillEllipse(x - 10, y - 6, 90, 22);
+      kumTepesi(z, x, y);
       this.engel(x - 40, y - 10, 80, 20);
     }
+    vaha(z);
     // saksağul çalıları
     for (let i = 0; i < 50; i++) {
       const x = r.between(10, GW - 10), y = r.between(320, GH - 30);
       if (Math.abs(x - 260) < 70) continue;
-      const k = this.add.graphics().setDepth(y);
-      k.lineStyle(2, 0x6b5a3a);
-      for (let j = 0; j < 5; j++) k.lineBetween(x, y, x + r.between(-12, 12), y - r.between(10, 20));
-      k.fillStyle(0x8a9a5a).fillCircle(x - 6, y - 16, 3).fillCircle(x + 7, y - 14, 3);
+      this.add.image(x, y + 2, 'k_saksagul' + r.between(0, 1)).setOrigin(0.5, 1).setDepth(y);
     }
-    // Saruca'nın vahası
-    g.fillStyle(0x7f9f55).fillEllipse(260, 230, 320, 160);
-    g.fillStyle(0x3f7fb5).fillEllipse(260, 210, 110, 40);
-    g.fillStyle(0x7a2020).fillTriangle(130, 210, 160, 160, 190, 210).fillTriangle(330, 210, 360, 160, 390, 210);
+    // Saruca'nın vahası: kızıl çadırlar ve ılgınlar
+    [[160, 210], [360, 210]].forEach(([x, y]) => {
+      this.add.ellipse(x + 4, y, 70, 12, 0x3a2a10, 0.3).setDepth(1);
+      this.add.image(x, y + 3, 'k_cadir').setOrigin(0.5, 1).setDepth(y);
+    });
+    [[112, 236], [408, 236], [200, 286], [330, 290]].forEach(([x, y]) => this.add.image(x, y, 'k_kavak').setOrigin(0.5, 1).setDepth(y));
   }
 }

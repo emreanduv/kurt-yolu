@@ -1,6 +1,9 @@
 // Otağ'ın yeni piksel çizimleri: keçe otağlar, çit, tuğlar, kazan, kımız tulumu, ot, çiçek.
 // Hepsi kodla, piksel piksel çiziliyor. Sonbahar bozkırı paleti.
 import Phaser from 'phaser';
+import { tuval as tuvalTemel, golge } from './piksel.js';
+
+export { golge };
 
 const R = {
   k: '#2a1a0e', // dış hat
@@ -25,41 +28,7 @@ const R = {
   M: '#b88450',
 };
 
-// Küçük piksel tuval: noktaları işaretle, sonra dış hattı otomatik çiz
-function tuval(w, h) {
-  const p = Array.from({ length: h }, () => Array(w).fill(null));
-  return {
-    w, h, p,
-    nokta(x, y, c) { if (x >= 0 && y >= 0 && x < w && y < h) p[y][x] = c; },
-    dikdortgen(x, y, ww, hh, c) { for (let j = y; j < y + hh; j++) for (let i = x; i < x + ww; i++) this.nokta(i, j, c); },
-    cizgi(x0, y0, x1, y1, c, sadeceDolu = false) {
-      const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
-      let e = dx + dy;
-      for (;;) {
-        if (!sadeceDolu || p[y0]?.[x0]) this.nokta(x0, y0, c);
-        if (x0 === x1 && y0 === y1) break;
-        const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; }
-      }
-    },
-    hat() {
-      const q = p.map((r) => r.slice());
-      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-        if (q[y][x]) continue;
-        if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => q[y + b]?.[x + a] && q[y + b][x + a] !== 'k')) p[y][x] = 'k';
-      }
-    },
-    doku(scene, anahtar, olcek = 3) {
-      if (scene.textures.exists(anahtar)) return;
-      const tex = scene.textures.createCanvas(anahtar, w * olcek, h * olcek);
-      const ctx = tex.getContext();
-      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-        const c = p[y][x]; if (!c) continue;
-        ctx.fillStyle = R[c] || c; ctx.fillRect(x * olcek, y * olcek, olcek, olcek);
-      }
-      tex.refresh();
-    },
-  };
-}
+const tuval = (w, h) => tuvalTemel(w, h, R);
 
 // Keçe otağ: tündüklü kubbe, ip bağları, süslü kuşak, kafesli duvar, oymalı kapı
 function otagDokusu(scene, anahtar, kusak) {
@@ -176,8 +145,4 @@ export function otagSanatHazirla(scene, gw, gh) {
   otagDokusu(scene, 'o_otag_yesil', '#3f6b2a');
   citDokusu(scene); tugDokusu(scene); kazanDokusu(scene); tulumDokusu(scene); samanDokusu(scene); serenDokusu(scene);
   zeminDokusu(scene, gw, gh);
-}
-
-export function golge(scene, x, y, w, h, derinlik) {
-  return scene.add.ellipse(x, y, w, h, 0x24170c, 0.3).setDepth(derinlik);
 }

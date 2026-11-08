@@ -65,10 +65,8 @@ export function korkutEkle(s) {
     } else {
       const y = insan(s, 'y_dumrul', b.x - 120, b.y - 220, 'Deli Dumrul');
       // kuru çayın üstündeki köprü
-      const g = s.add.graphics().setDepth(y.p.y - 40);
-      g.fillStyle(0xb8893e, 0.7).fillRect(y.p.x - 70, y.p.y + 6, 140, 16);
-      g.fillStyle(0x7a5230);
-      for (let i = -60; i <= 54; i += 12) g.fillRect(y.p.x + i, y.p.y + 2, 8, 24);
+      s.add.ellipse(y.p.x, y.p.y + 16, 150, 26, 0xb8893e, 0.5).setDepth(1);
+      s.add.image(y.p.x, y.p.y + 14, 'i_kopru').setDepth(y.p.y - 40);
       s.kisi(y.img, YK.dumrulGiris, { sonra: () => s.dovus('dumrul', 'idil_dumrul') });
     }
   }
@@ -76,10 +74,7 @@ export function korkutEkle(s) {
   if (s.scene.key === 'Ural' && !has('beyrek')) {
     const y = insan(s, 'y_beyrek', b.x + 120, b.y - 200, 'Bamsı Beyrek');
     // açık kafes
-    const g = s.add.graphics().setDepth(y.p.y + 2);
-    g.lineStyle(3, 0x5a5f66);
-    for (let i = -22; i <= 22; i += 11) g.lineBetween(y.p.x + i, y.p.y - 52, y.p.x + i, y.p.y);
-    g.lineBetween(y.p.x - 22, y.p.y - 52, y.p.x + 22, y.p.y - 52);
+    const g = s.add.image(y.p.x, y.p.y + 4, 'u_kafes').setOrigin(0.5, 1).setDepth(y.p.y + 2);
     const yp = yerBul(s, b.x - 160, b.y - 520);
     s.toplama('beyrekYay', 'Beyrek\'in yayı', [[yp.x, yp.y, 'yay']], () => {
       d.bayrak.yay = true; kaydet();

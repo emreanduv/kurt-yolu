@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { HaritaTemel } from './HaritaTemel.js';
+import { ergenekonSanatHazirla, ergenekonZemini } from '../harita/ergenekonSanat.js';
 import { D, kaydet } from '../state.js';
 import { ERGENEKON_GIRIS, KORUKLER_BULUNDU, TAMGA_BULUNDU, BEKCI_KORUK_YOK } from '../data/diyaloglar.js';
 import { YARATIKLAR } from '../data/yaratiklar.js';
@@ -32,7 +33,7 @@ export class Ergenekon extends HaritaTemel {
 
     // Yaşlı Demirci ve ocak
     this.ocak(400, 1430);
-    const demirci = this.add.image(340, 1460, 'temur').setOrigin(0.5, 1).setTint(0xb0a090).setDepth(1460);
+    const demirci = this.add.image(340, 1460, 'k_demirci').setOrigin(0.5, 1).setDepth(1460);
     yazi(this, 340, 1402, 'Yaşlı Demirci', 11, '#f6d37a').setOrigin(0.5).setDepth(1461);
     this.kisi(demirci, () => (D().gorev?.koruk?.bitti
       ? [{ kim: 'Yaşlı Demirci', metin: 'Körükler hazır. Kapıdaki Bekçi\'yi geç, gerisini ocaklar halleder.' }]
@@ -114,46 +115,29 @@ export class Ergenekon extends HaritaTemel {
   }
 
   ocak(x, y) {
-    const g = this.add.graphics().setDepth(y);
-    g.fillStyle(0x3a3540).fillRect(x - 22, y - 30, 44, 30);
-    g.fillStyle(0x1a1520).fillRect(x - 12, y - 22, 24, 18);
+    this.add.ellipse(x + 4, y + 2, 60, 12, 0x000000, 0.35).setDepth(1);
+    this.add.image(x, y + 2, 'e_ocak').setOrigin(0.5, 1).setDepth(y);
+    this.add.image(x + 42, y + 12, 'e_ors').setOrigin(0.5, 1).setDepth(y + 14);
     const alev = this.add.ellipse(x, y - 12, 14, 18, 0xff9a3a).setDepth(y + 1);
     this.tweens.add({ targets: alev, scaleY: 1.3, duration: 160, yoyo: true, repeat: -1 });
     this.engel(x - 24, y - 20, 48, 22);
   }
 
   zemin() {
-    const g = this.add.graphics().setDepth(0);
-    g.fillStyle(0x2a2622).fillRect(0, 0, GW, GH);
+    const yolX = (y) => 260 + Math.sin(y / 150) * 70;
+    ergenekonSanatHazirla(this);
+    this.add.image(0, 0, ergenekonZemini(this, GW, GH, yolX)).setOrigin(0).setDepth(0);
     const r = new Phaser.Math.RandomDataGenerator(['ergenekon']);
-    for (let i = 0; i < 1100; i++) {
-      g.fillStyle(r.pick([0x332e29, 0x231f1b, 0x3a342e, 0x2e2925]));
-      g.fillRect(r.between(0, GW), r.between(0, GH), r.between(2, 6), r.between(2, 6));
-    }
-    // mağara yolu
-    g.fillStyle(0x3d3730);
-    for (let y = 0; y < GH; y += 7) g.fillEllipse(260 + Math.sin(y / 150) * 70, y, 70, 12);
-    // demir damarları
-    for (let i = 0; i < 60; i++) {
-      const x = r.between(0, GW), y = r.between(0, GH);
-      g.lineStyle(2, r.pick([0x5a5f66, 0x7a5a3a, 0x9aa0a8]), 0.7);
-      g.lineBetween(x, y, x + r.between(-20, 20), y + r.between(-20, 20));
-    }
     // sarkıt ve kayalar (engel)
     for (let i = 0; i < 70; i++) {
       const y = r.between(330, GH - 40), x = r.between(10, GW - 10);
-      if (Math.abs(x - (260 + Math.sin(y / 150) * 70)) < 75) continue;
+      if (Math.abs(x - yolX(y)) < 75) continue;
       if ([[470, 1190], [55, 880], [465, 560], [70, 420], [400, 1430]].some(([a, b]) => Math.abs(x - a) < 50 && Math.abs(y - b) < 50)) continue;
-      const k = this.add.graphics().setDepth(y);
       const w = r.between(16, 30);
-      k.fillStyle(r.pick([0x4a443d, 0x5a5f66, 0x3d3730])).fillTriangle(x - w / 2, y, x, y - w * 1.2, x + w / 2, y);
+      this.add.ellipse(x + 3, y + 1, w + 10, 8, 0x000000, 0.35).setDepth(1);
+      this.add.image(x, y + 3, 'e_kaya' + (w < 21 ? 0 : w < 26 ? 1 : 2)).setOrigin(0.5, 1).setDepth(y).setFlipX(r.frac() < 0.5);
       this.engel(x - w / 3, y - 8, (w * 2) / 3, 10);
     }
-    // demir dağın kapısı
-    g.fillStyle(0x5a5f66).fillRect(0, 60, GW, 120);
-    g.fillStyle(0x9aa0a8).fillRect(0, 60, GW, 6);
-    g.fillStyle(0x3a3f46).fillRect(200, 90, 120, 90);
-    g.lineStyle(3, 0x9aa0a8).strokeRect(200, 90, 120, 90);
     this.engel(0, 60, GW, 120);
   }
 }

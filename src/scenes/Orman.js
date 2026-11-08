@@ -1,5 +1,7 @@
 import Phaser from 'phaser';
 import { HaritaTemel } from './HaritaTemel.js';
+import { ormanSanatHazirla, ormanZemini } from '../harita/ormanSanat.js';
+import { golge } from '../harita/piksel.js';
 import { D, kaydet } from '../state.js';
 import { OT_BULUNDU } from '../data/diyaloglar.js';
 import { YARATIKLAR } from '../data/yaratiklar.js';
@@ -86,43 +88,29 @@ export class Orman extends HaritaTemel {
   }
 
   zemin() {
-    const g = this.add.graphics().setDepth(0);
-    g.fillStyle(0x2f4a24).fillRect(0, 0, GW, GH);
+    const yolX = (y) => 260 + Math.sin(y / 180) * 70;
+    ormanSanatHazirla(this);
+    this.add.image(0, 0, ormanZemini(this, GW, GH, yolX)).setOrigin(0).setDepth(0);
     const r = new Phaser.Math.RandomDataGenerator(['orman']);
-    for (let i = 0; i < 1200; i++) {
-      g.fillStyle(r.pick([0x3a5a2c, 0x26401e, 0x45683a, 0x2a3f1f]));
-      g.fillRect(r.between(0, GW), r.between(0, GH), r.between(2, 6), r.between(2, 6));
-    }
-    // kıvrılan patika
-    g.fillStyle(0x5a4628);
-    for (let y = 0; y < GH; y += 6) {
-      const x = 260 + Math.sin(y / 180) * 70;
-      g.fillEllipse(x, y, 74, 14);
-    }
     // ağaçlar (patikadan uzak olanlar)
     for (let i = 0; i < 150; i++) {
       const y = r.between(40, GH - 40);
       const x = r.between(10, GW - 10);
-      const yol = 260 + Math.sin(y / 180) * 70;
-      if (Math.abs(x - yol) < 80) continue;
+      if (Math.abs(x - yolX(y)) < 80) continue;
       if (Math.abs(x - 455) < 40 && Math.abs(y - 650) < 40) continue;
       if (y < 380 && Math.abs(x - 260) < 140) continue; // Tepegöz alanı açık
       this.agac(x, y, r);
     }
     // otun yanındaki kaya
-    g.fillStyle(0x6d6a63).fillEllipse(478, 650, 34, 24);
+    golge(this, 478, 660, 40, 10, 1, 0.35);
+    this.add.image(478, 652, 'f_kaya').setDepth(650);
     this.engel(462, 638, 32, 22);
-    // açıklık
-    g.fillStyle(0x4a5a2c).fillEllipse(260, 230, 280, 200);
   }
 
   agac(x, y, r) {
-    const g = this.add.graphics().setDepth(y);
-    g.fillStyle(0x1a120a, 0.3).fillEllipse(x, y + 2, 34, 10);
-    g.fillStyle(0xd9d4c6).fillRect(x - 4, y - 34, 8, 34); // kayın gövdesi
-    g.fillStyle(0x2b2b2b).fillRect(x - 4, y - 24, 4, 2).fillRect(x, y - 14, 4, 2);
-    const ton = r.pick([0x4e7d3a, 0x3f6b2a, 0x5d8c45]);
-    g.fillStyle(ton).fillCircle(x, y - 46, 20).fillCircle(x - 14, y - 36, 14).fillCircle(x + 14, y - 36, 14);
+    golge(this, x + 3, y + 1, 40, 12, 1, 0.35);
+    const ton = r.pick(['yesil', 'koyu', 'yesil', 'bakir']);
+    this.add.image(x, y + 3, 'f_kayin_' + ton).setOrigin(0.5, 1).setDepth(y).setFlipX(r.frac() < 0.5);
     this.engel(x - 6, y - 8, 12, 10);
   }
 }
