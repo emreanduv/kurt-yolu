@@ -3,6 +3,7 @@ import { W, H, OFS, RENK, BASLIK, yazi, buton, imza } from '../theme.js';
 import { D, kayitVar, yukle, sifirla } from '../state.js';
 import { muzik, sesAcik, sesDegistir } from '../ses.js';
 import { nasilOynanir, ayarlar, paylas } from '../rehber.js';
+import { sinavAcikMi, sinavDurum, SON_DALGA } from './Sinav.js';
 
 export class Menu extends Phaser.Scene {
   constructor() { super('Menu'); }
@@ -38,17 +39,25 @@ export class Menu extends Phaser.Scene {
 
     const devam = kayitVar();
     let onay = false;
-    const yeni = buton(this, W / 2, 452, 220, 50, 'Yeni Destan', () => {
+    const yeni = buton(this, W / 2, 440, 220, 46, 'Yeni Destan', () => {
       if (devam && !onay) { onay = true; yeni.etiket.setText('Emin misin? Kayıt silinir'); yeni.etiket.setFontSize(14); return; }
       sifirla();
       this.basla();
     }, { boyut: 20 });
-    const dv = buton(this, W / 2, 512, 220, 50, 'Devam Et', () => { yukle(); this.basla(); }, { boyut: 20 });
+    const dv = buton(this, W / 2, 494, 220, 46, 'Devam Et', () => { yukle(); this.basla(); }, { boyut: 20 });
     dv.pasif(!devam);
     // Nasıl Oynanır, Ayarlar ve Arkadaşına öner (test ekibinin önerisi)
     const sesEtiket = () => sesBtn?.etiket.setText(sesAcik() ? '♪' : '✕');
-    buton(this, W / 2 - 82, 566, 156, 38, '❓ Nasıl Oynanır', () => nasilOynanir(), { boyut: 14 });
-    buton(this, W / 2 + 82, 566, 156, 38, '⚙ Ayarlar', () => ayarlar(sesEtiket), { boyut: 14 });
+    buton(this, W / 2 - 82, 594, 156, 36, '❓ Nasıl Oynanır', () => nasilOynanir(), { boyut: 14 });
+    buton(this, W / 2 + 82, 594, 156, 36, '⚙ Ayarlar', () => ayarlar(sesEtiket), { boyut: 14 });
+    // Bozkır Sınavı: finalden sonra açılır
+    const sv = sinavDurum(), acik = sinavAcikMi();
+    const svEtiket = !acik ? '🔒 Bozkır Sınavı · destanı bitir' : sv.bitti ? '✦ Bozkır Sınavı · Ak Börü' : sv.en ? `🐺 Bozkır Sınavı · ${sv.en}/${SON_DALGA}` : '🐺 Bozkır Sınavı';
+    const sb = buton(this, W / 2, 545, 220, 38, svEtiket, () => {
+      this.cameras.main.fadeOut(400, 0, 0, 0);
+      this.time.delayedCall(420, () => this.scene.start('Sinav'));
+    }, { boyut: 14 });
+    sb.pasif(!acik);
     buton(this, 92, 28, 160, 36, '📣 Arkadaşına öner', () => paylas(), { boyut: 13 });
 
     imza(this, 640 + OFS - 18);

@@ -12,7 +12,7 @@ import { ipucu, mola } from '../rehber.js';
 const KUTU = { x: 50, y: 340, w: 260, h: 160 };
 
 export class Savas extends Phaser.Scene {
-  constructor() { super('Savas'); }
+  constructor(anahtar = 'Savas') { super(anahtar); }
 
   init(data) {
     this.tur = data.yaratik;

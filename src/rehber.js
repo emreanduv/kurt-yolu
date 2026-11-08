@@ -33,9 +33,10 @@ export const IPUCU = {
   gok: ['✦ Gök Öfkesi', 'Gök çubuğu doldu! Vurdukça ve hasar aldıkça dolar. Ekranın altındaki GÖK ÖFKESİ düğmesiyle Bozbörü ile birlikte büyük bir saldırı yaparsın.'],
   yoldas: ['🐺 Yoldaşlar', 'Bağışladığın yaratık yoldaşın oldu. Dövüşte EŞYA / YOLDAŞ menüsünden her yoldaşı bir kez çağırabilirsin; her birinin kendi yeteneği var. Bütün yoldaşları toplayan gizli sonu görür.'],
   bolum: ['🔥 Bölüm sonu', 'Her bölümün sonunda canın ve gücün artar, kımızın tazelenir. Töre ya da kılıç: seçtiğin yol sonu değiştirir.'],
+  sinav: ['🐺 Bozkır Sınavı', 'Finalden sonra açılan meydan okuma: 1923 dalga. Her dalgada Bozbörü\'yü sürükleyip saldırılardan kaç; üç canın var. Her 25 dalga bir menzildir: kayıt alınır, canın tazelenir, düşersen oradan devam edersin. Her 100 dalgada Dede Korkut bir söz söyler ve destanına bir kımız eklenir. 1923. dalgayı geçen Bozbörü Ak Börü olur.'],
   binek: ['🏇 Bozbörü\'nün sırtında', 'Bozbörü büyüdü, artık sırtındasın: daha hızlı gidersin. Haritadaki işaretli yerlerden Bozbörü seni karşıya atlatır.'],
 };
-const SIRA = ['harita', 'savas', 'kac', 'gok', 'yoldas', 'bolum', 'binek'];
+const SIRA = ['harita', 'savas', 'kac', 'gok', 'yoldas', 'bolum', 'binek', 'sinav'];
 
 export function durum() {
   let d = oku(ANAHTAR, null);

@@ -7,6 +7,7 @@ import { SON_GIZLI, SON_TORE, SON_KILIC } from '../data/diyaloglar.js';
 import { adKoy } from '../data/korkut.js';
 import { YOLDAS_ADI, TUM_YOLDASLAR } from '../data/yaratiklar.js';
 import { puanSor, paylas } from '../rehber.js';
+import { sinavAc } from './Sinav.js';
 
 export class Final extends Phaser.Scene {
   constructor() { super('Final'); }
@@ -60,6 +61,7 @@ export class Final extends Phaser.Scene {
   finalBitti() {
     const d = D();
     d.bayrak.final = true; d.bolge = 'Final'; kaydet();
+    sinavAc();
     this.jenerik();
   }
 
@@ -92,6 +94,7 @@ export class Final extends Phaser.Scene {
       if (!TUM_YOLDASLAR.every((t) => d.yoldaslar.includes(t))) {
         yazi(this, W / 2, 470, 'Gizli bir son daha var: tüm yoldaşları topla.', 13, '#9fd0ef', { fontStyle: 'italic' }).setOrigin(0.5).setDepth(12);
       }
+      yazi(this, W / 2, 492, 'Bozkır Sınavı açıldı: ana menüden 1923 dalgaya meydan oku.', 12, '#f6d37a', { fontStyle: 'italic' }).setOrigin(0.5).setDepth(12);
       buton(this, W / 2, 520, 220, 48, 'Yeni Destan', () => { sifirla(); this.git('Otag'); }, { boyut: 17 }).setDepth(12);
       buton(this, W / 2 - 64, 578, 120, 40, 'Ana Menü', () => this.git('Menu'), { boyut: 14 }).setDepth(12);
       buton(this, W / 2 + 64, 578, 120, 40, '📣 Paylaş', () => paylas(
