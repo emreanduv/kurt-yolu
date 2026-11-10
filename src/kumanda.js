@@ -277,6 +277,13 @@ function stil() {
   .km-menu{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));padding:7px 22px;border-radius:999px;
     background:#1d1e20;border:2px solid #8a8d92;color:#c9973a;font:bold 13px "Trebuchet MS",sans-serif;letter-spacing:2px}
   .km-menu.bas{background:#000;color:#fff1b8}
+  .km-kabuk.yan{top:0;height:auto;z-index:0;padding-bottom:0}
+  .km-kabuk.yan .km-tamga{left:calc(env(safe-area-inset-left) + 90px);top:12px;font-size:10px;letter-spacing:3px}
+  .km-kabuk.yan .km-hac{left:calc(env(safe-area-inset-left) + 24px);top:calc(50% - 66px)}
+  .km-kabuk.yan .km-dug.a{right:calc(env(safe-area-inset-right) + 18px);top:calc(50% - 80px)}
+  .km-kabuk.yan .km-dug.b{right:calc(env(safe-area-inset-right) + 98px);top:calc(50% - 6px)}
+  .km-kabuk.yan .km-menu{left:calc(env(safe-area-inset-left) + 90px);bottom:calc(12px + env(safe-area-inset-bottom))}
+  .km-kabuk.yan .km-imza{right:calc(env(safe-area-inset-right) + 14px);bottom:calc(14px + env(safe-area-inset-bottom))}
   .km-imza{position:absolute;right:18px;bottom:calc(16px + env(safe-area-inset-bottom));color:#c9973a;opacity:.6;font:italic 10px Georgia,serif}`;
   document.head.appendChild(s);
 }
@@ -328,7 +335,17 @@ function yerles() {
   const el = document.getElementById('oyun'); if (!el) return;
   const vw = window.innerWidth, vh = window.innerHeight, g = guvenli();
   let x, y, w, h;
-  if (gbAcik) {
+  const yan = vw > vh;
+  if (kabuk) kabuk.classList.toggle('yan', gbAcik && yan);
+  if (gbAcik && yan) {
+    // yan ekran: kumanda iki yanda (yön haçı solda, A/B sağda), oyun ortada tam yükseklikte
+    const S = Math.round(Math.min(190, Math.max(150, vw * 0.18))), BOSLUK = 7, cfg = oyun()?.config, ORAN = cfg ? cfg.width / cfg.height : 9 / 16;
+    const azH = vh - Math.max(6, g.ust) - Math.max(6, g.alt) - 2 * BOSLUK, azW = vw - 2 * S - g.sol - g.sag - 2 * BOSLUK;
+    h = Math.round(Math.min(azH, azW / ORAN)); w = Math.round(h * ORAN);
+    x = Math.round((vw - w) / 2); y = Math.round((vh - h) / 2);
+    if (!cerceve) { cerceve = document.createElement('div'); cerceve.className = 'km-cerceve'; document.body.appendChild(cerceve); }
+    Object.assign(cerceve.style, { display: 'block', left: x - BOSLUK + 'px', top: y - BOSLUK + 'px', width: w + 2 * BOSLUK + 'px', height: h + 2 * BOSLUK + 'px' });
+  } else if (gbAcik) {
     const KABUK = 222 + g.alt, KENAR = 6, BOSLUK = 7, cfg = oyun()?.config, ORAN = cfg ? cfg.width / cfg.height : 9 / 16;
     const ustY = Math.max(BOSLUK, g.ust + 6);
     const azW = vw - 2 * KENAR - 2 * BOSLUK, azH = vh - KABUK - ustY - 2 * BOSLUK - 8;
