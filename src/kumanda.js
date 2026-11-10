@@ -252,7 +252,7 @@ function stil() {
   body.km-gb{background:#2b2c2e}
   body.km-gb #oyun{overflow:hidden;border-radius:6px}
   .km-cerceve{position:fixed;z-index:0;pointer-events:none;box-sizing:border-box;border-radius:16px 16px 36px 16px;
-    background:#120d08;border:3px solid #c9973a;box-shadow:0 0 0 6px #4a4c50,0 0 0 8px #c9973a,0 10px 30px rgba(0,0,0,.6)}
+    background:#120d08;border:3px solid #c9973a;box-shadow:0 0 0 3px #4a4c50,0 0 0 5px #c9973a,0 10px 30px rgba(0,0,0,.6)}
   #oyun{position:fixed;z-index:1}
   .km-guvenli{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;
     padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -329,7 +329,7 @@ function yerles() {
   const vw = window.innerWidth, vh = window.innerHeight, g = guvenli();
   let x, y, w, h;
   if (gbAcik) {
-    const KABUK = 222 + g.alt, KENAR = 8, BOSLUK = 9, cfg = oyun()?.config, ORAN = cfg ? cfg.width / cfg.height : 9 / 16;
+    const KABUK = 222 + g.alt, KENAR = 6, BOSLUK = 7, cfg = oyun()?.config, ORAN = cfg ? cfg.width / cfg.height : 9 / 16;
     const ustY = Math.max(BOSLUK, g.ust + 6);
     const azW = vw - 2 * KENAR - 2 * BOSLUK, azH = vh - KABUK - ustY - 2 * BOSLUK - 8;
     w = Math.min(azW, azH * ORAN); h = Math.min(azH, w / ORAN); w = Math.round(w); h = Math.round(h);

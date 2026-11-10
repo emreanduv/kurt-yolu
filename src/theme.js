@@ -1,12 +1,24 @@
 // Kurt Yolu — ortak renkler, yazı tipleri ve arayüz yardımcıları
 import { SFX } from './ses.js';
 
-export const W = 360;
 // Uzun ekranlı telefonlarda siyah bant kalmasın diye yükseklik ekrana göre 640–800 arasında seçilir
 const oran = typeof window !== 'undefined' ? window.innerHeight / Math.max(1, window.innerWidth) : 16 / 9;
 // Klasik kumanda (Gameboy modu) açıksa ekran kumandanın üstüne sığsın diye en kısa boy (640) seçilir: oyun daha geniş görünür
 const gbAcik = (() => { try { return !!JSON.parse(localStorage.getItem('kurt-yolu-kumanda') || '{}').gb; } catch { return false; } })();
 export const H = gbAcik ? 640 : Math.round(Math.min(800, Math.max(640, 360 * oran)));
+// Klasik kumandada genişlik, kumandanın üstünde kalan kutuyu tam dolduracak kadar açılır (360–480; haritalar 480–520 geniş):
+// oyun çerçeveye boşluksuz oturur. Ölçüler kumanda.js yerles() ile aynı (KABUK 222, KENAR 6, BOSLUK 7).
+function gbGenislik() {
+  try {
+    const p = document.createElement('div');
+    p.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0';
+    document.documentElement.appendChild(p);
+    const c = getComputedStyle(p), ust = parseFloat(c.paddingTop) || 0, alt = parseFloat(c.paddingBottom) || 0; p.remove();
+    const azW = window.innerWidth - 2 * 6 - 2 * 7, azH = window.innerHeight - (222 + alt) - Math.max(7, ust + 6) - 2 * 7 - 8;
+    return Math.round(Math.min(480, Math.max(360, 640 * azW / Math.max(1, azH))));
+  } catch { return 360; }
+}
+export const W = gbAcik ? gbGenislik() : 360;
 // Sabit 640 yüksekliğe göre dizilmiş ekranları dikeyde ortalamak için kaydırma
 export const OFS = Math.round((H - 640) / 2);
 
