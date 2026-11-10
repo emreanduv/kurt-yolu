@@ -233,11 +233,12 @@ function stil() {
   s.textContent = `
   .km-odak{outline:3px solid #fff1b8;outline-offset:2px;box-shadow:0 0 0 6px rgba(18,13,8,.8)}
   body.km-gb{background:#2b2c2e}
-  body.km-gb #oyun{position:fixed;left:50%;transform:translateX(-50%);top:max(12px,env(safe-area-inset-top));
-    width:min(calc(100vw - 28px),calc((100vh - 290px) * 0.5625));height:min(calc((100vw - 28px) / 0.5625),calc(100vh - 290px));
-    box-sizing:border-box;padding:10px;border-radius:14px 14px 34px 14px;
-    background:#120d08;border:3px solid #c9973a;
-    box-shadow:0 0 0 6px #4a4c50,0 0 0 8px #c9973a,0 10px 30px rgba(0,0,0,.6),inset 0 0 0 2px #120d08}
+  body.km-gb #oyun{overflow:hidden;border-radius:6px}
+  .km-cerceve{position:fixed;z-index:0;pointer-events:none;box-sizing:border-box;border-radius:16px 16px 36px 16px;
+    background:#120d08;border:3px solid #c9973a;box-shadow:0 0 0 6px #4a4c50,0 0 0 8px #c9973a,0 10px 30px rgba(0,0,0,.6)}
+  #oyun{position:fixed;z-index:1}
+  .km-guvenli{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
   .km-kabuk{position:fixed;left:0;right:0;bottom:0;height:270px;padding-bottom:env(safe-area-inset-bottom);z-index:40;
     touch-action:none;-webkit-user-select:none;user-select:none;
     background:
@@ -295,8 +296,38 @@ function kabukKur() {
 function kabukUygula() {
   if (gbAcik) { if (!kabuk) kabuk = kabukKur(); kabuk.hidden = false; document.body.classList.add('km-gb'); kumandaIzi = true; }
   else { if (kabuk) kabuk.hidden = true; document.body.classList.remove('km-gb'); }
-  setTimeout(() => { try { oyun()?.scale.refresh(); } catch { /* */ } }, 30);
+  yerlesTekrar();
 }
+
+/* ---------- yerleşim: iPhone'da (WebKit) vh/transform/padding'e güvenmeden, piksel piksel JS ile ----------
+   Normal modda oyun saatin/çentiğin altından başlar; Gameboy modunda çerçeveli ekran üstte, kumanda altta. */
+let prob = null, cerceve = null;
+function guvenli() {
+  if (!prob) { prob = document.createElement('div'); prob.className = 'km-guvenli'; document.body.appendChild(prob); }
+  const c = getComputedStyle(prob), n = (v) => parseFloat(v) || 0;
+  return { ust: n(c.paddingTop), sag: n(c.paddingRight), alt: n(c.paddingBottom), sol: n(c.paddingLeft) };
+}
+function yerles() {
+  const el = document.getElementById('oyun'); if (!el) return;
+  const vw = window.innerWidth, vh = window.innerHeight, g = guvenli();
+  let x, y, w, h;
+  if (gbAcik) {
+    const KABUK = 270 + g.alt, KENAR = 14, BOSLUK = 12, ORAN = 9 / 16;
+    const ustY = Math.max(BOSLUK, g.ust + 6);
+    const azW = vw - 2 * KENAR - 2 * BOSLUK, azH = vh - KABUK - ustY - 2 * BOSLUK - 8;
+    w = Math.min(azW, azH * ORAN); h = Math.min(azH, w / ORAN); w = Math.round(w); h = Math.round(h);
+    x = Math.round((vw - w) / 2); y = ustY + BOSLUK;
+    if (!cerceve) { cerceve = document.createElement('div'); cerceve.className = 'km-cerceve'; document.body.appendChild(cerceve); }
+    Object.assign(cerceve.style, { display: 'block', left: x - BOSLUK + 'px', top: y - BOSLUK + 'px', width: w + 2 * BOSLUK + 'px', height: h + 2 * BOSLUK + 'px' });
+  } else {
+    if (cerceve) cerceve.style.display = 'none';
+    x = g.sol; y = g.ust; w = vw - g.sol - g.sag; h = vh - g.ust - g.alt;
+  }
+  Object.assign(el.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+  try { oyun()?.scale.refresh(); } catch { /* */ }
+}
+// iPhone görünümü dönüşte/ilk açılışta geç oturur: birkaç kez yeniden ölç
+function yerlesTekrar() { yerles(); requestAnimationFrame(yerles); [60, 250, 700].forEach((t) => setTimeout(yerles, t)); }
 
 /* ---------- dokunmatiğe dönen oyuncu: odak çerçevesi gizlenir ---------- */
 function dokunmaIzle() {
@@ -313,6 +344,8 @@ function dokunmaIzle() {
 export function kumandaBaslat() {
   if (typeof window === 'undefined' || window.__kumanda) return;
   stil(); klavye(); dokunmaIzle();
+  window.addEventListener('resize', yerlesTekrar); window.addEventListener('orientationchange', yerlesTekrar);
+  window.visualViewport?.addEventListener('resize', yerlesTekrar);
   window.addEventListener('gamepadconnected', () => { kumandaIzi = true; });
   kabukUygula();
   requestAnimationFrame(dongu);
