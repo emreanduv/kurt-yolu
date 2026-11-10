@@ -24,7 +24,12 @@ let kumandaIzi = false;   // oyuncu kumanda/klavye kullanıyor mu (odak çerçev
 let gbAcik = !!oku(AYAR, { gb: false }).gb;
 
 export const klasikAcik = () => gbAcik;
-export function klasikDegistir() { gbAcik = !gbAcik; yaz(AYAR, { gb: gbAcik }); kabukUygula(); return gbAcik; }
+export function klasikDegistir() {
+  gbAcik = !gbAcik; yaz(AYAR, { gb: gbAcik }); kabukUygula();
+  // ekran boyu açılışta seçiliyor (theme.js H): ana menüdeysek oyunu hemen yeni boyla yeniden aç, oyun içindeysek bir sonraki açılışta
+  if (ustSahne()?.scene.key === 'Menu') setTimeout(() => location.reload(), 150);
+  return gbAcik;
+}
 
 const oyun = () => (typeof window !== 'undefined' ? window.__oyun : null);
 const perdeAcik = () => { const l = document.querySelectorAll('.kr-perde'); return l[l.length - 1] || null; };
@@ -251,28 +256,28 @@ function stil() {
   #oyun{position:fixed;z-index:1}
   .km-guvenli{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;
     padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-  .km-kabuk{position:fixed;left:0;right:0;bottom:0;height:270px;padding-bottom:env(safe-area-inset-bottom);z-index:40;
+  .km-kabuk{position:fixed;left:0;right:0;bottom:0;height:222px;padding-bottom:env(safe-area-inset-bottom);z-index:40;
     touch-action:none;-webkit-user-select:none;user-select:none;
     background:
       repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 7px),
       repeating-linear-gradient(65deg,rgba(0,0,0,.05) 0 3px,transparent 3px 9px),
       linear-gradient(#55585d,#3c3e42 60%,#2e3033)}
-  .km-tamga{position:absolute;left:50%;top:10px;transform:translateX(-50%);color:#c9973a;opacity:.55;font:bold 13px Georgia,serif;letter-spacing:6px;white-space:nowrap}
-  .km-hac{position:absolute;left:22px;top:42px;width:150px;height:150px}
+  .km-tamga{position:absolute;left:50%;top:7px;transform:translateX(-50%);color:#c9973a;opacity:.55;font:bold 12px Georgia,serif;letter-spacing:6px;white-space:nowrap}
+  .km-hac{position:absolute;left:20px;top:32px;width:132px;height:132px}
   .km-hac i{position:absolute;background:#1d1e20;border:2px solid #8a8d92;box-sizing:border-box}
-  .km-hac i.d{left:50px;top:0;width:50px;height:150px;border-radius:8px}
-  .km-hac i.y{left:0;top:50px;width:150px;height:50px;border-radius:8px}
+  .km-hac i.d{left:44px;top:0;width:44px;height:132px;border-radius:8px}
+  .km-hac i.y{left:0;top:44px;width:132px;height:44px;border-radius:8px}
   .km-hac b{position:absolute;color:#c9973a;font-size:16px;line-height:1}
-  .km-hac .b1{left:67px;top:12px}.km-hac .b2{left:67px;bottom:12px}.km-hac .b3{left:12px;top:66px}.km-hac .b4{right:12px;top:66px}
+  .km-hac .b1{left:58px;top:10px}.km-hac .b2{left:58px;bottom:10px}.km-hac .b3{left:10px;top:58px}.km-hac .b4{right:10px;top:58px}
   .km-hac.on-yukari .b1,.km-hac.on-asagi .b2,.km-hac.on-sol .b3,.km-hac.on-sag .b4{color:#fff1b8}
-  .km-dug{position:absolute;width:74px;height:74px;border-radius:50%;border:3px solid #c9973a;color:#f6d37a;font:bold 26px Georgia,serif;
+  .km-dug{position:absolute;width:66px;height:66px;border-radius:50%;border:3px solid #c9973a;color:#f6d37a;font:bold 26px Georgia,serif;
     display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#8a3326,#5c1f17);box-shadow:0 5px 0 #2a0e0a}
   .km-dug.bas{transform:translateY(4px);box-shadow:0 1px 0 #2a0e0a;background:#4a1912}
-  .km-dug.a{right:24px;top:52px}.km-dug.b{right:112px;top:98px}
-  .km-menu{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));padding:8px 22px;border-radius:999px;
+  .km-dug.a{right:22px;top:38px}.km-dug.b{right:102px;top:82px}
+  .km-menu{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));padding:7px 22px;border-radius:999px;
     background:#1d1e20;border:2px solid #8a8d92;color:#c9973a;font:bold 13px "Trebuchet MS",sans-serif;letter-spacing:2px}
   .km-menu.bas{background:#000;color:#fff1b8}
-  .km-imza{position:absolute;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));color:#c9973a;opacity:.6;font:italic 10px Georgia,serif}`;
+  .km-imza{position:absolute;right:18px;bottom:calc(16px + env(safe-area-inset-bottom));color:#c9973a;opacity:.6;font:italic 10px Georgia,serif}`;
   document.head.appendChild(s);
 }
 function kabukKur() {
@@ -324,7 +329,7 @@ function yerles() {
   const vw = window.innerWidth, vh = window.innerHeight, g = guvenli();
   let x, y, w, h;
   if (gbAcik) {
-    const KABUK = 270 + g.alt, KENAR = 14, BOSLUK = 12, cfg = oyun()?.config, ORAN = cfg ? cfg.width / cfg.height : 9 / 16;
+    const KABUK = 222 + g.alt, KENAR = 8, BOSLUK = 9, cfg = oyun()?.config, ORAN = cfg ? cfg.width / cfg.height : 9 / 16;
     const ustY = Math.max(BOSLUK, g.ust + 6);
     const azW = vw - 2 * KENAR - 2 * BOSLUK, azH = vh - KABUK - ustY - 2 * BOSLUK - 8;
     w = Math.min(azW, azH * ORAN); h = Math.min(azH, w / ORAN); w = Math.round(w); h = Math.round(h);

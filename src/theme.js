@@ -4,7 +4,9 @@ import { SFX } from './ses.js';
 export const W = 360;
 // Uzun ekranlı telefonlarda siyah bant kalmasın diye yükseklik ekrana göre 640–800 arasında seçilir
 const oran = typeof window !== 'undefined' ? window.innerHeight / Math.max(1, window.innerWidth) : 16 / 9;
-export const H = Math.round(Math.min(800, Math.max(640, 360 * oran)));
+// Klasik kumanda (Gameboy modu) açıksa ekran kumandanın üstüne sığsın diye en kısa boy (640) seçilir: oyun daha geniş görünür
+const gbAcik = (() => { try { return !!JSON.parse(localStorage.getItem('kurt-yolu-kumanda') || '{}').gb; } catch { return false; } })();
+export const H = gbAcik ? 640 : Math.round(Math.min(800, Math.max(640, 360 * oran)));
 // Sabit 640 yüksekliğe göre dizilmiş ekranları dikeyde ortalamak için kaydırma
 export const OFS = Math.round((H - 640) / 2);
 
