@@ -87,7 +87,17 @@ function dugmeler(s) {
   s.__butonlar = (s.__butonlar || []).filter((b) => b.active);
   return l;
 }
-const merkez = (b) => { const r = b.getBounds(); return { x: r.centerX, y: r.centerY, r }; };
+// düğmenin ekrandaki kutusu: kapsayıcının kendi boyu (setSize) ve dünya konumu; getBounds iPhone'da yazı tipi geç yüklenince kayıyor
+function kutu(b) {
+  if (b.type === 'Container' && b.width && b.height) {
+    const m = b.getWorldTransformMatrix(), sx = m.scaleX || 1, sy = m.scaleY || 1;
+    const w = b.width * sx, h = b.height * sy;
+    const x = m.tx - w / 2, y = m.ty - h / 2;
+    return { x, y, width: w, height: h, centerX: m.tx, centerY: m.ty };
+  }
+  return b.getBounds();
+}
+const merkez = (b) => { const r = kutu(b); return { x: r.centerX, y: r.centerY, r }; };
 function odakGecerli(s, liste) {
   if (!liste.includes(s.__odak)) {
     // ilk açılışta sahnenin ilk kurduğu düğme (Yeni Destan, VUR, tüccarın ilk malı…) — genelde asıl seçenek odur
@@ -118,7 +128,9 @@ function odakCiz(s) {
   const g = s.__odakG.clear();
   const o = s.__odak;
   if (!kumandaIzi || !o || !gorunur(o)) return;
-  const r = o.getBounds();
+  const k = kutu(o), cam = s.cameras.main, kok = ((n) => { while (n.parentContainer) n = n.parentContainer; return n; })(o);
+  // odak çizgisi ekrana sabit (scrollFactor 0); düğme kameraya bağlıysa kamera kaymasını düş (Menü kamerayı ortalamak için kaydırıyor)
+  const r = { x: k.x - cam.scrollX * (kok.scrollFactorX ?? 1), y: k.y - cam.scrollY * (kok.scrollFactorY ?? 1), width: k.width, height: k.height };
   g.lineStyle(3, 0xfff1b8, 1).strokeRoundedRect(r.x - 4, r.y - 4, r.width + 8, r.height + 8, 10);
   g.lineStyle(1, 0x120d08, 1).strokeRoundedRect(r.x - 6, r.y - 6, r.width + 12, r.height + 12, 12);
 }
@@ -268,7 +280,7 @@ function kabukKur() {
   const k = document.createElement('div');
   k.className = 'km-kabuk'; k.setAttribute('aria-label', 'Klasik kumanda');
   k.innerHTML = `<div class="km-tamga">◆ KURT YOLU ◆</div>
-    <div class="km-hac" data-t="hac"><i class="d"></i><i class="y"></i><b class="b1">▲</b><b class="b2">▼</b><b class="b3">◀</b><b class="b4">▶</b></div>
+    <div class="km-hac" data-t="hac"><i class="d"></i><i class="y"></i><b class="b1">▲&#xFE0E;</b><b class="b2">▼&#xFE0E;</b><b class="b3">◀&#xFE0E;</b><b class="b4">▶&#xFE0E;</b></div>
     <div class="km-dug b" data-t="b">B</div><div class="km-dug a" data-t="a">A</div>
     <div class="km-menu" data-t="menu">MENÜ</div><div class="km-imza">Bir Mr. Anduv! yapımıdır.</div>`;
   // yön haçı: parmağın merkeze göre konumu (çaprazlar da olur), kaydırınca yön değişir
@@ -312,7 +324,7 @@ function yerles() {
   const vw = window.innerWidth, vh = window.innerHeight, g = guvenli();
   let x, y, w, h;
   if (gbAcik) {
-    const KABUK = 270 + g.alt, KENAR = 14, BOSLUK = 12, ORAN = 9 / 16;
+    const KABUK = 270 + g.alt, KENAR = 14, BOSLUK = 12, cfg = oyun()?.config, ORAN = cfg ? cfg.width / cfg.height : 9 / 16;
     const ustY = Math.max(BOSLUK, g.ust + 6);
     const azW = vw - 2 * KENAR - 2 * BOSLUK, azH = vh - KABUK - ustY - 2 * BOSLUK - 8;
     w = Math.min(azW, azH * ORAN); h = Math.min(azH, w / ORAN); w = Math.round(w); h = Math.round(h);
