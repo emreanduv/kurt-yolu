@@ -332,6 +332,12 @@ function yerles() {
     const KABUK = 222 + g.alt, KENAR = 6, BOSLUK = 7, cfg = oyun()?.config, ORAN = cfg ? cfg.width / cfg.height : 9 / 16;
     const ustY = Math.max(BOSLUK, g.ust + 6);
     const azW = vw - 2 * KENAR - 2 * BOSLUK, azH = vh - KABUK - ustY - 2 * BOSLUK - 8;
+    // bu telefonda çerçeveyi tam dolduracak oyun genişliği: saklanır, oyun bir sonraki açılışta bu genişlikle kurulur (theme.js)
+    try { const iW = Math.round(Math.min(480, Math.max(360, 640 * azW / Math.max(1, azH)))); if (cfg && Math.abs(iW - cfg.width) > 2) {
+      localStorage.setItem('kurt-yolu-gbW', String(iW));
+      // fark büyükse ve ana menüdeysek bir kez hemen yeni genişlikle yeniden aç
+      if (Math.abs(iW - cfg.width) > 12 && ustSahne()?.scene.key === 'Menu' && !sessionStorage.getItem('kurt-yolu-gbYeni')) { sessionStorage.setItem('kurt-yolu-gbYeni', '1'); setTimeout(() => location.reload(), 300); }
+    } } catch { /* */ }
     w = Math.min(azW, azH * ORAN); h = Math.min(azH, w / ORAN); w = Math.round(w); h = Math.round(h);
     x = Math.round((vw - w) / 2); y = ustY + BOSLUK;
     if (!cerceve) { cerceve = document.createElement('div'); cerceve.className = 'km-cerceve'; document.body.appendChild(cerceve); }

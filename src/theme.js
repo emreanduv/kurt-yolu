@@ -9,6 +9,8 @@ export const H = gbAcik ? 640 : Math.round(Math.min(800, Math.max(640, 360 * ora
 // Klasik kumandada genişlik, kumandanın üstünde kalan kutuyu tam dolduracak kadar açılır (360–480; haritalar 480–520 geniş):
 // oyun çerçeveye boşluksuz oturur. Ölçüler kumanda.js yerles() ile aynı (KABUK 222, KENAR 6, BOSLUK 7).
 function gbGenislik() {
+  // kumanda.js telefonun gerçek ölçüsünü (çentik/saat dahil) ilk açılışta ölçüp saklar; sonraki açılışlar onu kullanır
+  try { const k = +localStorage.getItem('kurt-yolu-gbW'); if (k >= 360 && k <= 480) return k; } catch { /* */ }
   try {
     const p = document.createElement('div');
     p.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0';
