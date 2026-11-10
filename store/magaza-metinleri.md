@@ -54,6 +54,14 @@ Bozbörü yolculuk boyunca büyür: yavru bir kurttan, sırtına binilen dev bir
 dede korkut,kurt,bozkurt,türk,mitoloji,rpg,destan,altay,tepegöz,piksel,macera,deli dumrul,şahmeran
 
 
+**Bu sürümde yenilikler (1.3.0, App Store / Google Play; emoji kullanma)**
+Klasik kumanda: Ayarlar'dan aç, ekranın altında yön haçı, A, B ve MENÜ tuşlarıyla eski el konsolları gibi oyna. Haritada yön haçıyla yürü, A ile konuş; dövüşte yön haçıyla seç, A ile vur; kaçışta kalbi yön haçıyla hassasça sür.
+Gerçek oyun kumandası (Xbox, PlayStation, MFi) ve klavye desteği.
+
+**What's new (1.3.0)**
+Classic controller: turn it on in Settings and play with a D-pad, A, B and MENU buttons like a retro handheld. Walk with the D-pad and talk with A; pick actions and strike with A in battle; steer the heart precisely while dodging.
+Support for real game controllers (Xbox, PlayStation, MFi) and keyboards.
+
 **Bu sürümde yenilikler (1.2.0, App Store / Google Play; emoji kullanma)**
 Bütün bölgeler baştan çizildi: sonbahar kayınları, akıntılı nehirler, karlı çamlar, kum tepeleri, demir dağın kapısı ve Altay'ın taş basamakları.
 Yeni mod: Bozkır Sınavı. Destanı bitirince açılır; 1923 dalga, 25 dalgada bir menzil ve bekçi, 100 dalgada bir Dede Korkut sözü. Sonunda Bozbörü Ak Börü olur.

@@ -55,6 +55,7 @@ export function buton(scene, x, y, w, h, metin, onClick, opts = {}) {
   c.on('pointerout', () => { basildi = false; ciz(false); });
   c.on('pointerup', (p, lx, ly, ev) => { ev?.stopPropagation?.(); ciz(false); if (!basildi) return; basildi = false; if (!opts.sessiz) SFX.tikla(); onClick && onClick(); });
   c.etiket = t;
+  (scene.__butonlar ||= []).push(c);   // klasik kumanda ve gerçek kumanda bu düğmeler arasında gezinir (kumanda.js)
   c.pasif = (v) => { c.setAlpha(v ? 0.4 : 1); v ? c.disableInteractive() : c.setInteractive({ useHandCursor: true }); };
   return c;
 }

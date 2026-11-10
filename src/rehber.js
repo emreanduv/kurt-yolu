@@ -9,6 +9,7 @@ import { InAppReview } from '@capacitor-community/in-app-review';
 import { D } from './state.js';
 import { sesAcik, sesDegistir } from './ses.js';
 import pkg from '../package.json';
+import { klasikAcik, klasikDegistir } from './kumanda.js';
 
 export const SURUM = pkg.version;
 const ANAHTAR = 'kurt-yolu-rehber', PUAN = 'kurt-yolu-puan';
@@ -35,9 +36,10 @@ export const IPUCU = {
   yoldas: ['🐺 Yoldaşlar', 'Bağışladığın yaratık yoldaşın oldu. Dövüşte EŞYA / YOLDAŞ menüsünden her yoldaşı bir kez çağırabilirsin; her birinin kendi yeteneği var. Bütün yoldaşları toplayan gizli sonu görür.'],
   bolum: ['🔥 Bölüm sonu', 'Her bölümün sonunda canın ve gücün artar, kımızın tazelenir. Töre ya da kılıç: seçtiğin yol sonu değiştirir.'],
   sinav: ['🐺 Bozkır Sınavı', 'Finalden sonra açılan meydan okuma: 1923 dalga. Her dalgada Bozbörü\'yü sürükleyip saldırılardan kaç; üç canın var. Her 25 dalga bir menzildir: kayıt alınır, canın tazelenir, düşersen oradan devam edersin. Her 100 dalgada Dede Korkut bir söz söyler ve destanına bir kımız eklenir. 1923. dalgayı geçen Bozbörü Ak Börü olur.'],
+  kumanda: ['🎮 Klasik kumanda', 'Ayarlar\'dan Klasik kumanda\'yı açarsan ekranın altında yön haçı, A, B ve MENÜ tuşları çıkar. Haritada yön haçıyla yürü, A ile yanındaki kişiyle konuş; diyalogda A ile ilerle; dövüşte yön haçıyla seç, A ile onayla, B ile geri dön; VUR çubuğunda A ile vur; kaçışta kalbi yön haçıyla sür. Telefona ya da bilgisayara bağlı gerçek bir oyun kumandası (Xbox, PlayStation, MFi) ya da klavye (oklar, Z = A, X = B, Esc = MENÜ) de aynı şekilde çalışır.'],
   binek: ['🏇 Bozbörü\'nün sırtında', 'Bozbörü büyüdü, artık sırtındasın: daha hızlı gidersin. Haritadaki işaretli yerlerden Bozbörü seni karşıya atlatır.'],
 };
-const SIRA = ['harita', 'savas', 'kac', 'gok', 'yoldas', 'bolum', 'binek', 'sinav'];
+const SIRA = ['harita', 'savas', 'kac', 'gok', 'yoldas', 'bolum', 'binek', 'sinav', 'kumanda'];
 
 export function durum() {
   let d = oku(ANAHTAR, null);
@@ -143,6 +145,7 @@ export function ayarlar(geri) {
   const p = perde(`<h2>⚙ Ayarlar</h2>
     <div class="kr-dz">
       <button class="kr-btn" data-a="ses">${sesAcik() ? '♪ Ses: Açık' : '✕ Ses: Kapalı'}</button>
+      <button class="kr-btn" data-a="kumanda">${klasikAcik() ? '🎮 Klasik kumanda: Açık' : '🎮 Klasik kumanda: Kapalı'}</button>
       <button class="kr-btn" data-a="nasil">❓ Nasıl Oynanır</button>
       ${mobil() ? '<button class="kr-btn" data-a="puan">★ Puan ver</button>' : ''}
       <button class="kr-btn" data-a="paylas">📣 Arkadaşına öner</button>
@@ -155,6 +158,7 @@ export function ayarlar(geri) {
     <p class="soluk" style="margin-top:10px">Kurt Yolu ${esc(SURUM)} · ${esc(platform())} · Reklam yok, veri toplanmaz.</p>
     <p class="imza">Bir Mr. Anduv! yapımıdır.</p>`);
   bagla(p, '[data-a="ses"]', (b) => { b.textContent = sesDegistir() ? '♪ Ses: Açık' : '✕ Ses: Kapalı'; });
+  bagla(p, '[data-a="kumanda"]', (b) => { b.textContent = klasikDegistir() ? '🎮 Klasik kumanda: Açık' : '🎮 Klasik kumanda: Kapalı'; });
   bagla(p, '[data-a="nasil"]', () => { p.remove(); nasilOynanir(() => ayarlar(geri)); });
   bagla(p, '[data-a="puan"]', () => puanVer());
   bagla(p, '[data-a="paylas"]', () => paylas());

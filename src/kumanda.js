@@ -1,0 +1,320 @@
+/* Kurt Yolu — Klasik kumanda (Gameboy modu) ve gerçek kumanda / klavye desteği.
+   Bir Mr. Anduv! yapımıdır.
+
+   Üç giriş kaynağı tek yerde toplanır:
+     1) ekrandaki klasik kumanda (yön haçı, A, B, MENÜ) — Ayarlar → "Klasik kumanda" açıkken görünür,
+     2) gerçek oyun kumandası (Xbox, PlayStation, MFi; tarayıcının Gamepad API'si),
+     3) klavye (oklar / WASD, A = Z · Boşluk · Enter, B = X · Backspace, MENÜ = Esc · P).
+   Oyunun kendisi yeniden yazılmaz; kumanda, oyunun dokunmatik düğmelerine ve alanlarına "el" olur:
+     - haritada yön haçıyla yürü, A ile yanındaki kişiyle konuş,
+     - diyalogda A ya da B ile ilerle,
+     - dövüşte düğmeler arasında yön haçıyla gez, A ile seç, B ile alt menüyü kapat; VUR çubuğunda A ile vur,
+     - kaçışta kalbi / Bozbörü'yü yön haçıyla sür (sürüklemekten daha hassas),
+     - Mola, Ayarlar ve ipucu kartlarında yön haçıyla gez, A seç, B geri.
+   Hiçbir veri toplanmaz; seçim yalnız bu cihazda saklanır.
+   Not: her oyunun klasik kumandası kendi kimliğiyle çizilir (Kurt Yolu: kurt postu grisi, keçe ve Göktürk tamgalı altın çerçeve). */
+
+const AYAR = 'kurt-yolu-kumanda';
+const oku = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
+const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* depolama yok */ } };
+
+const tut = { yukari: false, asagi: false, sol: false, sag: false };   // basılı tutulan yönler (bütün kaynakların birleşimi)
+const kaynak = { pad: {}, klavye: {}, kol: {} };                          // kaynak başına basılı tuşlar
+let kumandaIzi = false;   // oyuncu kumanda/klavye kullanıyor mu (odak çerçevesi yalnız o zaman görünür)
+let gbAcik = !!oku(AYAR, { gb: false }).gb;
+
+export const klasikAcik = () => gbAcik;
+export function klasikDegistir() { gbAcik = !gbAcik; yaz(AYAR, { gb: gbAcik }); kabukUygula(); return gbAcik; }
+
+const oyun = () => (typeof window !== 'undefined' ? window.__oyun : null);
+const perdeAcik = () => { const l = document.querySelectorAll('.kr-perde'); return l[l.length - 1] || null; };
+
+/* ---------- yön birleşimi ---------- */
+const YON = ['yukari', 'asagi', 'sol', 'sag'];
+function yonGuncelle() {
+  for (const y of YON) {
+    const once = tut[y];
+    tut[y] = !!(kaynak.pad[y] || kaynak.klavye[y] || kaynak.kol[y]);
+    if (tut[y] && !once) olay(y);
+  }
+}
+function bas(kay, tus, v) {
+  const once = !!kaynak[kay][tus];
+  kaynak[kay][tus] = v;
+  if (kay !== 'pad') kumandaIzi = true;
+  if (YON.includes(tus)) { yonGuncelle(); return; }
+  if (v && !once) olay(tus);
+}
+
+/* ---------- tek seferlik basışlar: A, B, MENÜ ve yön (odak gezintisi) ---------- */
+function olay(tus) {
+  if (gbAcik) kumandaIzi = true;
+  const p = perdeAcik();
+  if (p) return perdeOlay(p, tus);
+  const s = ustSahne();
+  if (!s) return;
+  if (tus === 'menu') return molaAc(s);
+  if (s.diyalog?.acik) { if (tus === 'a' || tus === 'b') s.diyalog.ilerle(); return; }
+  if (haritaMi(s)) {
+    if (tus === 'a') return haritaEtkiles(s);
+    if (!dugmeler(s).length) return;   // tüccar gibi bir pencere açıksa aşağıdaki düğme gezintisine düş
+  }
+  const liste = dugmeler(s);
+  if (liste.length) {
+    if (YON.includes(tus)) return odakTasi(s, liste, tus);
+    if (tus === 'a') return tikla(odakGecerli(s, liste));
+    if (tus === 'b') { const kapat = liste.find((b) => /✕|Kapat|Vazgeç/.test(b.etiket?.text || '')); if (kapat) tikla(kapat); return; }
+    return;
+  }
+  // düğme yoksa: "dokun" bekleyen an (VUR çubuğu, mesajın sonu) — A bir dokunuş sayılır
+  if (tus === 'a' && !kalpli(s)) dokunusGonder(s);
+}
+
+/* ---------- sahne yardımcıları ---------- */
+function ustSahne() {
+  const g = oyun(); if (!g) return null;
+  return g.scene.getScenes(true)[0] || null;
+}
+const haritaMi = (s) => !!(s.temur && Array.isArray(s.kisiler));
+const kalpli = (s) => !!(s.kalp && s.hedefKalp && s.alan);
+function gorunur(o) {
+  if (!o?.active || !o.input?.enabled) return false;
+  for (let x = o; x; x = x.parentContainer) if (!x.visible || x.alpha < 0.5) return false;
+  return true;
+}
+function dugmeler(s) {
+  const l = (s.__butonlar || []).filter(gorunur);
+  s.__butonlar = (s.__butonlar || []).filter((b) => b.active);
+  return l;
+}
+const merkez = (b) => { const r = b.getBounds(); return { x: r.centerX, y: r.centerY, r }; };
+function odakGecerli(s, liste) {
+  if (!liste.includes(s.__odak)) {
+    // ilk açılışta sahnenin ilk kurduğu düğme (Yeni Destan, VUR, tüccarın ilk malı…) — genelde asıl seçenek odur
+    s.__odak = liste[0];
+  }
+  odakCiz(s);
+  return s.__odak;
+}
+function odakTasi(s, liste, yon) {
+  const o = odakGecerli(s, liste); if (!o) return;
+  const c = merkez(o), v = { yukari: [0, -1], asagi: [0, 1], sol: [-1, 0], sag: [1, 0] }[yon];
+  let en = null, enP = Infinity;
+  for (const b of liste) {
+    if (b === o) continue;
+    const m = merkez(b), dx = m.x - c.x, dy = m.y - c.y;
+    const ileri = dx * v[0] + dy * v[1]; if (ileri <= 4) continue;
+    const yan = Math.abs(dx * v[1] - dy * v[0]);
+    const puan = ileri + yan * 2.2;
+    if (puan < enP) { enP = puan; en = b; }
+  }
+  if (en) { s.__odak = en; odakCiz(s); }
+}
+function odakCiz(s) {
+  if (!s.__odakG || !s.__odakG.scene) {
+    s.__odakG = s.add.graphics().setScrollFactor(0).setDepth(20000);
+    s.events.once('shutdown', () => { s.__odakG = null; s.__odak = null; });
+  }
+  const g = s.__odakG.clear();
+  const o = s.__odak;
+  if (!kumandaIzi || !o || !gorunur(o)) return;
+  const r = o.getBounds();
+  g.lineStyle(3, 0xfff1b8, 1).strokeRoundedRect(r.x - 4, r.y - 4, r.width + 8, r.height + 8, 10);
+  g.lineStyle(1, 0x120d08, 1).strokeRoundedRect(r.x - 6, r.y - 6, r.width + 12, r.height + 12, 12);
+}
+const sahteOlay = { stopPropagation() {}, preventDefault() {} };
+function sahteIsaretci(s, x = 180, y = 320) {
+  return { x, y, worldX: x + (s.cameras?.main?.scrollX || 0), worldY: y + (s.cameras?.main?.scrollY || 0), isDown: false, id: -1, event: sahteOlay };
+}
+function tikla(b) {
+  if (!b) return;
+  const p = sahteIsaretci(b.scene);
+  b.emit('pointerdown', p, 0, 0, sahteOlay);
+  b.emit('pointerup', p, 0, 0, sahteOlay);
+}
+function dokunusGonder(s) { try { s.input.emit('pointerdown', sahteIsaretci(s), []); } catch { /* sahne kapanıyor */ } }
+function molaAc(s) {
+  // sahnedeki ❚❚ (mola) yazısına dokunmuş gibi
+  const ara = (l) => { for (const o of l || []) { if (o.text === '❚❚' && o.input?.enabled) return o; const ic = o.list && ara(o.list); if (ic) return ic; } return null; };
+  const m = ara(s.children?.list);
+  if (m) m.emit('pointerdown', sahteIsaretci(s), 0, 0, sahteOlay);
+}
+
+/* ---------- harita: A ile yanındaki kişiyle konuş ---------- */
+function haritaEtkiles(s) {
+  if (s.kilit) return;
+  let en = null, enM = Infinity;
+  for (const k of s.kisiler) {
+    if (!k.img?.active || !k.img.visible) continue;
+    const m = Math.hypot(k.img.x - s.temur.x, k.img.y + 18 - s.temur.y);
+    if (m < (k.menzil ?? 46) + 34 && m < enM) { en = k; enM = m; }
+  }
+  if (en) s.konus(en);
+}
+
+/* ---------- sürekli kontrol: haritada yürüme, kaçışta kalp ---------- */
+let onceki = 0, haritaYurudu = false;
+function dongu(t) {
+  const dt = Math.min(50, onceki ? t - onceki : 16); onceki = t;
+  kolOku();
+  const s = !perdeAcik() && ustSahne();
+  const dx = (tut.sag ? 1 : 0) - (tut.sol ? 1 : 0), dy = (tut.asagi ? 1 : 0) - (tut.yukari ? 1 : 0);
+  if (s && haritaMi(s) && !dugmeler(s).length) {
+    if ((dx || dy) && !s.kilit && !s.diyalog?.acik) {
+      const n = Math.hypot(dx, dy) || 1;
+      s.hedef = { x: s.temur.x + (dx / n) * 28, y: s.temur.y + (dy / n) * 28 };
+      haritaYurudu = true;
+    } else if (haritaYurudu) { if (!s.hedef?.kisi) s.hedef = null; haritaYurudu = false; }
+  } else haritaYurudu = false;
+  if (s && kalpli(s) && (dx || dy)) {
+    const n = Math.hypot(dx, dy) || 1, hiz = 0.26 * dt;
+    const a = s.alan, h = s.hedefKalp, k = s.kalp;
+    // sürükleme hedefi kalbin 30 px üstüne konuyor; kumandada hedef doğrudan kalbin kendisi
+    const bx = Math.abs(h.x - k.x) > 40 ? k.x : h.x, by = Math.abs(h.y - k.y) > 40 ? k.y : h.y;
+    s.hedefKalp = { x: Math.max(a.x, Math.min(a.right, bx + (dx / n) * hiz)), y: Math.max(a.y, Math.min(a.bottom, by + (dy / n) * hiz)) };
+  }
+  if (s && kumandaIzi && s.__odak) odakCiz(s);
+  requestAnimationFrame(dongu);
+}
+
+/* ---------- açılır pencereler (Mola, Ayarlar, ipucu, tüccar onayı…) ---------- */
+function perdeOlay(p, tus) {
+  const btn = [...p.querySelectorAll('button')].filter((b) => !b.disabled && b.offsetParent);
+  if (!btn.length) return;
+  let o = btn.find((b) => b.classList.contains('km-odak')) || null;
+  const odakla = (b) => { btn.forEach((x) => x.classList.remove('km-odak')); b.classList.add('km-odak'); b.scrollIntoView({ block: 'nearest' }); };
+  if (!o) { odakla(btn[0]); o = btn[0]; if (YON.includes(tus)) return; }
+  if (tus === 'a') return o.click();
+  if (tus === 'b' || tus === 'menu') {
+    const geri = ['geri', 'hayir', 'sonra', 'devam', 'tamam'].map((a) => p.querySelector(`[data-a="${a}"]`)).find(Boolean);
+    return geri && geri.click();
+  }
+  const r0 = o.getBoundingClientRect(), v = { yukari: [0, -1], asagi: [0, 1], sol: [-1, 0], sag: [1, 0] }[tus];
+  let en = null, enP = Infinity;
+  for (const b of btn) {
+    if (b === o) continue;
+    const r = b.getBoundingClientRect();
+    const dx = r.left + r.width / 2 - (r0.left + r0.width / 2), dy = r.top + r.height / 2 - (r0.top + r0.height / 2);
+    const ileri = dx * v[0] + dy * v[1]; if (ileri <= 2) continue;
+    const puan = ileri + Math.abs(dx * v[1] - dy * v[0]) * 2.2;
+    if (puan < enP) { enP = puan; en = b; }
+  }
+  if (en) odakla(en);
+}
+
+/* ---------- klavye ---------- */
+const TUS = {
+  ArrowUp: 'yukari', KeyW: 'yukari', ArrowDown: 'asagi', KeyS: 'asagi', ArrowLeft: 'sol', KeyA: 'sol', ArrowRight: 'sag', KeyD: 'sag',
+  KeyZ: 'a', Space: 'a', Enter: 'a', NumpadEnter: 'a', KeyX: 'b', Backspace: 'b', Escape: 'menu', KeyP: 'menu',
+};
+function klavye() {
+  window.addEventListener('keydown', (e) => { const t = TUS[e.code]; if (!t) return; e.preventDefault(); if (!e.repeat) bas('klavye', t, true); });
+  window.addEventListener('keyup', (e) => { const t = TUS[e.code]; if (t) bas('klavye', t, false); });
+  window.addEventListener('blur', () => { for (const t of Object.keys(kaynak.klavye)) bas('klavye', t, false); });
+}
+
+/* ---------- gerçek kumanda (Gamepad API: standart düzen) ---------- */
+function kolOku() {
+  const kollar = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : [];
+  if (!kollar.length) return;
+  const k = kollar[0], b = (i) => !!k.buttons[i]?.pressed, ax = k.axes[0] || 0, ay = k.axes[1] || 0;
+  const durum = {
+    yukari: b(12) || ay < -0.5, asagi: b(13) || ay > 0.5, sol: b(14) || ax < -0.5, sag: b(15) || ax > 0.5,
+    a: b(0), b: b(1), menu: b(9) || b(8),
+  };
+  for (const [t, v] of Object.entries(durum)) if (!!kaynak.kol[t] !== v) bas('kol', t, v);
+}
+
+/* ---------- ekrandaki klasik kumanda (Gameboy modu) ---------- */
+let kabuk = null;
+function stil() {
+  if (document.getElementById('km-stil')) return;
+  const s = document.createElement('style'); s.id = 'km-stil';
+  s.textContent = `
+  .km-odak{outline:3px solid #fff1b8;outline-offset:2px;box-shadow:0 0 0 6px rgba(18,13,8,.8)}
+  body.km-gb{background:#2b2c2e}
+  body.km-gb #oyun{position:fixed;left:50%;transform:translateX(-50%);top:max(12px,env(safe-area-inset-top));
+    width:min(calc(100vw - 28px),calc((100vh - 290px) * 0.5625));height:min(calc((100vw - 28px) / 0.5625),calc(100vh - 290px));
+    box-sizing:border-box;padding:10px;border-radius:14px 14px 34px 14px;
+    background:#120d08;border:3px solid #c9973a;
+    box-shadow:0 0 0 6px #4a4c50,0 0 0 8px #c9973a,0 10px 30px rgba(0,0,0,.6),inset 0 0 0 2px #120d08}
+  .km-kabuk{position:fixed;left:0;right:0;bottom:0;height:270px;padding-bottom:env(safe-area-inset-bottom);z-index:40;
+    touch-action:none;-webkit-user-select:none;user-select:none;
+    background:
+      repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 7px),
+      repeating-linear-gradient(65deg,rgba(0,0,0,.05) 0 3px,transparent 3px 9px),
+      linear-gradient(#55585d,#3c3e42 60%,#2e3033)}
+  .km-tamga{position:absolute;left:50%;top:10px;transform:translateX(-50%);color:#c9973a;opacity:.55;font:bold 13px Georgia,serif;letter-spacing:6px;white-space:nowrap}
+  .km-hac{position:absolute;left:22px;top:42px;width:150px;height:150px}
+  .km-hac i{position:absolute;background:#1d1e20;border:2px solid #8a8d92;box-sizing:border-box}
+  .km-hac i.d{left:50px;top:0;width:50px;height:150px;border-radius:8px}
+  .km-hac i.y{left:0;top:50px;width:150px;height:50px;border-radius:8px}
+  .km-hac b{position:absolute;color:#c9973a;font-size:16px;line-height:1}
+  .km-hac .b1{left:67px;top:12px}.km-hac .b2{left:67px;bottom:12px}.km-hac .b3{left:12px;top:66px}.km-hac .b4{right:12px;top:66px}
+  .km-hac.on-yukari .b1,.km-hac.on-asagi .b2,.km-hac.on-sol .b3,.km-hac.on-sag .b4{color:#fff1b8}
+  .km-dug{position:absolute;width:74px;height:74px;border-radius:50%;border:3px solid #c9973a;color:#f6d37a;font:bold 26px Georgia,serif;
+    display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#8a3326,#5c1f17);box-shadow:0 5px 0 #2a0e0a}
+  .km-dug.bas{transform:translateY(4px);box-shadow:0 1px 0 #2a0e0a;background:#4a1912}
+  .km-dug.a{right:24px;top:52px}.km-dug.b{right:112px;top:98px}
+  .km-menu{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));padding:8px 22px;border-radius:999px;
+    background:#1d1e20;border:2px solid #8a8d92;color:#c9973a;font:bold 13px "Trebuchet MS",sans-serif;letter-spacing:2px}
+  .km-menu.bas{background:#000;color:#fff1b8}
+  .km-imza{position:absolute;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));color:#c9973a;opacity:.6;font:italic 10px Georgia,serif}`;
+  document.head.appendChild(s);
+}
+function kabukKur() {
+  stil();
+  const k = document.createElement('div');
+  k.className = 'km-kabuk'; k.setAttribute('aria-label', 'Klasik kumanda');
+  k.innerHTML = `<div class="km-tamga">◆ KURT YOLU ◆</div>
+    <div class="km-hac" data-t="hac"><i class="d"></i><i class="y"></i><b class="b1">▲</b><b class="b2">▼</b><b class="b3">◀</b><b class="b4">▶</b></div>
+    <div class="km-dug b" data-t="b">B</div><div class="km-dug a" data-t="a">A</div>
+    <div class="km-menu" data-t="menu">MENÜ</div><div class="km-imza">Bir Mr. Anduv! yapımıdır.</div>`;
+  // yön haçı: parmağın merkeze göre konumu (çaprazlar da olur), kaydırınca yön değişir
+  const hac = k.querySelector('.km-hac');
+  const hacYaz = (e) => {
+    const r = hac.getBoundingClientRect(), x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
+    const o = Math.hypot(x, y) > 14;
+    const d = { yukari: o && y < -Math.abs(x) * 0.5, asagi: o && y > Math.abs(x) * 0.5, sol: o && x < -Math.abs(y) * 0.5, sag: o && x > Math.abs(y) * 0.5 };
+    for (const [t, v] of Object.entries(d)) bas('pad', t, v);
+    hac.className = 'km-hac ' + Object.keys(d).filter((t) => d[t]).map((t) => 'on-' + t).join(' ');
+  };
+  const hacBirak = () => { for (const t of YON) bas('pad', t, false); hac.className = 'km-hac'; };
+  hac.addEventListener('pointerdown', (e) => { e.preventDefault(); hac.setPointerCapture(e.pointerId); hacYaz(e); });
+  hac.addEventListener('pointermove', (e) => { if (hac.hasPointerCapture(e.pointerId)) hacYaz(e); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => hac.addEventListener(ev, hacBirak));
+  k.querySelectorAll('.km-dug,.km-menu').forEach((d) => {
+    const t = d.dataset.t;
+    d.addEventListener('pointerdown', (e) => { e.preventDefault(); d.classList.add('bas'); bas('pad', t, true); if (navigator.vibrate) navigator.vibrate(8); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => d.addEventListener(ev, () => { d.classList.remove('bas'); bas('pad', t, false); }));
+  });
+  ['touchstart', 'touchend', 'mousedown', 'mouseup'].forEach((e) => k.addEventListener(e, (ev) => ev.stopPropagation()));
+  document.body.appendChild(k);
+  return k;
+}
+function kabukUygula() {
+  if (gbAcik) { if (!kabuk) kabuk = kabukKur(); kabuk.hidden = false; document.body.classList.add('km-gb'); kumandaIzi = true; }
+  else { if (kabuk) kabuk.hidden = true; document.body.classList.remove('km-gb'); }
+  setTimeout(() => { try { oyun()?.scale.refresh(); } catch { /* */ } }, 30);
+}
+
+/* ---------- dokunmatiğe dönen oyuncu: odak çerçevesi gizlenir ---------- */
+function dokunmaIzle() {
+  window.addEventListener('pointerdown', (e) => {
+    if (gbAcik || e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest?.('.km-kabuk')) return;
+    kumandaIzi = false;
+    const s = ustSahne(); s?.__odakG?.clear();
+    document.querySelectorAll('.km-odak').forEach((b) => b.classList.remove('km-odak'));
+  }, true);
+}
+
+/* ---------- başlat ---------- */
+export function kumandaBaslat() {
+  if (typeof window === 'undefined' || window.__kumanda) return;
+  stil(); klavye(); dokunmaIzle();
+  window.addEventListener('gamepadconnected', () => { kumandaIzi = true; });
+  kabukUygula();
+  requestAnimationFrame(dongu);
+  window.__kumanda = { tut, klasikAcik, klasikDegistir, bas, ustSahne };   // test için
+}

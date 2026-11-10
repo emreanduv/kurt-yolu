@@ -13,6 +13,7 @@ import { Idil } from './scenes/Idil.js';
 import { Kizilkum } from './scenes/Kizilkum.js';
 import { Ergenekon } from './scenes/Ergenekon.js';
 import { Sinav } from './scenes/Sinav.js';
+import { kumandaBaslat } from './kumanda.js';
 
 const oyun = new Phaser.Game({
   type: Phaser.AUTO,
@@ -27,3 +28,4 @@ const oyun = new Phaser.Game({
 });
 
 window.__oyun = oyun; // test için
+kumandaBaslat();
