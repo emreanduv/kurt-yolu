@@ -36,7 +36,7 @@ export class Diyalog {
     const s = this.satirlar.shift();
     if (!s) return this.kapat();
     this.isim.setText(s.kim || '');
-    this.tam = s.metin;
+    this.tam = window.DIL ? window.DIL.t(s.metin) : s.metin;   // dil: yazı daktilo gibi akmadan önce çevrilir
     this.i = 0;
     this.metin.setText('');
     this.yaziyor = true;

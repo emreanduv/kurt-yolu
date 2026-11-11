@@ -13,6 +13,20 @@
 
 ---
 
+## Sürüm 1.4.0 notları (Yenilikler / What's New)
+
+**Türkçe (emojisiz)**
+Yeni: İngilizce!
+• Oyun ilk açılışta dilini soruyor: Türkçe ya da English
+• Temür ile Bozbörü'nün bütün destanı, Dede Korkut'un boyları ve dövüş anlatımı İngilizce de oynanabiliyor
+• Dil, Ayarlar > Dil · Language düğmesinden her zaman değiştirilebilir
+
+**English (no emoji)**
+New: English language!
+• The game asks for your language on first launch: Turkish or English
+• The whole epic of Temür and Bozbörü, Dede Korkut's tales and the battle commentary are now available in English
+• Switch language any time from Settings > Language
+
 ## Türkçe
 
 **Kısa açıklama (Google Play, en fazla 80 karakter)**

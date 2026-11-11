@@ -15,6 +15,17 @@ import { Ergenekon } from './scenes/Ergenekon.js';
 import { Sinav } from './scenes/Sinav.js';
 import { kumandaBaslat } from './kumanda.js';
 
+// Dil paketi (public/dil.js): Phaser yazıları satırlara bölünmeden önce bütün olarak çevrilir
+if (window.DIL) {
+  const T = Phaser.GameObjects.Text.prototype, asil = T.setText;
+  T.setText = function (v) {
+    if (window.DIL.kod !== 'en') return asil.call(this, v);
+    if (typeof v === 'string') v = window.DIL.t(v);
+    else if (Array.isArray(v)) v = v.map((x) => window.DIL.t(String(x)));
+    return asil.call(this, v);
+  };
+}
+
 const oyun = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'oyun',

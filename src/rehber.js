@@ -146,6 +146,7 @@ export function ayarlar(geri) {
     <div class="kr-dz">
       <button class="kr-btn" data-a="ses">${sesAcik() ? '♪ Ses: Açık' : '✕ Ses: Kapalı'}</button>
       <button class="kr-btn" data-a="kumanda">${klasikAcik() ? '🎮 Klasik kumanda: Açık' : '🎮 Klasik kumanda: Kapalı'}</button>
+      <button class="kr-btn" data-a="dil">🌐 Dil · Language: ${window.DIL ? window.DIL.ad() : 'Türkçe'}</button>
       <button class="kr-btn" data-a="nasil">❓ Nasıl Oynanır</button>
       ${mobil() ? '<button class="kr-btn" data-a="puan">★ Puan ver</button>' : ''}
       <button class="kr-btn" data-a="paylas">📣 Arkadaşına öner</button>
@@ -158,6 +159,7 @@ export function ayarlar(geri) {
     <p class="soluk" style="margin-top:10px">Kurt Yolu ${esc(SURUM)} · ${esc(platform())} · Reklam yok, veri toplanmaz.</p>
     <p class="imza">Bir Mr. Anduv! yapımıdır.</p>`);
   bagla(p, '[data-a="ses"]', (b) => { b.textContent = sesDegistir() ? '♪ Ses: Açık' : '✕ Ses: Kapalı'; });
+  bagla(p, '[data-a="dil"]', () => { if (window.DIL) window.DIL.degistir(); });
   bagla(p, '[data-a="kumanda"]', (b) => { b.textContent = klasikDegistir() ? '🎮 Klasik kumanda: Açık' : '🎮 Klasik kumanda: Kapalı'; });
   bagla(p, '[data-a="nasil"]', () => { p.remove(); nasilOynanir(() => ayarlar(geri)); });
   bagla(p, '[data-a="puan"]', () => puanVer());

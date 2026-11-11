@@ -35,4 +35,6 @@ else
   hata "Sürüm verilmedi ya da store/SON-SURUM yok"
 fi
 
+grep -q 'src="./dil.js"' index.html && [ -f public/dil-en.js ] && tamam "dil seçimi (Türkçe/English) var" || hata "dil seçimi yok (public/dil.js + public/dil-en.js)"
+
 [ $HATA = 0 ] && echo "Yayın öncesi kontrol geçti." || { echo "Yayın öncesi kontrol TUTMADI, derleme durdu."; exit 1; }
