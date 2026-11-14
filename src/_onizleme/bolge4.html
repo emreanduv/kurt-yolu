@@ -1,0 +1,16 @@
+<!doctype html><body style="margin:0;background:#222"><canvas id=c></canvas><script type=module>
+import * as U from '../cizim/ural.js'; import * as K from '../cizim/kum.js'; import * as E from '../cizim/ergenekon.js'; import * as A from '../cizim/altay.js';
+const q=new URLSearchParams(location.search).get('b')||'ural';
+const c=document.getElementById('c'),S=2;c.width=520*S;c.height=760*S;const g=c.getContext('2d');g.scale(S,S);
+const put=(fn,x,y)=>{g.save();g.translate(x,y);fn(g);g.restore();};
+if(q==='ural'){g.save();g.translate(0,-120);U.uralZemin(g,520,1600,(y)=>260+Math.sin(y/160)*60,[650]);g.restore();
+ put(g=>U.cam(g,0),20,560);put(g=>U.cam(g,1),80,560);put(g=>U.cam(g,2),140,560);put(U.kafes,220,580);}
+if(q==='kum'){K.kumZemin(g,520,760);K.kumTepesi(g,420,520);K.kumTepesi(g,90,640);K.vaha(g);
+ put(g=>K.saksagul(g,false),20,400);put(g=>K.saksagul(g,true),70,400);put(K.kuyu,130,380);put(K.cadir,130,170);put(K.cadir,330,170);put(K.kavak,90,200);put(K.kavak,400,200);}
+if(q==='erg'){g.save();g.translate(0,0);E.ergenekonZemin(g,520,760,(y)=>260+Math.sin(y/150)*70);g.restore();
+ put(g=>E.sarkit(g,6),30,420);put(g=>E.sarkit(g,8),70,420);put(g=>E.sarkit(g,10),120,410);put(E.ocak,330,420);put(E.ors,390,440);}
+if(q==='altay'){g.save();g.translate(0,0);A.altayZemin(g,520,1500,(y)=>260+Math.sin(y/200)*50,600);g.restore();
+ put(g=>A.kaya(g,7,false),30,400);put(g=>A.kaya(g,9,true),80,400);put(g=>A.kaya(g,11,true),130,390);put(A.pinar,380,400);
+ put(A.mangal,130,170);put(A.mangal,370,170);put(A.mangal,250,100);}
+document.title='ok';
+</script>

@@ -1,5 +1,7 @@
 // Ergenekon: demir damarlı mağara tabanı, sarkıtlar, demirci ocağı, demir dağın perçinli kapısı.
 import { tuval, zeminTuvali } from './piksel.js';
+import { hdDoku } from '../netlik.js';
+import * as E from '../cizim/ergenekon.js';
 
 const P = { k: '#0e0c0a' };
 const hs = (x, y) => (((x * 73856093) ^ (y * 19349663)) >>> 0) % 7;
@@ -43,6 +45,8 @@ function ors(scene) {
 export function ergenekonSanatHazirla(scene) {
   sarkit(scene, 'e_kaya0', 6); sarkit(scene, 'e_kaya1', 8); sarkit(scene, 'e_kaya2', 10);
   ocak(scene); ors(scene);
+  [6, 8, 10].forEach((w, i) => hdDoku(scene, 'e_kaya' + i, (w + 2) * 3, (Math.round(w * 1.3) + 1) * 3, (g) => E.sarkit(g, w)));
+  hdDoku(scene, 'e_ocak', 51, 36, E.ocak); hdDoku(scene, 'e_ors', 30, 18, E.ors);
 }
 
 export function ergenekonZemini(scene, gw, gh, yolX) {
@@ -81,5 +85,6 @@ export function ergenekonZemini(scene, gw, gh, yolX) {
   // kızgın derzler: demir erimeyi bekliyor
   for (let x = 206; x < 314; x += 6) z.px(x, 174, '#c95a1a');
   z.bitir();
+  hdDoku(scene, 'e_zemin', gw, gh, (g) => E.ergenekonZemin(g, gw, gh, yolX), 2);
   return 'e_zemin';
 }

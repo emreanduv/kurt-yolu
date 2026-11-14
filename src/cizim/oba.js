@@ -164,7 +164,7 @@ export function seren(g) {
 export function bozkir(g, gw, gh) {
   const r = tohum(1071);
   g.fillStyle = dog(g, 0, 0, gw, gh, ['#9a8a46', '#8f8040', '#8a7c3e']); g.fillRect(0, 0, gw, gh);
-  const leke = (x, y, rad, c) => { const gr = g.createRadialGradient(x, y, 1, x, y, rad); gr.addColorStop(0, c); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); };
+  const leke = (x, y, rad, c) => { const gr = g.createRadialGradient(x, y, 1, x, y, rad); gr.addColorStop(0, c); gr.addColorStop(1, c.replace(/[\d.]+\)$/, '0)')); g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); };
   for (let i = 0; i < 70; i++) leke(r() * gw, r() * gh, 30 + r() * 70, r() < 0.5 ? 'rgba(175,160,85,0.35)' : 'rgba(95,90,40,0.28)');
   // tane
   for (let i = 0; i < 9000; i++) { const v = r(); g.fillStyle = v < 0.5 ? `rgba(70,60,25,${0.08 + r() * 0.12})` : `rgba(210,195,120,${0.08 + r() * 0.12})`; g.fillRect(r() * gw, r() * gh, 0.8 + r(), 0.8 + r()); }

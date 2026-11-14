@@ -1,5 +1,7 @@
 // Altay Dağı: kara ay gecesi, mor taşlar, taş basamaklar, uçurum, zirvenin tamgalı çemberi, kutsal pınar.
 import { tuval, zeminTuvali } from './piksel.js';
+import { hdDoku } from '../netlik.js';
+import * as A from '../cizim/altay.js';
 
 const P = { k: '#0d0b12' };
 const hs = (x, y) => (((x * 73856093) ^ (y * 19349663)) >>> 0) % 7;
@@ -42,6 +44,8 @@ function mangal(scene) {   // zirvedeki mor ateşli taş mangal
 export function altaySanatHazirla(scene) {
   kaya(scene, 'a_kaya0', 7, false); kaya(scene, 'a_kaya1', 9, true); kaya(scene, 'a_kaya2', 11, true);
   pinar(scene); mangal(scene);
+  [[7, false], [9, true], [11, true]].forEach(([w, kar], i) => hdDoku(scene, 'a_kaya' + i, (w + 3) * 3, (Math.round(w * 1.05) + 1) * 3, (g) => A.kaya(g, w, kar)));
+  hdDoku(scene, 'a_pinar', 93, 54, A.pinar); hdDoku(scene, 'a_mangal', 21, 27, A.mangal);
 }
 
 export function altayZemini(scene, gw, gh, yolX, ucurum) {
@@ -78,5 +82,6 @@ export function altayZemini(scene, gw, gh, yolX, ucurum) {
   // kara ay gecesinin yıldızları
   for (let i = 0; i < 70; i++) z.px(z.r.between(0, gw), z.r.between(0, 100), `rgba(255,255,255,${(0.25 + z.r.frac() * 0.6).toFixed(2)})`);
   z.bitir();
+  hdDoku(scene, 'a_zemin', gw, gh, (g) => A.altayZemin(g, gw, gh, yolX, ucurum), 2);
   return 'a_zemin';
 }

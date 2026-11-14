@@ -38,7 +38,7 @@ export function cadir(g) {
   boya(g, dog(g, 4, 0, 58, 0, ['#4a4a56', '#2f2f38', '#22222a', '#16161c']), OL, 0.7);
   g.save(); g.clip();
   g.strokeStyle = 'rgba(90,90,110,0.35)'; g.lineWidth = 0.5; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(31, 10); g.lineTo(31 + i * 9, 54); g.stroke(); }
-  g.fillStyle = dog(g, 0, 10, 0, 30, ['rgba(140,140,170,0.25)', 'rgba(0,0,0,0)']); g.fillRect(0, 10, 60, 20);
+  g.fillStyle = dog(g, 0, 10, 0, 30, ['rgba(140,140,170,0.25)', 'rgba(140,140,170,0)']); g.fillRect(0, 10, 60, 20);
   g.restore();
   // kızıl şerit
   g.beginPath(); g.moveTo(4.6, 47.4); g.quadraticCurveTo(31, 49.4, 55.6, 47.4); g.strokeStyle = '#a8322a'; g.lineWidth = 1.6; g.stroke();
@@ -71,7 +71,7 @@ export function kopru(g) {
 export function idilZemin(g, gw, gh, yolX, nehirler) {
   const r = tohum(907);
   g.fillStyle = '#6f8f4a'; g.fillRect(0, 0, gw, gh);
-  const leke = (x, y, rad, c) => { const gr = g.createRadialGradient(x, y, 1, x, y, rad); gr.addColorStop(0, c); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); };
+  const leke = (x, y, rad, c) => { const gr = g.createRadialGradient(x, y, 1, x, y, rad); gr.addColorStop(0, c); gr.addColorStop(1, c.replace(/[\d.]+\)$/, '0)')); g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); };
   for (let i = 0; i < 90; i++) leke(r() * gw, r() * gh, 30 + r() * 80, r() < 0.5 ? 'rgba(150,180,100,0.3)' : 'rgba(60,85,40,0.3)');
   for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? `rgba(60,85,40,${0.12 + r() * 0.15})` : `rgba(170,200,120,${0.1 + r() * 0.15})`; g.fillRect(r() * gw, r() * gh, 0.8 + r(), 0.8 + r()); }
   const ot = (x, y, s) => { for (let k = 0; k < 6; k++) { const a = -Math.PI / 2 + (k - 2.5) * 0.25, l = (4 + r() * 4) * s; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l * 0.4, y + Math.sin(a) * l * 0.6, x + Math.cos(a) * l, y + Math.sin(a) * l); g.strokeStyle = k % 2 ? '#9cbf68' : '#55722f'; g.lineWidth = 0.8 * s; g.stroke(); } };

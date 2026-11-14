@@ -1,5 +1,7 @@
 // Ural Dağları: karlı çamlar, ayak izli patika, buz yarıkları, Şahmeran'ın mağarası, Bahadır geçidinin kayalıkları.
 import { tuval, zeminTuvali } from './piksel.js';
+import { hdDoku } from '../netlik.js';
+import * as U from '../cizim/ural.js';
 
 const P = { k: '#1a2430' };
 const hs = (x, y) => (((x * 73856093) ^ (y * 19349663)) >>> 0) % 7;
@@ -38,7 +40,10 @@ function kafes(scene) {   // Bamsı Beyrek'in demir kafesi
 }
 
 export function uralSanatHazirla(scene) {
-  kafes(scene); cam(scene, 'u_cam0', 0); cam(scene, 'u_cam1', 1); cam(scene, 'u_cam2', 2); }
+  kafes(scene); cam(scene, 'u_cam0', 0); cam(scene, 'u_cam1', 1); cam(scene, 'u_cam2', 2);
+  for (let t = 0; t < 3; t++) hdDoku(scene, 'u_cam' + t, 48, 66, (g) => U.cam(g, t));
+  hdDoku(scene, 'u_kafes', 51, 57, U.kafes);
+}
 
 // Kayalık: piksel taş dokusu, çatlaklar, üstünde düzensiz kar örtüsü
 function kayalik(z, x0, y0, w, h) {
@@ -105,5 +110,6 @@ export function uralZemini(scene, gw, gh, yolX, yariklar) {
   kayalik(z, 0, 150, 150, 120);
   kayalik(z, 370, 150, 150, 120);
   z.bitir();
+  hdDoku(scene, 'u_zemin', gw, gh, (g) => U.uralZemin(g, gw, gh, yolX, yariklar), 2);
   return 'u_zemin';
 }

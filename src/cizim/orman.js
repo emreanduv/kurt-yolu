@@ -60,7 +60,7 @@ export function kaya(g) {
 export function ormanZemin(g, gw, gh, yolX) {
   const r = tohum(613);
   g.fillStyle = '#2f4a24'; g.fillRect(0, 0, gw, gh);
-  const leke = (x, y, rad, c) => { const gr = g.createRadialGradient(x, y, 1, x, y, rad); gr.addColorStop(0, c); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); };
+  const leke = (x, y, rad, c) => { const gr = g.createRadialGradient(x, y, 1, x, y, rad); gr.addColorStop(0, c); gr.addColorStop(1, c.replace(/[\d.]+\)$/, '0)')); g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); };
   for (let i = 0; i < 90; i++) leke(r() * gw, r() * gh, 30 + r() * 80, r() < 0.5 ? 'rgba(90,130,60,0.35)' : 'rgba(15,30,12,0.35)');
   // ışık huzmeleri (tacın arasından düşen güneş lekeleri)
   for (let i = 0; i < 26; i++) leke(r() * gw, r() * gh, 14 + r() * 24, 'rgba(220,210,130,0.18)');
