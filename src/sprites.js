@@ -1,5 +1,6 @@
 import { hdDoku } from './netlik.js';
 import * as K from './cizim/kadro.js';
+import { DUSMAN, BOY } from './cizim/dusman.js';
 // Piksel sanat dokuları — kodla üretilir, dışarıdan görsel dosyası gerekmez.
 // Her harf bir renktir; '.' boştur.
 const P = {
@@ -796,4 +797,10 @@ function hdKadro(scene) {
   for (const [k, s] of [['korkut', 1], ['b_korkut', 2]]) b(k, 39 * s, 48 * s, 39, 48, (g) => K.korkut(g));
   b('k_ata', 39, 48, 39, 48, (g) => K.korkut(g, K.ATA_P));
   for (const [k, p] of Object.entries(K.OBA)) b(k, 36, 48, 36, 48, (g) => K.insan(g, p));
+  // Düşmanlar ve yaratıklar (A5): küçük doku ×1, savaş boyu eski büyütmeyle (geniş haritalar ×2, ötekiler ×7/3)
+  for (const [ad, [w, h]] of Object.entries(BOY)) {
+    b(ad, w, h, w, h, DUSMAN[ad]);
+    const k = w / 3 > 14 ? 2 : 7 / 3;
+    b('b_' + ad, Math.round(w * k), Math.round(h * k), w, h, DUSMAN[ad]);
+  }
 }
