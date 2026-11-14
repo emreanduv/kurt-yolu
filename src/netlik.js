@@ -57,18 +57,19 @@ export function netlikKur() {
 }
 
 // Yüksek çözünürlüklü doku: ciz(ctx) mantıksal ölçüde (lw×lh) çizer; doku DR katı piksel taşır ama oyunda lw×lh görünür.
-export function hdDoku(scene, anahtar, lw, lh, ciz) {
+export function hdDoku(scene, anahtar, lw, lh, ciz, dr = DR) {
   const tm = scene.textures;
-  if (tm.exists(anahtar)) tm.remove(anahtar);
+  if (tm.exists(anahtar)) { if (tm.get(anahtar).__hd) return tm.get(anahtar); tm.remove(anahtar); }
   const c = document.createElement('canvas');
-  c.width = Math.ceil(lw * DR); c.height = Math.ceil(lh * DR);
+  c.width = Math.ceil(lw * dr); c.height = Math.ceil(lh * dr);
   const g = c.getContext('2d');
-  g.scale(DR, DR); g.lineJoin = 'round'; g.lineCap = 'round';
+  g.scale(dr, dr); g.lineJoin = 'round'; g.lineCap = 'round';
   ciz(g, lw, lh);
   const tex = tm.addCanvas(anahtar, c);
   const src = tex.source[0];
   src.width = lw; src.height = lh;
   tex.get().setSize(lw, lh);
   tex.setFilter(Phaser.Textures.FilterMode.LINEAR);
+  tex.__hd = true;
   return tex;
 }
