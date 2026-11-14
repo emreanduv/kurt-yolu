@@ -1,5 +1,7 @@
 // Kayın Ormanı: sonbahar kayınları (yeşil, koyu, bakır), yosunlu orman tabanı, çakıllı patika, açıklık.
 import { tuval, zeminTuvali } from './piksel.js';
+import { hdDoku } from '../netlik.js';
+import * as F from '../cizim/orman.js';
 
 const P = { k: '#14200e' };
 const hs = (x, y) => (((x * 73856093) ^ (y * 19349663)) >>> 0) % 7;
@@ -47,6 +49,8 @@ export function ormanSanatHazirla(scene) {
   kayin(scene, 'f_kayin_koyu', 'koyu');
   kayin(scene, 'f_kayin_bakir', 'bakir');
   kaya(scene);
+  for (const [i, t] of ['yesil', 'koyu', 'bakir'].entries()) hdDoku(scene, 'f_kayin_' + t, 60, 84, (g) => F.kayin(g, t, i + 1));
+  hdDoku(scene, 'f_kaya', 39, 27, F.kaya);
 }
 
 export function ormanZemini(scene, gw, gh, yolX) {
@@ -87,5 +91,6 @@ export function ormanZemini(scene, gw, gh, yolX) {
     for (let i = 0; i < 6; i++) z.px(x + (x < yolX(y) ? i * 3 : -i * 3), y + (i % 2) * 3, '#3a2a14');
   }
   z.bitir();
+  hdDoku(scene, 'f_zemin', gw, gh, (g) => F.ormanZemin(g, gw, gh, yolX), 2);
   return 'f_zemin';
 }

@@ -1,5 +1,7 @@
 // İdil Kıyısı: çiçekli çayır, kumlu nehir kıyıları, akıntılı su, bataklık, Evren'in gölü, sazlar, sal, Kara Tümen çadırları.
 import { tuval, zeminTuvali } from './piksel.js';
+import { hdDoku } from '../netlik.js';
+import * as I from '../cizim/idil.js';
 
 const P = { k: '#1c2414' };
 
@@ -59,6 +61,8 @@ export function idilSanatHazirla(scene) {
   kopru(scene);
   saz(scene, 'i_saz0', 0); saz(scene, 'i_saz1', 1); saz(scene, 'i_saz2', 2);
   sal(scene); cadir(scene); sandik(scene);
+  for (let n = 0; n < 3; n++) hdDoku(scene, 'i_saz' + n, 33, 39, (g) => I.saz(g, n));
+  hdDoku(scene, 'i_sal', 54, 21, I.sal); hdDoku(scene, 'i_cadir', 60, 54, I.cadir); hdDoku(scene, 'i_sandik', 33, 18, I.sandik); hdDoku(scene, 'i_kopru', 144, 30, I.kopru);
 }
 
 function su(z, x0, x1, y0, y1, merkezY) {
@@ -108,5 +112,6 @@ export function idilZemini(scene, gw, gh, yolX, nehirler) {
   }
   [[140, 250], [372, 196], [178, 176], [350, 262]].forEach(([x, y]) => { z.px(x, y, '#6f9f45'); z.px(x + 3, y, '#6f9f45'); z.px(x + 3, y + 3, '#5a8a38'); z.px(x, y - 3, '#f2eee4'); });
   z.bitir();
+  hdDoku(scene, 'i_zemin', gw, gh, (g) => I.idilZemin(g, gw, gh, yolX, nehirler), 2);
   return 'i_zemin';
 }

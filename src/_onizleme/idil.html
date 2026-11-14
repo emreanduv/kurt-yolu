@@ -1,0 +1,9 @@
+<!doctype html><body style="margin:0;background:#222"><canvas id=c></canvas><script type=module>
+import * as I from '../cizim/idil.js';
+const c=document.getElementById('c'),S=2;c.width=520*S;c.height=760*S;const g=c.getContext('2d');g.scale(S,S);
+g.save();g.translate(0,-160);I.idilZemin(g,520,1600,(y)=>260+Math.sin(y/170)*55,[1150,620]);g.restore();
+const put=(fn,x,y,w,h)=>{g.save();g.translate(x,y);fn(g);g.restore();};
+put(g=>I.saz(g,0),30,20,33,39);put(g=>I.saz(g,1),70,20,33,39);put(g=>I.saz(g,2),110,20,33,39);
+put(I.cadir,160,10);put(I.sandik,230,40);put(I.sal,280,30);put(I.kopru,350,30);
+document.title='ok';
+</script>
