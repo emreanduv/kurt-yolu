@@ -13,6 +13,14 @@
 
 ---
 
+## Sürüm 1.4.1 notları (Yenilikler / What's New)
+
+**Türkçe (emojisiz)**
+• iPhone'da ok işaretleri artık her yerde düz çiziliyor; küçük düzeltmeler
+
+**English (no emoji)**
+• Arrow symbols now always draw as plain text on iPhone; small fixes
+
 ## Sürüm 1.4.0 notları (Yenilikler / What's New)
 
 **Türkçe (emojisiz)**

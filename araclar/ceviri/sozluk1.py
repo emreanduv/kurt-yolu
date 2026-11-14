@@ -21,7 +21,7 @@ D1 = {
 "(rüzgârın içinden) Akbörü... Atalarımızı yurduna götüren ak kurt. Sonunda uyandı.":"(from within the wind) Akbörü... the white wolf who led our ancestors home. At last it has awakened.",
 "+12 can":"+12 health","+25 can":"+25 health",
 "Destan hoşuna gidiyor mu?":"Enjoying the tale?","Kurt Yolu'nu beğendiysen mağazada birkaç yıldız, başka yolculara yol gösterir.":"If you like Kurt Yolu, a few stars in the store will show other travelers the way.",
-"❚❚ Mola":"❚❚ Pause","▶ Devam et":"▶ Continue","❓ Nasıl Oynanır":"❓ How to Play","⚙ Ayarlar":"⚙ Settings","Ana Menü":"Main Menu","Destanın kendiliğinden kaydedilir.":"Your tale is saved automatically.",
+"❚❚ Mola":"❚❚ Pause","▶︎ Devam et":"▶︎ Continue","❓ Nasıl Oynanır":"❓ How to Play","⚙ Ayarlar":"⚙ Settings","Ana Menü":"Main Menu","Destanın kendiliğinden kaydedilir.":"Your tale is saved automatically.",
 "🗑 Verilerimi sil":"🗑 Delete my data","Bu cihazdaki bütün Kurt Yolu verileri silinir: kayıtlı destanın (bölüm, yoldaşlar, seçimler), ses ayarı ve rehber. Bu işlem geri alınamaz.":"All Kurt Yolu data on this device will be deleted: your saved tale (chapter, companions, choices), sound setting and guide. This cannot be undone.","Bu veriler zaten yalnızca bu cihazda duruyor; hiçbir yere gönderilmedi.":"This data only ever lived on this device; it was never sent anywhere.","Evet, sil":"Yes, delete","Vazgeç":"Cancel",
 "Adını sor":"Ask its name","Ak Börü":"Ak Börü","Ak Turna":"White Crane","Ak Turna yarasını sardığın için başını omzuna dayadı.":"Because you bound its wound, the White Crane rested its head on your shoulder.",
 "Akbörü'nün GÖK ÖFKESİ artık çok daha güçlü ve daha hızlı dolar.":"Akbörü's SKY FURY is now much stronger and fills faster.",

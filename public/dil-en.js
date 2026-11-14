@@ -24,7 +24,7 @@ window.DIL_EN = {
 "Destan hoşuna gidiyor mu?": "Enjoying the tale?",
 "Kurt Yolu'nu beğendiysen mağazada birkaç yıldız, başka yolculara yol gösterir.": "If you like Kurt Yolu, a few stars in the store will show other travelers the way.",
 "❚❚ Mola": "❚❚ Pause",
-"▶ Devam et": "▶ Continue",
+"▶︎ Devam et": "▶︎ Continue",
 "❓ Nasıl Oynanır": "❓ How to Play",
 "⚙ Ayarlar": "⚙ Settings",
 "Ana Menü": "Main Menu",

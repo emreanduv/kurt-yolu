@@ -167,8 +167,8 @@ export class Savas extends Phaser.Scene {
       y += 40;
     });
     this.altMenu.add(buton(this, W / 2, 612, 120, 34, '✕ Kapat', () => this.sira(), { boyut: 13 }));
-    if (sayfa > 0) this.altMenu.add(buton(this, 52, 612, 76, 34, '◀', () => this.secenekler(liste, sayfa - 1), { boyut: 15 }));
-    if (sayfa < toplam - 1) this.altMenu.add(buton(this, W - 52, 612, 76, 34, '▶', () => this.secenekler(liste, sayfa + 1), { boyut: 15 }));
+    if (sayfa > 0) this.altMenu.add(buton(this, 52, 612, 76, 34, '◀︎', () => this.secenekler(liste, sayfa - 1), { boyut: 15 }));
+    if (sayfa < toplam - 1) this.altMenu.add(buton(this, W - 52, 612, 76, 34, '▶︎', () => this.secenekler(liste, sayfa + 1), { boyut: 15 }));
     if (toplam > 1) this.altMenu.add(yazi(this, W / 2, 586, `${sayfa + 1}/${toplam}`, 12, '#c9b98f').setOrigin(0.5));
     this.menu.setVisible(false);
     this.gokBtn.setVisible(false);

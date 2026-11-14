@@ -37,4 +37,6 @@ fi
 
 grep -q 'src="./dil.js"' index.html && [ -f public/dil-en.js ] && tamam "dil seçimi (Türkçe/English) var" || hata "dil seçimi yok (public/dil.js + public/dil-en.js)"
 
+python3 araclar/turkce-yazi-kontrol.py src public && tamam "Türkçe yazı ve iOS işaretleri" || hata "Türkçe yazı / iOS işaret denetimi tutmadı (araclar/turkce-yazi-kontrol.py)"
+
 [ $HATA = 0 ] && echo "Yayın öncesi kontrol geçti." || { echo "Yayın öncesi kontrol TUTMADI, derleme durdu."; exit 1; }

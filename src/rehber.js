@@ -184,7 +184,7 @@ export function mola(scene, anaMenuyeDon) {
   const durdu = dur(scene);
   const ac = () => {
     const p = perde(`<h2>❚❚ Mola</h2><div class="kr-dz">
-      <button class="kr-btn" data-a="devam">▶ Devam et</button>
+      <button class="kr-btn" data-a="devam">▶︎ Devam et</button>
       <button class="kr-btn" data-a="nasil">❓ Nasıl Oynanır</button>
       <button class="kr-btn" data-a="ayar">⚙ Ayarlar</button>
       <button class="kr-btn sade" data-a="menu">Ana Menü</button></div>
