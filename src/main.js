@@ -14,6 +14,9 @@ import { Kizilkum } from './scenes/Kizilkum.js';
 import { Ergenekon } from './scenes/Ergenekon.js';
 import { Sinav } from './scenes/Sinav.js';
 import { kumandaBaslat } from './kumanda.js';
+import { netlikKur } from './netlik.js';
+
+netlikKur();
 
 // Dil paketi (public/dil.js): Phaser yazıları satırlara bölünmeden önce bütün olarak çevrilir
 if (window.DIL) {
