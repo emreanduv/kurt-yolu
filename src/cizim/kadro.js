@@ -26,6 +26,9 @@ function cizme(g, x, yon, renk) {
 export function insan(g, p = TEMUR_P) {
   const cx = 18;
   yerGolgesi(g, cx, 46.9, 9.5, 1.8, 0.3);
+  // Seçenekler (varsayılan önden duruş; Tamga Yolu 2D yürüyüşü için): p.arka = arkadan görünüş, p.adim = 1/2 yürüme adımı
+  const arka = !!p.arka, adim = p.adim || 0;
+  const sirtTakimi = () => {
   // sırttaki sadak (oklar omuzdan görünür)
   if (p.yay) {
     g.save(); g.translate(10.6, 21); g.rotate(-0.42);
@@ -37,11 +40,18 @@ export function insan(g, p = TEMUR_P) {
     g.strokeStyle = OL; g.lineWidth = 2.1; g.stroke(); g.strokeStyle = '#a8703a'; g.lineWidth = 1.2; g.stroke();
     cizgi(g, 26.6, 16.8, 27.6, 36, 'rgba(240,230,210,0.8)', 0.3);
   }
-  // bacaklar (şalvar) ve çizmeler
-  for (const [x, yon] of [[14.7, -1], [21.3, 1]]) {
+  };
+  if (!arka) sirtTakimi();
+  // bacaklar (şalvar) ve çizmeler; yürürken bir ayak kalkar (adım 1: sol, 2: sağ)
+  for (const [x, yon, i] of [[14.7, -1, 1], [21.3, 1, 2]]) {
+    const kalk = adim === i ? -1.8 : 0;
+    g.save(); g.translate(0, kalk);
     kapsul(g, x, 35.5, x, 41.6, 3); boya(g, hacim(g, x - 3, x + 3, p.salvar, 0.16, -0.32));
     cizme(g, x, yon, p.cizme);
+    g.restore();
   }
+  // yürürken gövde hafifçe iner-kalkar
+  g.save(); if (adim) g.translate(0, -0.5);
   // kaftan eteği (önü açık, altın kaytanlı)
   g.beginPath(); g.moveTo(9.6, 29); g.lineTo(26.4, 29); g.quadraticCurveTo(28.8, 35, 29.2, 39.8);
   g.quadraticCurveTo(24, 41.2, 19.4, 40.2); g.lineTo(18, 33); g.lineTo(16.6, 40.2); g.quadraticCurveTo(12, 41.2, 6.8, 39.8);
@@ -54,18 +64,25 @@ export function insan(g, p = TEMUR_P) {
   g.beginPath(); g.moveTo(10.6, 20.6); g.quadraticCurveTo(18, 18.8, 25.4, 20.6); g.quadraticCurveTo(27.6, 21.6, 27.2, 24.4);
   g.lineTo(26.6, 30.4); g.lineTo(9.4, 30.4); g.lineTo(8.8, 24.4); g.quadraticCurveTo(8.4, 21.6, 10.6, 20.6); g.closePath();
   boya(g, hacim(g, 8.5, 27.5, p.kaftan, 0.18, -0.3));
+  if (!arka) {
   // yaka: içte gömlek, kaftanın çapraz kapanışı altın kaytanla
   cokgen(g, [15.2, 20, 20.8, 20, 18, 24.6]); boya(g, p.gomlek, OL, 0.35);
   g.beginPath(); g.moveTo(14.6, 20.2); g.lineTo(18, 25.2); g.lineTo(21.8, 20.2); g.strokeStyle = p.kenar; g.lineWidth = 0.9; g.stroke();
   cizgi(g, 18, 25.2, 18, 29.2, p.kenar, 0.7);
   for (const y of [26.2, 27.8]) { daire(g, 18.9, y, 0.45); g.fillStyle = p.kenar; g.fill(); }
+  } else {
+  // sırt: arka dikiş ve yakanın kürk/kaytan şeridi
+  g.beginPath(); g.moveTo(11.4, 20.6); g.quadraticCurveTo(18, 22.2, 24.6, 20.6); g.strokeStyle = p.kenar; g.lineWidth = 0.9; g.stroke();
+  cizgi(g, 18, 21.8, 18, 28.8, ton(p.kaftan, -0.35), 0.45);
+  }
   // çapraz kayış (sadak/yay bağı)
-  if (p.yay) { g.beginPath(); g.moveTo(11, 21); g.lineTo(25.6, 29.4); g.lineTo(26.4, 28); g.lineTo(11.8, 19.8); g.closePath(); boya(g, dog(g, 0, 20, 0, 29, ['#8a5a2e', '#5a3a1c']), OL, 0.35); }
+  if (p.yay && !arka) { g.beginPath(); g.moveTo(11, 21); g.lineTo(25.6, 29.4); g.lineTo(26.4, 28); g.lineTo(11.8, 19.8); g.closePath(); boya(g, dog(g, 0, 20, 0, 29, ['#8a5a2e', '#5a3a1c']), OL, 0.35); }
   // kuşak ve toka
   kutu(g, 9.2, 28.9, 17.6, 2.6, 0.8); boya(g, dog(g, 0, 28.9, 0, 31.5, [ton(p.kusak, 0.3), p.kusak, ton(p.kusak, -0.35)]), OL, 0.45);
   kutu(g, 16.6, 28.5, 2.8, 3.4, 0.6); boya(g, dog(g, 0, 28.5, 0, 31.9, ['#fff2c0', '#c9932e']), OL, 0.35);
   // kollar
-  for (const [sx, ex] of [[10.2, 8.2], [25.8, 27.8]]) {
+  for (const [sx, ex0, i] of [[10.2, 8.2, 1], [25.8, 27.8, 2]]) {
+    const ex = ex0 + (adim ? (adim === i ? 0.9 : -0.9) * (i === 1 ? 1 : -1) : 0);
     kapsul(g, sx, 22.4, ex, 31, 2.55); boya(g, hacim(g, Math.min(sx, ex) - 2.5, Math.max(sx, ex) + 2.5, p.kaftan, 0.16, -0.32));
     g.beginPath(); g.moveTo(ex - 2.5, 30.6); g.lineTo(ex + 2.5, 30.6); g.strokeStyle = p.kenar; g.lineWidth = 0.9; g.stroke();
     daire(g, ex, 32.9, 1.85); boya(g, dai(g, ex - 0.5, 32.4, 0, 2, [ton(p.ten, 0.15), p.ten, ton(p.ten, -0.2)]), OL, 0.4);
@@ -75,6 +92,14 @@ export function insan(g, p = TEMUR_P) {
   // kulaklar
   for (const x of [11.6, 24.4]) { elips(g, x, 13.8, 1.5, 2); boya(g, ton(p.ten, -0.06), OL, 0.4); }
   elips(g, cx, 13.2, 6.6, 6.9); boya(g, dai(g, cx - 2, 11, 1, 8.5, [ton(p.ten, 0.14), p.ten, ton(p.ten, -0.16)]), OL, 0.55);
+  if (arka) {
+    // ense: başın arkasını saç örter (börkün altından), kulaklar yanda; kelde yalnız parlayan baş
+    if (p.sapka !== 'kel') {
+    g.beginPath(); g.moveTo(cx - 6.7, 10); g.quadraticCurveTo(cx - 7.4, 17.6, cx, 19.2); g.quadraticCurveTo(cx + 7.4, 17.6, cx + 6.7, 10); g.closePath();
+    boya(g, dog(g, 0, 8, 0, 19, [ton(p.sac, 0.22), p.sac, ton(p.sac, -0.2)]), OL, 0.45);
+    for (let i = -2; i <= 2; i++) cizgi(g, cx + i * 2, 11, cx + i * 2.3, 17.6, ton(p.sac, 0.3), 0.35);
+    }
+  } else {
   // saç (şakaklarda) ve kaş
   for (const s of [-1, 1]) { g.beginPath(); g.moveTo(cx + s * 6.6, 8.6); g.quadraticCurveTo(cx + s * 7.4, 12, cx + s * 6.2, 14.4); g.quadraticCurveTo(cx + s * 5.4, 11.4, cx + s * 3.4, 8.8); g.closePath(); boya(g, p.sac, null); }
   for (const s of [-1, 1]) { g.beginPath(); g.moveTo(cx + s * 1.3, 11.2); g.quadraticCurveTo(cx + s * 2.8, 10.3, cx + s * 4.3, 11); g.strokeStyle = p.sac; g.lineWidth = 0.75; g.stroke(); }
@@ -88,10 +113,13 @@ export function insan(g, p = TEMUR_P) {
     g.beginPath(); g.moveTo(cx - 1.6, 17.5); g.quadraticCurveTo(cx, 18.7, cx + 1.6, 17.5); g.strokeStyle = '#7a2a1e'; g.lineWidth = 0.6; g.stroke();
   }
   if (p.biyik) { for (const s of [-1, 1]) { g.beginPath(); g.moveTo(cx, 16.9); g.quadraticCurveTo(cx + s * 2, 16.3, cx + s * 3.2, 17.8); g.strokeStyle = p.biyik; g.lineWidth = 0.8; g.stroke(); } }
+  }
   sapka(g, cx, p);
+  g.restore();
+  if (arka) sirtTakimi();
 }
 
-function sapka(g, cx, p) {
+export function sapka(g, cx, p) {
   if (p.sapka === 'bork') {
     // keçe tepe + kürk kenar (Temür'ün börkü), tepede altın düğme
     g.beginPath(); g.moveTo(cx - 6.4, 8.4); g.quadraticCurveTo(cx - 6.2, 1.6, cx + 0.6, 0.9); g.quadraticCurveTo(cx + 6.8, 1.4, cx + 6.4, 8.4); g.closePath();
@@ -112,6 +140,9 @@ function sapka(g, cx, p) {
     g.beginPath(); g.moveTo(cx - 6.8, 12); g.quadraticCurveTo(cx - 7.4, 4.6, cx, 4.8); g.quadraticCurveTo(cx + 7.4, 4.6, cx + 6.8, 12);
     g.quadraticCurveTo(cx + 3, 7.6, cx - 1, 8.6); g.quadraticCurveTo(cx - 4.6, 9, cx - 6.8, 12); g.closePath();
     boya(g, dog(g, 0, 4.6, 0, 12, [ton(p.sac, 0.25), p.sac]));
+  } else if (p.sapka === 'kel') {
+    // Keloğlan: saçsız, parlayan tepe
+    elips(g, cx - 1.8, 7.8, 2.2, 1.1, -0.3); g.fillStyle = 'rgba(255,248,230,0.55)'; g.fill();
   } else if (p.sapka === 'kece') {
     // ak keçe külah (Dede Korkut, aksakallar)
     g.beginPath(); g.moveTo(cx - 6.8, 8.8); g.quadraticCurveTo(cx - 5, -0.4, cx + 1.4, -0.6); g.quadraticCurveTo(cx + 6.4, 0.6, cx + 6.8, 8.8); g.closePath();
@@ -303,3 +334,74 @@ export const OBA = {
   k_demirci: { ...TEMUR_P, yay: false, kaftan: '#5c4a3a', kenar: '#8a5a2e', kusak: '#8a5a2e', sapka: 'takke', sapkaRenk: '#3a3a3a', biyik: '#1f140c', salvar: '#2a2420' },
 };
 export const ATA_P = { ...KORKUT_P, cuppe: '#3f5f3a', kenar: '#d8c8a0', kopuz: false };
+
+/* ---------------- İnsan, yandan (sağa bakar; sola bakış aynalanır) — kutu 36×48, Tamga Yolu 2D yürüyüşü ----------------
+   adim: 0 duruş, 1 ve 2 yürüme adımları (bacaklar açılır, kol karşı yöne sallanır). Aynı palet (TEMUR_P / OBA) kullanılır. */
+export function insanYan(g, p = TEMUR_P, adim = 0) {
+  const cx = 18.6;
+  yerGolgesi(g, 18, 46.9, 8.6, 1.7, 0.3);
+  const ac = adim === 1 ? 3.2 : adim === 2 ? -3.2 : 0;         // ön bacağın açılması
+  const bob = adim ? -0.5 : 0;
+  // sırttaki yay (arkada, sol yanda görünür) ve sadak
+  if (p.yay) {
+    g.beginPath(); g.moveTo(13.2, 16.6 + bob); g.quadraticCurveTo(5.4, 26.4, 12.4, 36.4 + bob);
+    g.strokeStyle = OL; g.lineWidth = 2.1; g.stroke(); g.strokeStyle = '#a8703a'; g.lineWidth = 1.2; g.stroke();
+    cizgi(g, 13.1, 16.9 + bob, 12.5, 36.1 + bob, 'rgba(240,230,210,0.8)', 0.3);
+    g.save(); g.translate(13, 22 + bob); g.rotate(0.38);
+    kutu(g, -2, -5.5, 4, 12.5, 1.5); boya(g, dog(g, -2, 0, 2, 0, ['#9a6a3a', '#6b4423', '#4a2e18']));
+    for (let i = 0; i < 3; i++) { const ox = -1.1 + i * 1.1; cizgi(g, ox, -5.4, ox, -8.2, '#d8c8a0', 0.45); cokgen(g, [ox - 0.75, -9.4, ox + 0.75, -9.4, ox + 0.45, -7.2, ox - 0.45, -7.2]); boya(g, i === 1 ? '#e9e6dc' : '#b83a2b', OL, 0.3); }
+    g.restore();
+  }
+  // bacaklar: arkadaki (koyu) önce, öndeki sonra
+  const bacak = (x, koyu, kalk) => {
+    const sal = koyu ? ton(p.salvar, -0.18) : p.salvar, cz = koyu ? ton(p.cizme, -0.18) : p.cizme;
+    kapsul(g, 18, 34.5, x, 41.2 - kalk, 2.8); boya(g, hacim(g, x - 3, x + 3, sal, 0.14, -0.3));
+    g.beginPath(); g.moveTo(x - 2.4, 40.6 - kalk); g.lineTo(x + 2.2, 40.6 - kalk); g.lineTo(x + 2.4, 44.6 - kalk);
+    g.quadraticCurveTo(x + 5.6, 44.8 - kalk, x + 5.4, 47.2 - kalk); g.lineTo(x - 2.6, 47.2 - kalk); g.closePath();
+    boya(g, dog(g, 0, 40.6, 0, 47.2, [ton(cz, 0.2), cz, ton(cz, -0.35)]));
+    cizgi(g, x - 2.4, 41.2 - kalk, x + 2.2, 41.2 - kalk, ton(cz, -0.45), 0.6);
+  };
+  bacak(18 - ac, true, adim ? 0.6 : 0); bacak(18 + ac, false, 0);
+  g.save(); g.translate(0, bob);
+  // arkadaki kol
+  const sal = adim === 1 ? -2.6 : adim === 2 ? 2.6 : 0;
+  kapsul(g, 17.6, 22.6, 17.6 - sal, 30.6, 2.3); boya(g, ton(p.kaftan, -0.28));
+  daire(g, 17.6 - sal, 32.4, 1.7); boya(g, ton(p.ten, -0.2), OL, 0.4);
+  // etek: arkası geniş, önü kaytanlı
+  g.beginPath(); g.moveTo(12.2, 29); g.lineTo(24, 29); g.quadraticCurveTo(26.4, 34.4, 26.2, 39.4);
+  g.quadraticCurveTo(19, 41, 10.6, 39.6); g.quadraticCurveTo(10.8, 34, 12.2, 29); g.closePath();
+  boya(g, hacim(g, 10.6, 26.4, p.kaftan, 0.14, -0.3));
+  g.beginPath(); g.moveTo(24.2, 30); g.quadraticCurveTo(25.8, 34.6, 25.7, 39.2); g.strokeStyle = p.kenar; g.lineWidth = 0.9; g.stroke();
+  g.beginPath(); g.moveTo(11, 39.1); g.quadraticCurveTo(19, 40.6, 25.8, 39.2); g.strokeStyle = p.kenar; g.lineWidth = 0.8; g.stroke();
+  // gövde
+  g.beginPath(); g.moveTo(13.4, 20.4); g.quadraticCurveTo(18.6, 19, 23, 20.6); g.quadraticCurveTo(24.8, 23, 24.2, 30.4);
+  g.lineTo(12.4, 30.4); g.quadraticCurveTo(11.6, 23.4, 13.4, 20.4); g.closePath();
+  boya(g, hacim(g, 11.8, 24.8, p.kaftan, 0.18, -0.3));
+  g.beginPath(); g.moveTo(21.4, 20.2); g.quadraticCurveTo(23.6, 24.6, 24, 29.4); g.strokeStyle = p.kenar; g.lineWidth = 0.9; g.stroke();
+  if (p.yay) { g.beginPath(); g.moveTo(14, 20.4); g.lineTo(22.8, 29.2); g.lineTo(23.4, 27.8); g.lineTo(15, 19.6); g.closePath(); boya(g, dog(g, 0, 20, 0, 29, ['#8a5a2e', '#5a3a1c']), OL, 0.35); }
+  kutu(g, 11.8, 28.9, 13, 2.6, 0.8); boya(g, dog(g, 0, 28.9, 0, 31.5, [ton(p.kusak, 0.3), p.kusak, ton(p.kusak, -0.35)]), OL, 0.45);
+  kutu(g, 21.8, 28.5, 2.6, 3.4, 0.6); boya(g, dog(g, 0, 28.5, 0, 31.9, ['#fff2c0', '#c9932e']), OL, 0.35);
+  // öndeki kol
+  kapsul(g, 18.4, 22.4, 18.4 + sal, 30.8, 2.5); boya(g, hacim(g, 15.5, 21.5 + sal, p.kaftan, 0.16, -0.32));
+  g.beginPath(); g.moveTo(16 + sal, 30.5); g.lineTo(20.8 + sal, 30.5); g.strokeStyle = p.kenar; g.lineWidth = 0.9; g.stroke();
+  daire(g, 18.4 + sal, 32.7, 1.85); boya(g, dai(g, 17.9 + sal, 32.2, 0, 2, [ton(p.ten, 0.15), p.ten, ton(p.ten, -0.2)]), OL, 0.4);
+  // boyun ve baş (profil): burun sağda, kulak ortada, saç ensede
+  kutu(g, 16.6, 17.4, 3.8, 3.4, 1); boya(g, ton(p.ten, -0.18), OL, 0.35);
+  g.beginPath(); g.moveTo(cx - 6.2, 12.6); g.quadraticCurveTo(cx - 6.4, 6.4, cx, 6.3); g.quadraticCurveTo(cx + 5.4, 6.4, cx + 6, 11.6);
+  g.quadraticCurveTo(cx + 7.6, 13.8, cx + 6.2, 14.8); g.quadraticCurveTo(cx + 6, 18.6, cx + 2.4, 19.6); g.quadraticCurveTo(cx - 4.6, 20.4, cx - 6.2, 12.6); g.closePath();
+  boya(g, dai(g, cx + 1.6, 11, 1, 9, [ton(p.ten, 0.14), p.ten, ton(p.ten, -0.16)]), OL, 0.55);
+  // saç (ense ve şakak)
+  g.beginPath(); g.moveTo(cx - 6.3, 9.2); g.quadraticCurveTo(cx - 7.4, 15.4, cx - 4.4, 18.2); g.quadraticCurveTo(cx - 3, 14, cx - 0.6, 9.4); g.closePath(); boya(g, p.sac, null);
+  // kulak: küçük, içinde kıvrım (göz gibi okunmasın diye dolu ve gölgeli)
+  elips(g, cx - 2.3, 14, 1.05, 1.55); boya(g, ton(p.ten, -0.12), OL, 0.35);
+  g.beginPath(); g.arc(cx - 2.1, 14, 0.6, -1.9, 1.9); g.strokeStyle = ton(p.ten, -0.42); g.lineWidth = 0.35; g.stroke();
+  g.beginPath(); g.moveTo(cx + 2.2, 11); g.quadraticCurveTo(cx + 3.6, 10.2, cx + 5, 10.8); g.strokeStyle = p.sac; g.lineWidth = 0.75; g.stroke();
+  goz(g, cx + 3.5, 13.2, 1.25, '#3a2414', 1);
+  elips(g, cx + 3.6, 16, 1.2, 0.7); g.fillStyle = 'rgba(220,90,70,0.28)'; g.fill();
+  if (p.sakal) {
+    g.beginPath(); g.moveTo(cx - 0.6, 16.2); g.quadraticCurveTo(cx + 1.4, 22.4, cx + 5.2, 17.8); g.quadraticCurveTo(cx + 3, 18.4, cx - 0.6, 16.2); boya(g, p.sakal, OL, 0.35);
+  } else { g.beginPath(); g.moveTo(cx + 4.2, 17.6); g.quadraticCurveTo(cx + 5.2, 17.9, cx + 5.8, 17.3); g.strokeStyle = '#7a2a1e'; g.lineWidth = 0.6; g.stroke(); }
+  if (p.biyik) { g.beginPath(); g.moveTo(cx + 6, 16.4); g.quadraticCurveTo(cx + 4.4, 16.6, cx + 3.4, 17.8); g.strokeStyle = p.biyik; g.lineWidth = 0.8; g.stroke(); }
+  sapka(g, cx, p);
+  g.restore();
+}
