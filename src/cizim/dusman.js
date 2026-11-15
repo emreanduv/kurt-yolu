@@ -713,3 +713,10 @@ export const BOY = {
   yarasa: [42, 21], demircin: [36, 39], odiyesi: [36, 36], kayaiyesi: [36, 36], bekci: [57, 48],
 };
 export const DUSMAN = Object.fromEntries(Object.keys(DUSMAN_A).map((a) => [a, (ctx) => ciz(ctx, a, DUSMAN_A)]));
+
+// Kuş kalıbı dışarıya (Tamga Yolu 2D: aynı gövdeden güvercin, sülün, kuzgun, bürküt… paletleri)
+export function kusHD(ctx, p) { g = ctx; OLK = 1; try { kus(p); } finally { g = null; } }
+export const KUS_P = {
+  karakus: { ana: '#3a3a46', acik: '#5c5c6c', koyu: '#16161c', gogus: '#4a4a58', bas: '#2b2b33', goz: '#f6c04a', ayak: '#e0a83a', hale: '200,160,80' },
+  bozdogan: { ana: '#8a5a2e', acik: '#b88a52', koyu: '#4a2e18', gogus: '#e8d4b0', bas: '#7a5230', goz: '#f6c04a', ayak: '#e0b048', hale: '240,200,120', benek: 'rgba(60,34,14,0.55)', yanak: '#3a2414', kuyrukBant: '#3a2414' },
+};
