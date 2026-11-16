@@ -1,6 +1,7 @@
 import { hdDoku } from './netlik.js';
 import * as K from './cizim/kadro.js';
 import { DUSMAN, BOY } from './cizim/dusman.js';
+import * as E from './cizim/esya.js';
 // Piksel sanat dokuları — kodla üretilir, dışarıdan görsel dosyası gerekmez.
 // Her harf bir renktir; '.' boştur.
 const P = {
@@ -803,4 +804,17 @@ function hdKadro(scene) {
     const k = w / 3 > 14 ? 2 : 7 / 3;
     b('b_' + ad, Math.round(w * k), Math.round(h * k), w, h, DUSMAN[ad]);
   }
+  // Yiğitler, binekler, eşyalar (A6): eski anahtar ve eski ölçü (küçük ×3 kalıp, savaş ×6/×7/×8)
+  for (const [ad, f] of Object.entries(E.YIGIT)) { b('y_' + ad, 36, 48, 36, 48, f); b('b_y_' + ad, 72, 96, 36, 48, f); }
+  b('b_dumrul', 84, 112, 36, 48, E.YIGIT.dumrul);
+  b('at', 42, 33, 42, 33, (g) => E.at(g));
+  b('deve', 45, 30, 45, 30, E.deve);
+  b('bugra', 45, 30, 45, 30, E.karaBugra);
+  b('b_bugra', 120, 80, 45, 30, E.karaBugra);
+  for (const [ad, w, h] of [['kemer', 24, 15], ['ag', 24, 15], ['yumurta', 24, 21], ['koruk', 24, 21], ['tamga', 21, 21], ['kopuz', 21, 24], ['yay', 21, 24], ['kalp', 22, 14]]) b(ad, w, h, w, h, E[ad]);
+}
+
+// Savaş ve harita efektleri (Boot.js'in ürettiği dokuların HD karşılığı; aynı anahtar ve ölçü)
+export function efektleriUret(scene) {
+  for (const [ad, [w, h, f]] of Object.entries(E.EFEKT)) hdDoku(scene, ad, w, h, f);
 }
