@@ -4,6 +4,7 @@ import Phaser from 'phaser';
 import { W, OFS, BASLIK, yazi, buton } from '../theme.js';
 import { D, kaydet, yukle, kayitVar } from '../state.js';
 import { YARATIKLAR } from '../data/yaratiklar.js';
+import { arkaPlan } from '../arka.js';
 import { SFX, muzik } from '../ses.js';
 import { ipucu, mola, paylas, puanSor } from '../rehber.js';
 import { Savas } from './Savas.js';
@@ -24,6 +25,7 @@ export function sinavAcikMi() {
 }
 export function sinavAc() { const s = sinavDurum(); if (!s.acik) { s.acik = true; sinavKaydet(s); } }
 
+const SINAV_TEMA = ['Orman', 'Idil', 'Ural', 'Kizilkum', 'Ergenekon', 'Altay'];
 const BOLGELER = [
   { ad: 'Kayın Ormanı', boss: 'tepegoz', renk: [0x1e3318, 0x0e1a0c] },
   { ad: 'İdil Kıyısı', boss: 'evren', renk: [0x2f5f6e, 0x0e2229] },
@@ -128,11 +130,10 @@ export class Sinav extends Savas {
   arkaPlanCiz(i) {
     if (i === this.bolgeNo) return;
     this.bolgeNo = i;
-    const [ust, alt] = BOLGELER[i].renk, g = this.bg.clear(), dilim = (640 + 2 * OFS) / 20;
-    for (let j = 0; j < 20; j++) {
-      const c = Phaser.Display.Color.Interpolate.ColorWithColor(Phaser.Display.Color.ValueToColor(ust), Phaser.Display.Color.ValueToColor(alt), 19, j);
-      g.fillStyle(Phaser.Display.Color.GetColor(c.r, c.g, c.b)).fillRect(0, -OFS + j * dilim, W, dilim + 1);
-    }
+    // bölge manzarası (vektör, A7): önce eski görüntü kalkar, sonra doku değişir
+    this.bgImg?.destroy();
+    this.bgImg = arkaPlan(this, 'sinav' + i, { tema: SINAV_TEMA[i], ufuk: 190, zemin: 204, tepe: 4, ustKarart: 120, altKarart: 210, tohum: 40 + i,
+      ay: [W * 0.82, 150, 12], gunes: [W * 0.2, 176, 20] });
   }
 
   guncelle() {

@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { W, H, OFS, RENK, BASLIK, yazi, buton, imza } from '../theme.js';
 import { D, kayitVar, yukle, sifirla } from '../state.js';
+import { arkaPlan, canli } from '../arka.js';
 import { muzik, sesAcik, sesDegistir } from '../ses.js';
 import { nasilOynanir, ayarlar, paylas } from '../rehber.js';
 import { sinavAcikMi, sinavDurum, SON_DALGA } from './Sinav.js';
@@ -9,27 +10,9 @@ export class Menu extends Phaser.Scene {
   constructor() { super('Menu'); }
   create() {
     this.cameras.main.setScroll(0, -OFS);
-    const g = this.add.graphics();
-    g.fillStyle(0x0b0f24).fillRect(0, -OFS, W, OFS + 10);
-    // gece göğü
-    for (let i = 0; i < 32; i++) {
-      const c = Phaser.Display.Color.Interpolate.ColorWithColor(
-        Phaser.Display.Color.ValueToColor(0x0b0f24), Phaser.Display.Color.ValueToColor(0x3b2614), 31, i);
-      g.fillStyle(Phaser.Display.Color.GetColor(c.r, c.g, c.b)).fillRect(0, i * (H / 32), W, H / 32 + 1);
-    }
-    for (let i = 0; i < 70; i++) {
-      const s = this.add.rectangle(Phaser.Math.Between(0, W), Phaser.Math.Between(0, 330), 2, 2, 0xffffff, Phaser.Math.FloatBetween(0.3, 1));
-      this.tweens.add({ targets: s, alpha: 0.1, duration: Phaser.Math.Between(800, 2400), yoyo: true, repeat: -1 });
-    }
-    g.fillStyle(0xf3e6c8).fillCircle(280, 92, 26);
-    g.fillStyle(0x0d1128).fillCircle(291, 86, 22);
-    // Altay dağları
-    g.fillStyle(0x1d2238).fillTriangle(-20, 420, 90, 250, 200, 420).fillTriangle(110, 420, 250, 220, 390, 420);
-    g.fillStyle(0xdfe6ef).fillTriangle(250, 220, 228, 255, 272, 255).fillTriangle(90, 250, 74, 276, 106, 276);
-    // bozkır tepesi
-    g.fillStyle(0x24170c).fillEllipse(W / 2, 470, 520, 160);
-    g.fillStyle(0x3b2614).fillRect(0, 470, W, 640 + OFS - 470);
-
+    // Altay eteğinde gece: Kuş Yolu, hilal, karlı dağlar, uzakta oba ve kamp ateşi (vektör, A7)
+    arkaPlan(this, 'menu', { tema: 'Menu', ufuk: 330, zemin: 398, tepe: 40, ay: [W - 80, 92, 24], tohum: 11 });
+    canli(this, { yildiz: 26, yildizAlt: 280, kayan: true });
     yazi(this, W / 2, 140, 'KURT YOLU', 50, '#f6d37a', { fontFamily: BASLIK, fontStyle: 'bold', stroke: '#24170c', strokeThickness: 6 }).setOrigin(0.5);
     yazi(this, W / 2, 190, 'Temür ile Bozbörü', 20, '#f3e6c8', { fontFamily: BASLIK, fontStyle: 'italic' }).setOrigin(0.5);
 

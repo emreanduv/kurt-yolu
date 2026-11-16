@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { W, H, OFS, RENK, BASLIK, YAZI, yazi, buton, imza } from '../theme.js';
 import { D, kaydet, sifirla } from '../state.js';
+import { arkaPlan, canli } from '../arka.js';
 import { Diyalog } from '../dialog.js';
 import { SFX, muzik } from '../ses.js';
 import { SON_GIZLI, SON_TORE, SON_KILIC } from '../data/diyaloglar.js';
@@ -22,19 +23,9 @@ export class Final extends Phaser.Scene {
         : { ad: 'Kılıç Sonu', satir: SON_KILIC, renk: 0xb83a2b };
 
     this.cameras.main.setScroll(0, -OFS);
-    // Altay'da şafak
-    const g = this.add.graphics();
-    g.fillStyle(0x2c2440).fillRect(0, -OFS, W, OFS + 10);
-    for (let i = 0; i < 32; i++) {
-      const c = Phaser.Display.Color.Interpolate.ColorWithColor(
-        Phaser.Display.Color.ValueToColor(0x2c2440), Phaser.Display.Color.ValueToColor(0xf0a860), 31, i);
-      g.fillStyle(Phaser.Display.Color.GetColor(c.r, c.g, c.b)).fillRect(0, i * 14, W, 15);
-    }
-    g.fillStyle(0xf6d37a).fillCircle(W / 2, 420, 46);
-    g.fillStyle(0x1d2238).fillTriangle(-40, 470, 120, 300, 280, 470).fillTriangle(100, 470, 270, 260, 440, 470);
-    g.fillStyle(0xdfe6ef).fillTriangle(270, 260, 248, 292, 292, 292);
-    g.fillStyle(0x24202e).fillRect(0, 460, W, 640 + OFS - 460);
-
+    // Altay'da şafak: güneş dağların ardından doğar, ışınlar, balballar (vektör, A7)
+    arkaPlan(this, 'final', { tema: 'Safak', ufuk: 455, zemin: 466, tepe: 6, gunes: [W / 2, 300, 36], tohum: 31 });
+    canli(this, { yildiz: 10, yildizAlt: 120 });
     const kurt = this.add.image(220, 470, 'b_kurt').setOrigin(0.5, 1).setScale(0.75).setFlipX(true).setTint(0xf4f8ff);
     this.add.image(150, 470, 'b_temur').setOrigin(0.5, 1).setScale(0.6);
     this.add.image(100, 470, 'b_temur').setOrigin(0.5, 1).setScale(0.6).setTint(0x8fb4e0);

@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { W, H, OFS, RENK, BASLIK, yazi, buton } from '../theme.js';
 import { D, kaydet, svGuc, tecrubeEkle } from '../state.js';
 import { YARATIKLAR, YOLDAS_ADI } from '../data/yaratiklar.js';
+import { savasArka } from '../arka.js';
 import { SFX, muzik } from '../ses.js';
 import { YIGITLER } from '../data/korkut.js';
 import { ipucu, mola } from '../rehber.js';
@@ -81,18 +82,8 @@ export class Savas extends Phaser.Scene {
     this.mesaj(this.y.giris, () => this.sira());
   }
 
-  arkaPlan() {
-    const g = this.add.graphics();
-    const renkler = { Orman: [0x1e3318, 0x0e1a0c], Idil: [0x2f5f6e, 0x0e2229], Ural: [0x5d7a94, 0x1c2a3a], Kizilkum: [0xb87a3a, 0x3a2410], Ergenekon: [0x2a2420, 0x0a0806], Altay: [0x2c2440, 0x0d0b14] };
-    const [ust, alt] = renkler[this.donus] || [0x2a1d10, 0x120d08];
-    const dilim = (640 + 2 * OFS) / 20;
-    for (let i = 0; i < 20; i++) {
-      const c = Phaser.Display.Color.Interpolate.ColorWithColor(
-        Phaser.Display.Color.ValueToColor(ust), Phaser.Display.Color.ValueToColor(alt), 19, i);
-      g.fillStyle(Phaser.Display.Color.GetColor(c.r, c.g, c.b)).fillRect(0, -OFS + i * dilim, W, dilim + 1);
-    }
-    g.fillStyle(0x000000, 0.25).fillEllipse(W / 2, 258, 220, 30);
-  }
+  // Bölge manzarası (vektör, A7): gök, dağlar, bölgeye özgü orta plan, ışıklı arena; aynı bölgede doku yeniden kullanılır
+  arkaPlan() { savasArka(this, this.donus); }
 
   bar(x, y, etiket, renk, w = 240) {
     yazi(this, x, y - 2, etiket, 12, '#c9b98f');
