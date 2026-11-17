@@ -22,6 +22,13 @@ def ok(s): print('::notice::'+s); RAPOR.write('OK '+s+'\n'); RAPOR.flush()
 meta=json.load(open('store/asc-metadata.json'))
 app=api('GET',f'v1/apps?filter[bundleId]={BUNDLE}')['data'][0]; AID=app['id']; ok('app '+AID)
 
+# Yayındaki sürümden sonra düzenlenebilir sürüm yoksa yenisini aç (inceleme başvurusu YAPMAZ; gönderim Emre'nin)
+DUZENLENIR=('PREPARE_FOR_SUBMISSION','DEVELOPER_REJECTED','REJECTED','METADATA_REJECTED','INVALID_BINARY')
+_v=api('GET',f'v1/apps/{AID}/appStoreVersions?filter[platform]=IOS')['data']
+if not [x for x in _v if x['attributes']['appStoreState'] in DUZENLENIR]:
+    r=api('POST','v1/appStoreVersions',{'data':{'type':'appStoreVersions','attributes':{'platform':'IOS','versionString':os.environ.get('SURUM','1.0.0')},'relationships':{'app':{'data':{'type':'apps','id':AID}}}}})
+    if r: ok('yeni sürüm açıldı '+os.environ.get('SURUM',''))
+
 # İçerik hakları
 api('PATCH',f'v1/apps/{AID}',{'data':{'type':'apps','id':AID,'attributes':{'contentRightsDeclaration':'DOES_NOT_USE_THIRD_PARTY_CONTENT'}}})
 
@@ -57,12 +64,13 @@ if ar:
 
 # Sürüm
 vers=api('GET',f'v1/apps/{AID}/appStoreVersions?filter[platform]=IOS')['data']
-v=[x for x in vers if x['attributes']['appStoreState'] in ('PREPARE_FOR_SUBMISSION','DEVELOPER_REJECTED','REJECTED','METADATA_REJECTED')][0]; VID=v['id']
+v=[x for x in vers if x['attributes']['appStoreState'] in DUZENLENIR][0]; VID=v['id']
 api('PATCH',f'v1/appStoreVersions/{VID}',{'data':{'type':'appStoreVersions','id':VID,'attributes':{'versionString':os.environ.get('SURUM','1.0.0'),'copyright':'2026 Mr. Anduv!'}}})
 vlocs={l['attributes']['locale']:l['id'] for l in api('GET',f'v1/appStoreVersions/{VID}/appStoreVersionLocalizations')['data']}
 DESTEK=os.environ.get('DESTEK_URL') or GIZLILIK
 for loc,m in meta.items():
     attrs={'description':m['description'],'keywords':m['keywords']}
+    if m.get('whatsNew') and [x for x in vers if x['attributes']['appStoreState']=='READY_FOR_SALE']: attrs['whatsNew']=m['whatsNew']
     if DESTEK: attrs['supportUrl']=DESTEK
     if loc in vlocs: r=api('PATCH',f'v1/appStoreVersionLocalizations/{vlocs[loc]}',{'data':{'type':'appStoreVersionLocalizations','id':vlocs[loc],'attributes':attrs}})
     else:
