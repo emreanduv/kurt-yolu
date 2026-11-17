@@ -3,7 +3,8 @@ import { W, H, OFS, RENK, BASLIK, yazi, buton, imza } from '../theme.js';
 import { D, kayitVar, yukle, sifirla } from '../state.js';
 import { arkaPlan, canli } from '../arka.js';
 import { muzik, sesAcik, sesDegistir } from '../ses.js';
-import { nasilOynanir, ayarlar, paylas } from '../rehber.js';
+import { nasilOynanir, ayarlar, paylas, tamSurumEkrani } from '../rehber.js';
+import { kilitliMi, tamAlinabilir, sessizKontrol } from '../tamsurum.js';
 import { sinavAcikMi, sinavDurum, SON_DALGA } from './Sinav.js';
 
 export class Menu extends Phaser.Scene {
@@ -37,10 +38,17 @@ export class Menu extends Phaser.Scene {
     const sv = sinavDurum(), acik = sinavAcikMi();
     const svEtiket = !acik ? '🔒 Bozkır Sınavı · destanı bitir' : sv.bitti ? '✦ Bozkır Sınavı · Ak Börü' : sv.en ? `🐺 Bozkır Sınavı · ${sv.en}/${SON_DALGA}` : '🐺 Bozkır Sınavı';
     const sb = buton(this, W / 2, 545, 220, 38, svEtiket, () => {
+      if (kilitliMi('Sinav')) return tamSurumEkrani({ sonra: () => this.scene.start('Sinav') });
       this.cameras.main.fadeOut(400, 0, 0, 0);
       this.time.delayedCall(420, () => this.scene.start('Sinav'));
     }, { boyut: 14 });
     sb.pasif(!acik);
+    // Tam Sürüm her zaman bulunabilsin (inceleyici de görsün): ana menüde ★ Tam Sürüm
+    if (tamAlinabilir()) {
+      const sol = 176, sag = W - 62, gen = Math.min(132, sag - sol);
+      buton(this, (sol + sag) / 2, 28, gen, 36, '★ Tam Sürüm', () => tamSurumEkrani({ kapat: () => this.scene.restart() }), { boyut: 13 });
+    }
+    sessizKontrol();
     buton(this, 92, 28, 160, 36, '📣 Arkadaşına öner', () => paylas(), { boyut: 13 });
 
     imza(this, 640 + OFS - 18);
@@ -51,6 +59,7 @@ export class Menu extends Phaser.Scene {
   }
 
   basla() {
+    if (kilitliMi(D().bolge)) return tamSurumEkrani({ sonra: () => this.basla(), kapat: () => {} });
     this.cameras.main.fadeOut(400, 0, 0, 0);
     this.time.delayedCall(420, () => {
       this.scene.start(D().bolge || 'Otag');

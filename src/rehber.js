@@ -10,6 +10,7 @@ import { D } from './state.js';
 import { sesAcik, sesDegistir } from './ses.js';
 import pkg from '../package.json';
 import { klasikAcik, klasikDegistir } from './kumanda.js';
+import { tamAlinabilir, tamMi, fiyat, satinAl, geriYukle } from './tamsurum.js';
 
 export const SURUM = pkg.version;
 const ANAHTAR = 'kurt-yolu-rehber', PUAN = 'kurt-yolu-puan';
@@ -82,7 +83,7 @@ function stilEkle() {
   .kr-dz{display:flex;flex-direction:column;gap:8px}
   .kr-yan{display:flex;gap:8px}.kr-yan>*{flex:1}
   .kr-btn{font:bold 15px "Trebuchet MS","Segoe UI",Verdana,sans-serif;color:#f6d37a;background:#3b2614;border:2px solid #e0a83a;border-radius:8px;padding:10px 12px;cursor:pointer;min-height:44px}
-  .kr-btn:active{background:#5a3a1c}.kr-btn.sade{border-color:#6b4423;color:#f3e6c8}.kr-btn.tehlike{border-color:#b83a2b;color:#f3c2b8}
+  .kr-btn:active{background:#5a3a1c}.kr-btn.sade{border-color:#6b4423;color:#f3e6c8}.kr-btn.tehlike{border-color:#b83a2b;color:#f3c2b8}.kr-btn.altin{background:#e0a83a;color:#24170c}.kr-btn:disabled{opacity:.6}
   .kr-etk{font-size:12px;color:#c9b98f;text-transform:uppercase;letter-spacing:1px;margin:6px 0 -2px}
   .kr-sat{border:1px solid #3b2614;border-radius:8px;padding:8px 10px;margin:0 0 8px}
   .kr-sat.yeni{border:2px solid #e0a83a;background:#24170c}
@@ -148,6 +149,7 @@ export function ayarlar(geri) {
       <button class="kr-btn" data-a="kumanda">${klasikAcik() ? '🎮 Klasik kumanda: Açık' : '🎮 Klasik kumanda: Kapalı'}</button>
       <button class="kr-btn" data-a="dil">🌐 Dil · Language: ${window.DIL ? window.DIL.ad() : 'Türkçe'}</button>
       <button class="kr-btn" data-a="nasil">❓ Nasıl Oynanır</button>
+      ${tamAlinabilir() ? '<button class="kr-btn altin" data-a="tam">★ Tam Sürüm</button><button class="kr-btn" data-a="geriyukle">↺ Satın alımı geri yükle</button>' : ''}
       ${mobil() ? '<button class="kr-btn" data-a="puan">★ Puan ver</button>' : ''}
       <button class="kr-btn" data-a="paylas">📣 Arkadaşına öner</button>
       <div class="kr-etk">Görüş ve öneri</div>
@@ -163,6 +165,8 @@ export function ayarlar(geri) {
   bagla(p, '[data-a="kumanda"]', (b) => { b.textContent = klasikDegistir() ? '🎮 Klasik kumanda: Açık' : '🎮 Klasik kumanda: Kapalı'; });
   bagla(p, '[data-a="nasil"]', () => { p.remove(); nasilOynanir(() => ayarlar(geri)); });
   bagla(p, '[data-a="puan"]', () => puanVer());
+  bagla(p, '[data-a="tam"]', () => { p.remove(); tamSurumEkrani({ kapat: () => ayarlar(geri) }); });
+  bagla(p, '[data-a="geriyukle"]', async (b) => { b.disabled = true; const ok = await geriYukle(); b.disabled = false; tost(ok ? 'Tam Sürüm geri yüklendi. Hayırlı yolculuklar!' : 'Geri yüklenecek satın alım bulunamadı.'); if (ok) { p.remove(); ayarlar(geri); } });
   bagla(p, '[data-a="paylas"]', () => paylas());
   bagla(p, '[data-a="yaz"]', () => bizeYaz());
   bagla(p, '[data-a="sil"]', () => { p.remove(); silOnay(() => ayarlar(geri)); });
@@ -177,6 +181,36 @@ function silOnay(geri) {
   bagla(p, '[data-a="evet"]', async () => { await verileriSil(); p.remove(); tost('Verilerin silindi.'); setTimeout(() => location.reload(), 900); });
   bagla(p, '[data-a="hayir"]', () => { p.remove(); geri && geri(); });
 }
+
+/* ---- Tam Sürüm (G70): ilk bölüm ücretsiz, devamı tek seferlik satın alma ---- */
+export function tamSurumEkrani({ bolumSonu = false, sonra, kapat } = {}) {
+  if (document.querySelector('.kr-perde')) return;
+  const p = perde(`<h2>★ Tam Sürüm</h2>
+    <p>${bolumSonu ? 'Birinci bölüm tamam, Tepegöz yolunu açtı! Destan buradan İdil Kıyısı\'na, Ural Dağları\'na, Kızılkum\'a, Ergenekon\'a ve Altay\'a uzanıyor.' : 'İlk bölüm (Otağ ve Kayın Ormanı) ücretsiz. Destanın devamı Tam Sürüm ile açılır.'}</p>
+    <p>Tam Sürüm ile: 5 bölüm daha, Dede Korkut'un boyları, beş Oğuz yiğidi, final ve 1923 dalgalık Bozkır Sınavı. Tek seferlik ödeme; reklam yok, abonelik yok.</p>
+    <div class="kr-dz">
+      <button class="kr-btn altin" data-a="al">★ Tam Sürüm'ü al <span class="kr-fiyat"></span></button>
+      <button class="kr-btn" data-a="geri">↺ Satın alımı geri yükle</button>
+      <button class="kr-btn sade" data-a="sonra">Sonra</button>
+    </div>
+    <p class="soluk kr-msj" style="margin-top:8px"></p>`);
+  const msj = p.querySelector('.kr-msj');
+  fiyat().then((f) => { const e = p.querySelector('.kr-fiyat'); if (e && f) e.textContent = '· ' + f; });
+  const bitti = () => { p.remove(); tost('Tam Sürüm açıldı. Hayırlı yolculuklar!'); try { SFXbasari(); } catch { /* */ } sonra ? sonra() : kapat && kapat(); };
+  bagla(p, '[data-a="al"]', async (b) => {
+    b.disabled = true; msj.textContent = '';
+    if (await satinAl()) return bitti();
+    b.disabled = false; if (!tamMi()) msj.textContent = 'Satın alma tamamlanamadı. Bağlantını kontrol edip yeniden dene.';
+  });
+  bagla(p, '[data-a="geri"]', async (b) => {
+    b.disabled = true;
+    if (await geriYukle()) return bitti();
+    b.disabled = false; msj.textContent = 'Geri yüklenecek satın alım bulunamadı.';
+  });
+  bagla(p, '[data-a="sonra"]', () => { p.remove(); kapat && kapat(); });
+}
+let SFXbasari = () => {};
+export function tamSesi(fn) { SFXbasari = fn; }
 
 /* ---- mola menüsü (haritada ve dövüşte) ---- */
 export function mola(scene, anaMenuyeDon) {
@@ -243,9 +277,9 @@ export async function puanVer() {
   try { window.open(magaza(), '_blank'); } catch { location.href = magaza(); }
 }
 
-/* ---- verilerimi sil: kayıt, ses, rehber, puan sorusu (oyunda satın alma yok) ---- */
+/* ---- verilerimi sil: kayıt, ses, rehber, puan sorusu (Tam Sürüm hakkı korunur; mağazadan da geri yüklenebilir) ---- */
 export async function verileriSil() {
-  try { for (const k of Object.keys(localStorage)) if (k.startsWith('kurt-yolu') || KAYIT_ANAHTARLARI.includes(k)) localStorage.removeItem(k); } catch { /* */ }
+  try { for (const k of Object.keys(localStorage)) if ((k.startsWith('kurt-yolu') || KAYIT_ANAHTARLARI.includes(k)) && k !== 'kurt-yolu-tam') localStorage.removeItem(k); } catch { /* */ } // Tam Sürüm hakkı korunur
   try { sessionStorage.clear(); } catch { /* */ }
   try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch { /* */ }
 }

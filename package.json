@@ -1,6 +1,6 @@
 {
   "name": "kurt-yolu",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Kurt Yolu — Temür ile Bozbörü. Bir Mr. Anduv! yapımıdır.",
   "scripts": {
     "dev": "vite --host",
@@ -17,6 +17,7 @@
     "@capacitor-community/in-app-review": "^8.0.0",
     "@capacitor/core": "^8.5.3",
     "@capacitor/share": "^8.0.3",
+    "@capgo/native-purchases": "^8.9.16",
     "phaser": "^3.90.0"
   },
   "devDependencies": {

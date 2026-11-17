@@ -167,3 +167,17 @@ D3 = {
 }
 D3.update({"Dede Korkut: \"{0}\"":"Dede Korkut: \"{0}\"","bölüm {0}/6{1}, yoldaş {2}, yiğit {3}, bağış {4}, yenilen {5}":"chapter {0}/6{1}, companions {2}, heroes {3}, spared {4}, defeated {5}"," (bitti)":" (finished)"})
 D3.update({"◆ {0} {1}/{2}":"◆ {0} {1}/{2}"})
+# Tam Sürüm (1.6.0, G70)
+D3.update({
+"★ Tam Sürüm":"★ Full Version",
+"★ Tam Sürüm'ü al":"★ Get the Full Version",
+"↺ Satın alımı geri yükle":"↺ Restore purchase",
+"Sonra":"Later",
+"Birinci bölüm tamam, Tepegöz yolunu açtı! Destan buradan İdil Kıyısı'na, Ural Dağları'na, Kızılkum'a, Ergenekon'a ve Altay'a uzanıyor.":"Chapter one is done, and Tepegöz has opened the way! From here the epic stretches on to the Volga Shore, the Ural Mountains, the Red Sands, Ergenekon and the Altai.",
+"İlk bölüm (Otağ ve Kayın Ormanı) ücretsiz. Destanın devamı Tam Sürüm ile açılır.":"The first chapter (the Camp and the Beech Forest) is free. The rest of the epic unlocks with the Full Version.",
+"Tam Sürüm ile: 5 bölüm daha, Dede Korkut'un boyları, beş Oğuz yiğidi, final ve 1923 dalgalık Bozkır Sınavı. Tek seferlik ödeme; reklam yok, abonelik yok.":"The Full Version brings 5 more chapters, Dede Korkut's tales, five Oghuz heroes, the finale and the 1923-wave Steppe Trial. One-time payment; no ads, no subscription.",
+"Satın alma tamamlanamadı. Bağlantını kontrol edip yeniden dene.":"The purchase couldn't be completed. Check your connection and try again.",
+"Geri yüklenecek satın alım bulunamadı.":"No purchase found to restore.",
+"Tam Sürüm geri yüklendi. Hayırlı yolculuklar!":"Full Version restored. Safe travels!",
+"Tam Sürüm açıldı. Hayırlı yolculuklar!":"Full Version unlocked. Safe travels!",
+})

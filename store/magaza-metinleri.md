@@ -13,6 +13,20 @@
 
 ---
 
+## Sürüm 1.6.0 notları (Yenilikler / What's New)
+
+**Türkçe (emojisiz)**
+Kurt Yolu artık ücretsiz indirilir: ilk bölümü (Otağ ve Kayın Ormanı, Tepegöz'e kadar) baştan sona oyna, beğenirsen devamını Tam Sürüm ile aç.
+• Tam Sürüm tek seferlik ödemedir: 5 bölüm daha, Dede Korkut'un boyları, beş Oğuz yiğidi, final ve 1923 dalgalık Bozkır Sınavı. Reklam yok, abonelik yok.
+• Ana menüde ve Ayarlar'da Tam Sürüm ve Satın alımı geri yükle
+• Daha önce birinci bölümü geçmiş oyuncular için destan kilitsiz devam ediyor
+
+**English (no emoji)**
+Kurt Yolu is now free to download: play the whole first chapter (the Camp and the Beech Forest, up to Tepegöz), and if you like it, unlock the rest with the Full Version.
+• The Full Version is a one-time purchase: 5 more chapters, Dede Korkut's tales, five Oghuz heroes, the finale and the 1923-wave Steppe Trial. No ads, no subscription.
+• Full Version and Restore purchase on the main menu and in Settings
+• Players who had already finished chapter one keep playing without a lock
+
 ## Sürüm 1.5.0 notları (Yenilikler / What's New)
 
 **Türkçe (emojisiz)**

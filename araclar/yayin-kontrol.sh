@@ -19,6 +19,8 @@ var "uygulama içi puan (in-app-review)" "@capacitor-community/in-app-review"
 var "paylaş (@capacitor/share)" "@capacitor/share"
 var "Bize yaz (görüş e-postası)" "emreanduvart@gmail.com"
 var "Verilerimi sil" "Verilerimi sil"
+var "Tam Sürüm (ilk bölüm ücretsiz, uygulama içi satın alma, geri yükle; G70)" "com.anduv.kurtyolu.tamsurum"
+var "Satın alımı geri yükle" "Satın alımı geri yükle"
 
 # 3) İmza ana ekranda mı
 grep -q "Bir Mr. Anduv! yapımıdır." src/theme.js && grep -q "imza(" src/scenes/Menu.js \

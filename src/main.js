@@ -15,6 +15,10 @@ import { Ergenekon } from './scenes/Ergenekon.js';
 import { Sinav } from './scenes/Sinav.js';
 import { kumandaBaslat } from './kumanda.js';
 import { netlikKur } from './netlik.js';
+import { tamSesi } from './rehber.js';
+import { SFX } from './ses.js';
+
+tamSesi(() => SFX.gorevBitti());
 
 netlikKur();
 

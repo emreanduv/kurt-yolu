@@ -12,7 +12,8 @@ import {
 } from '../data/diyaloglar.js';
 import { YOLDAS_ADI } from '../data/yaratiklar.js';
 import { SOYLAMALAR, YIGITLER } from '../data/korkut.js';
-import { ipucu, puanSor, paylas } from '../rehber.js';
+import { ipucu, puanSor, paylas, tamSurumEkrani } from '../rehber.js';
+import { kilitliMi } from '../tamsurum.js';
 
 // Bölüm sonları: hikâye, ödüller (can, güç) ve sonraki bölgeye geçiş
 const BOLUMLER = {
@@ -122,6 +123,8 @@ export class BolumSonu extends Phaser.Scene {
       { lineSpacing: 8, wordWrap: { width: W - 80 } });
 
     buton(this, W / 2, 500, 250, 52, `Devam: ${b.sonrakiAd}`, () => {
+      // 1. bölüm sonu: Tam Sürüm (G70) — kibarca, bölüm bittikten sonra
+      if (kilitliMi(b.sonraki)) return tamSurumEkrani({ bolumSonu: true, sonra: () => this.scene.start(b.sonraki) });
       this.cameras.main.fadeOut(400);
       this.time.delayedCall(420, () => this.scene.start(b.sonraki));
     }, { boyut: 17 });
