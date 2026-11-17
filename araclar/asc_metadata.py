@@ -109,16 +109,23 @@ for loc,lid in vlocs.items():
     ok(f'{loc} iPhone: '+yukle(lid,'APP_IPHONE_67',sorted(glob.glob('store/screenshots-ios/iphone-*.png'))))
     ok(f'{loc} iPad: '+yukle(lid,'APP_IPAD_PRO_3GEN_129',sorted(glob.glob('store/screenshots-ios/ipad-*.png'))))
 
-# Fiyat: ücretsiz
-pp=api('GET',f'v1/apps/{AID}/appPricePoints?filter[territory]=USA&limit=200')
-if pp:
-    free=[p for p in pp['data'] if float(p['attributes']['customerPrice'])==0]
-    if free:
-        r=api('POST','v1/appPriceSchedules',{'data':{'type':'appPriceSchedules','relationships':{
-            'app':{'data':{'type':'apps','id':AID}},'baseTerritory':{'data':{'type':'territories','id':'USA'}},
-            'manualPrices':{'data':[{'type':'appPrices','id':'${p0}'}]}}},
-            'included':[{'type':'appPrices','id':'${p0}','attributes':{'startDate':None},'relationships':{'appPricePoint':{'data':{'type':'appPricePoints','id':free[0]['id']}}}}]})
-        if r is not None: ok('fiyat: ücretsiz')
+# Fiyat (ABD taban fiyatı; diğer ülkeler Apple'ın eşdeğer basamağına göre). Varsayılan 1.99 $ (Emre'nin kuralı)
+FIYAT=float(os.environ.get('FIYAT') or '1.99')
+noktalar=[]; yol=f'v1/apps/{AID}/appPricePoints?filter[territory]=USA&limit=200'
+while yol:
+    pp=api('GET',yol)
+    if not pp: break
+    noktalar+=pp['data']
+    nx=(pp.get('links') or {}).get('next')
+    yol=nx.split('https://api.appstoreconnect.apple.com/')[-1] if nx and not [p for p in noktalar if abs(float(p['attributes']['customerPrice'])-FIYAT)<0.001] else None
+uy=[p for p in noktalar if abs(float(p['attributes']['customerPrice'])-FIYAT)<0.001]
+if uy:
+    r=api('POST','v1/appPriceSchedules',{'data':{'type':'appPriceSchedules','relationships':{
+        'app':{'data':{'type':'apps','id':AID}},'baseTerritory':{'data':{'type':'territories','id':'USA'}},
+        'manualPrices':{'data':[{'type':'appPrices','id':'${p0}'}]}}},
+        'included':[{'type':'appPrices','id':'${p0}','attributes':{'startDate':None},'relationships':{'appPricePoint':{'data':{'type':'appPricePoints','id':uy[0]['id']}}}}]})
+    if r is not None: ok('fiyat: %.2f $' % FIYAT)
+else: RAPOR.write('HATA fiyat basamağı bulunamadı: %s\n' % FIYAT)
 
 # Erişilebilirlik: mevcut durumu raporla
 av=api('GET',f'v1/apps/{AID}/appAvailabilityV2')
