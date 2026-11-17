@@ -71,7 +71,7 @@ export const SAVAS_CANLI = {
 export function savasArka(scene, bolge, tohum = 7) {
   const b = M.TEMA[bolge] && bolge !== 'Menu' && bolge !== 'Safak' ? bolge : 'Otag';
   const o = { tema: b, ufuk: 214, zemin: 226, tepe: 6, arena: [W / 2, 258, 120], ustKarart: 90, altKarart: 290, tohum,
-    ay: [W * 0.8, 60, 14], gunes: [W * 0.76, 150, 22] };
+    ay: [W * 0.84, 100, 13], gunes: [W * 0.76, 150, 22] };   // ay can/öfke çubuklarının (y 42–72) altında kalsın
   const img = arkaPlan(scene, 'savas_' + b, o);
   canli(scene, SAVAS_CANLI[b] || {});
   return img;

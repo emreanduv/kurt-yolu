@@ -12,15 +12,16 @@ const diyalogIlerle = async (p, sahne, n) => { for (let i = 0; i < n; i++) { awa
 
 // [ad, kayıt, hazırlık]
 const SAHNELER = [
-  ['01-menu', null, async (p) => { await p.waitForTimeout(1200); }],
+  ['01-menu', null, async (p) => { await p.waitForFunction(() => window.__oyun?.scene.getScene('Menu')?.children?.list.length > 5, null, { timeout: 60000 }); await p.waitForTimeout(3000); }],
   ['02-altay-ata', durum({ bayrak: { giris: true } }), async (p) => {
     await devam(p);
-    await p.evaluate(() => { const s = window.__oyun.scene.getScene('Otag'); s.temur.x = 240; s.temur.y = 500; s.konus(s.kisiler[0]); });
+    await p.evaluate(() => { const s = window.__oyun.scene.getScene('Otag'); s.temur.x = 240; s.temur.y = 500; s.konus(s.kisiler.find((k) => k.img.texture.key === 'k_ata')); });
     await p.waitForTimeout(2600);
   }],
   ['01b-dede-korkut', durum({ bolge: 'BolumSonu', borubuyudu: true, maxCan: 36, can: 36, bayrak: { giris: true, ata: true, kopuz: true, tepegoz: true, tepegozYol: 'tore', bolum1: true } }), async (p) => {
     await p.evaluate(() => { const g = window.__oyun; g.scene.getScenes(true).forEach((s) => g.scene.stop(s.scene.key)); g.scene.start('BolumSonu', { bolum: 2 }); });
-    await p.waitForTimeout(800);
+    await p.waitForFunction(() => window.__oyun.scene.getScene('BolumSonu')?.diyalog, null, { timeout: 60000 });
+    await p.waitForTimeout(2500);
     await p.evaluate(() => { const s = window.__oyun.scene.getScene('BolumSonu'); s.diyalog.kapat(); s.bitir(0); });
     await p.waitForTimeout(2200);
     await diyalogIlerle(p, 'BolumSonu', 1);
@@ -61,10 +62,18 @@ async function nokta(p, x, y) {
   const ofs = (r.gh - 640) / 2;
   return [r.x + (x * r.w) / 360, r.y + ((y + ofs) * r.h) / r.gh];
 }
-async function devam(p) { const [x, y] = await nokta(p, 180, 536); await p.mouse.click(x, y); await p.waitForTimeout(1500); }
+// Ana menüde "Devam Et"e basar ve kayıttaki bölge açılana kadar bekler (yazılım çizimli tarayıcıda açılış yavaş olabilir)
+async function devam(p) {
+  await p.waitForFunction(() => window.__oyun?.scene.getScene('Menu')?.children?.list.some((c) => c.etiket && /Devam/.test(c.etiket.text)), null, { timeout: 60000 });
+  await p.waitForTimeout(500);
+  await p.evaluate(() => { const m = window.__oyun.scene.getScene('Menu'); const dv = m.children.list.find((c) => c.etiket && /Devam/.test(c.etiket.text)); dv.emit('pointerdown', {}, 0, 0, {}); dv.emit('pointerup', {}, 0, 0, {}); });
+  await p.waitForFunction(() => { const s = window.__oyun.scene.getScenes(true)[0]; return s && s.scene.key !== 'Menu' && s.temur; }, null, { timeout: 60000 });
+  await p.waitForTimeout(2500);
+}
 async function savas(p, tur, donus, fn) {
   await p.evaluate(([tur, donus]) => { const g = window.__oyun; g.scene.getScenes(true).forEach((s) => g.scene.stop(s.scene.key)); g.scene.start('Savas', { yaratik: tur, haritaId: 'x', donus }); }, [tur, donus]);
-  await p.waitForTimeout(700);
+  await p.waitForFunction(() => window.__oyun.scene.getScene('Savas')?.menu, null, { timeout: 60000 });
+  await p.waitForTimeout(2500);
   await p.evaluate((src) => { const s = window.__oyun.scene.getScene('Savas'); s.time.removeAllEvents(); s.input.removeAllListeners('pointerdown'); (0, eval)('(' + src + ')')(s); }, fn.toString());
 }
 async function surukle(p, ms) {
@@ -85,12 +94,12 @@ const CIHAZLAR = [
 ];
 mkdirSync('store/screenshots-ios', { recursive: true });
 mkdirSync('store/screenshots', { recursive: true });
-const b = await chromium.launch();
+const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } : {});
 for (const [on, w, h, dpr] of CIHAZLAR) {
-  for (const [ad, kayit, hazirla] of SAHNELER) {
+  for (const [ad, kayit, hazirla] of SAHNELER.filter((x) => !process.env.YALNIZ || x[0] === process.env.YALNIZ)) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr });
     const p = await ctx.newPage();
-    await p.addInitScript((k) => { try { if (k) localStorage.setItem('kurt-yolu-kayit-v1', JSON.stringify(k)); else localStorage.clear(); } catch (e) {} }, kayit);
+    await p.addInitScript((k) => { try { if (k) localStorage.setItem('kurt-yolu-kayit-v1', JSON.stringify(k)); else localStorage.clear(); localStorage.setItem('mranduv.dil', 'tr'); localStorage.setItem('kurt-yolu-rehber', JSON.stringify({ gor: {}, kapali: true })); } catch (e) {} }, kayit);
     await p.goto(ADRES); await p.waitForTimeout(1000);
     await hazirla(p);
     await p.screenshot({ path: `${on}-${ad}.png` });
