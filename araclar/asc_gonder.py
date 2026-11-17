@@ -12,6 +12,13 @@ def api(m,p,b=None):
 def bitir(): open('/tmp/rapor.txt','w').write('\n'.join(out)+'\n'); print('\n'.join(out))
 if os.environ.get('ONAY')!='EVET': out.append('ONAY=EVET verilmedi, gönderilmedi'); bitir(); raise SystemExit(1)
 A=api('GET','v1/apps?filter[bundleId]=com.anduv.kurtyolu')['data'][0]['id']
+# IPTAL=1: incelemede bekleyen başvuruyu geri çek (sürüm yeniden düzenlenebilir olur)
+if os.environ.get('IPTAL')=='1':
+    for st in ('WAITING_FOR_REVIEW','READY_FOR_REVIEW'):
+        for x in (api('GET',f'v1/reviewSubmissions?filter[app]={A}&filter[platform]=IOS&filter[state]={st}') or {}).get('data',[]):
+            r=api('PATCH',f"v1/reviewSubmissions/{x['id']}",{'data':{'type':'reviewSubmissions','id':x['id'],'attributes':{'canceled':True}}})
+            if r: out.append('başvuru geri çekildi: '+str(r['data']['attributes'].get('state')))
+    bitir(); raise SystemExit(0)
 v=[x for x in api('GET',f'v1/apps/{A}/appStoreVersions?filter[platform]=IOS')['data'] if x['attributes']['versionString']==SURUM]
 if not v or v[0]['attributes']['appStoreState']!='PREPARE_FOR_SUBMISSION':
     out.append(f'{SURUM} gönderilmeye hazır değil: {[x["attributes"]["appStoreState"] for x in v]}'); bitir(); raise SystemExit(1)

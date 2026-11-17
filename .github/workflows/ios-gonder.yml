@@ -5,6 +5,9 @@ on:
       surum:
         description: "Gönderilecek App Store sürümü"
         default: "1.5.0"
+      iptal:
+        description: "1 = incelemedeki başvuruyu geri çek"
+        default: "0"
       onay:
         description: "Emre onayladı mı? Göndermek için EVET yaz"
         default: ""
@@ -22,7 +25,7 @@ jobs:
         env: { P8: "${{ secrets.ASC_KEY_P8 }}" }
         run: mkdir -p ~/private_keys && printf '%s' "$P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
       - run: pip3 install --quiet pyjwt cryptography
-      - env: { SURUM: "${{ inputs.surum }}", ONAY: "${{ inputs.onay }}" }
+      - env: { SURUM: "${{ inputs.surum }}", ONAY: "${{ inputs.onay }}", IPTAL: "${{ inputs.iptal }}" }
         run: python3 araclar/asc_gonder.py
       - name: Raporu rapor dalına koy
         if: always()
