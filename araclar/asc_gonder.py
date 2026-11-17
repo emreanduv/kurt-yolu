@@ -20,7 +20,7 @@ if os.environ.get('IPTAL')=='1':
             if r: out.append('başvuru geri çekildi: '+str(r['data']['attributes'].get('state')))
     bitir(); raise SystemExit(0)
 v=[x for x in api('GET',f'v1/apps/{A}/appStoreVersions?filter[platform]=IOS')['data'] if x['attributes']['versionString']==SURUM]
-if not v or v[0]['attributes']['appStoreState']!='PREPARE_FOR_SUBMISSION':
+if not v or v[0]['attributes']['appStoreState'] not in ('PREPARE_FOR_SUBMISSION','DEVELOPER_REJECTED','REJECTED','METADATA_REJECTED'):
     out.append(f'{SURUM} gönderilmeye hazır değil: {[x["attributes"]["appStoreState"] for x in v]}'); bitir(); raise SystemExit(1)
 V=v[0]['id']
 b=api('GET',f'v1/appStoreVersions/{V}/build')
