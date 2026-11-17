@@ -26,11 +26,6 @@ V=v[0]['id']
 b=api('GET',f'v1/appStoreVersions/{V}/build')
 if not (b and b.get('data')): out.append('sürüme build bağlı değil'); bitir(); raise SystemExit(1)
 out.append(f"sürüm {SURUM}, build {b['data']['attributes']['version']}")
-# Uygulama içi ürün (Tam Sürüm) hazırsa sürümle birlikte incelemeye
-for x in (api('GET',f'v1/apps/{A}/inAppPurchasesV2?limit=50') or {}).get('data',[]):
-    if x['attributes'].get('state') in ('READY_TO_SUBMIT','DEVELOPER_ACTION_NEEDED','REJECTED'):
-        r=api('POST','v1/inAppPurchaseSubmissions',{'data':{'type':'inAppPurchaseSubmissions','relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':x['id']}}}}})
-        out.append(('ürün incelemeye eklendi: ' if r is not None else 'ürün eklenemedi: ')+x['attributes']['productId'])
 acik=[x for x in (api('GET',f'v1/reviewSubmissions?filter[app]={A}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW') or {}).get('data',[])]
 if acik: S=acik[0]['id']; out.append('açık başvuru kullanıldı')
 else:
@@ -38,6 +33,15 @@ else:
     if not r: bitir(); raise SystemExit(1)
     S=r['data']['id']
 api('POST','v1/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':S}},'appStoreVersion':{'data':{'type':'appStoreVersions','id':V}}}}})
+IAP_EKSIK=[]
+# Uygulama içi ürün (Tam Sürüm) hazırsa sürümle birlikte incelemeye
+for x in (api('GET',f'v1/apps/{A}/inAppPurchasesV2?limit=50') or {}).get('data',[]):
+    if x['attributes'].get('state') in ('READY_TO_SUBMIT','DEVELOPER_ACTION_NEEDED','REJECTED'):
+        r=api('POST','v1/inAppPurchaseSubmissions',{'data':{'type':'inAppPurchaseSubmissions','relationships':{'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':x['id']}}}}})
+        out.append(('ürün incelemeye eklendi: ' if r is not None else 'ürün eklenemedi: ')+x['attributes']['productId'])
+        if r is None: IAP_EKSIK.append(x['attributes']['productId'])
+if IAP_EKSIK and os.environ.get('IAP_ZORUNLU','1')=='1':
+    out.append('Tam Sürüm eklenemediği için GÖNDERİLMEDİ; başvuru taslak olarak bekliyor'); bitir(); raise SystemExit(1)
 r=api('PATCH',f'v1/reviewSubmissions/{S}',{'data':{'type':'reviewSubmissions','id':S,'attributes':{'submitted':True}}})
 if r: out.append('İNCELEMEYE GÖNDERİLDİ: '+str(r['data']['attributes'].get('state')))
 bitir()
