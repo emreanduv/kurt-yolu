@@ -23,6 +23,10 @@ if b['attributes'].get('usesNonExemptEncryption') is None:
     api('PATCH',f'v1/builds/{B}',{'data':{'type':'builds','id':B,'attributes':{'usesNonExemptEncryption':False}}})
 g=[x for x in api('GET',f'v1/apps/{A}/betaGroups')['data'] if x['attributes']['name']=='Mr. Anduv! Testçiler'][0]['id']
 if api('POST',f'v1/betaGroups/{g}/relationships/builds',{'data':[{'type':'builds','id':B}]}) is not None: out.append('dış gruba eklendi')
+# İç grup (Mr. Anduv! Ekibi): beta incelemesi beklemeden hemen gelir
+ic=[x for x in api('GET',f'v1/apps/{A}/betaGroups')['data'] if x['attributes'].get('isInternalGroup')]
+for x in ic:
+    if api('POST',f"v1/betaGroups/{x['id']}/relationships/builds",{'data':[{'type':'builds','id':B}]}) is not None: out.append('iç gruba eklendi: '+x['attributes']['name'])
 l=api('GET',f'v1/builds/{B}/betaBuildLocalizations')
 if l is not None:
     if l['data']: api('PATCH',f"v1/betaBuildLocalizations/{l['data'][0]['id']}",{'data':{'type':'betaBuildLocalizations','id':l['data'][0]['id'],'attributes':{'whatsNew':NOT}}})
