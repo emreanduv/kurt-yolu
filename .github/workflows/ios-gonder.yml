@@ -5,6 +5,9 @@ on:
       surum:
         description: "Gönderilecek App Store sürümü"
         default: "1.5.0"
+      fiyat:
+        description: "Yalnız fiyatı ayarla (boşsa dokunma; 0 = ücretsiz)"
+        default: ""
       iptal:
         description: "1 = incelemedeki başvuruyu geri çek"
         default: "0"
@@ -25,7 +28,12 @@ jobs:
         env: { P8: "${{ secrets.ASC_KEY_P8 }}" }
         run: mkdir -p ~/private_keys && printf '%s' "$P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
       - run: pip3 install --quiet pyjwt cryptography
-      - env: { SURUM: "${{ inputs.surum }}", ONAY: "${{ inputs.onay }}", IPTAL: "${{ inputs.iptal }}" }
+      - name: Fiyat
+        if: ${{ inputs.fiyat != '' }}
+        env: { FIYAT: "${{ inputs.fiyat }}" }
+        run: python3 araclar/asc_fiyat.py && cp /tmp/rapor.txt /tmp/fiyat.txt
+      - if: ${{ inputs.fiyat == '' }}
+        env: { SURUM: "${{ inputs.surum }}", ONAY: "${{ inputs.onay }}", IPTAL: "${{ inputs.iptal }}" }
         run: python3 araclar/asc_gonder.py
       - name: Raporu rapor dalına koy
         if: always()
