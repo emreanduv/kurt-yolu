@@ -16,6 +16,7 @@ Her oyun/uygulamada olması gerekenler:
 8. **Mağaza başvurusu cevapları:** Kalıp metin değil, gerçek süreç ve testten sonra yapılan değişiklikler yazılır (örnek: malazgirt-akincilari `store/surum-1.6.md`).
 9. **Dil seçimi:** Oyun/uygulama açılınca ilk ekranda dil sorulur (Türkçe öne seçili, İngilizce yanında); Ayarlar'dan sonradan değiştirilebilir. Bu soru atlanmaz.
 10. **Varsayılan ayarlar sade ve oyuncu dostu:** otomatik ilerleme/oynatma gibi kendiliğinden işleyen seçenekler varsayılan olarak kapalı; tema aydınlık; yardımcıya devredilebilen işler (ör. basın toplantısı, kadro kurma) varsayılan olarak yardımcıda; otomatik kayıt açık (Champion Battle Manager örneği: Kariyer → Basın: yardımcım, Otomatik kayıt: haftada bir, Asistan kadroyu kursun: açık; Oyun → Tema: aydınlık, Otomatik devam: kapalı).
+11. **Fiyat ve Tam Sürüm (Emre'nin kuralı, 17 Kasım 2026; evrenin bütün ürünleri):** Hiçbir ürün mağazaya doğrudan paralı çıkmaz; mağaza fiyatı her zaman 0. İnsanlar indirip dener: ilk bölüm(ler) sonuna kadar oynanır, devamı için uygulama içi tek seferlik **Tam Sürüm 1,99 $** (Apple IAP / Google Play Billing; "Satın alımı geri yükle" düğmesi; kilit ekranı kibar, oyunun ortasında değil bölüm sonunda). Gelişim Defteri G70.
 
 Yayın sırası: incelemedeki/testteki mağazada gönderilen sürüme onay gelene kadar dokunulmaz; onay gelince güncel sürüm yüklenir. Yayında olan mağazaya güncel sürüm hemen gönderilir. Derlemeler her zaman bütün değişiklikleri içeren daldan (main) alınır.
 
