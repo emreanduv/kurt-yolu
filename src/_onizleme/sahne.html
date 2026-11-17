@@ -1,0 +1,14 @@
+<!doctype html><body style="margin:0;background:#000"><canvas id=c></canvas><script type=module>
+import * as M from '../cizim/sahne.js';
+const W=360,HH=760,OF=60,S=1.5;
+const L=[['Menu',{tema:'Menu',ufuk:330,zemin:398,tepe:40,ay:[280,92,24],tohum:11}],
+ ['Otag',{tema:'Otag',ufuk:214,zemin:226,tepe:6,arena:[180,258,120],ustKarart:90,altKarart:290,ay:[288,60,14],gunes:[274,150,22]}],
+ ...['Orman','Idil','Ural','Kizilkum','Ergenekon','Altay'].map(t=>[t,{tema:t,ufuk:214,zemin:226,tepe:6,arena:[180,258,120],ustKarart:90,altKarart:290,ay:[288,60,14],gunes:[274,150,22]}]),
+ ...['Orman','Idil','Ural','Kizilkum','Ergenekon'].map((t,i)=>['gece '+t,{tema:M.gece(M.TEMA[t]),ufuk:392,zemin:428,tepe:8,ay:[290,70,18],ates:[80,432],tohum:21+i}]),
+ ['Final',{tema:'Safak',ufuk:455,zemin:466,tepe:6,gunes:[180,300,36],tohum:31}]];
+const kol=7,c=document.getElementById('c');c.width=kol*W*S;c.height=Math.ceil(L.length/kol)*HH*S;const g=c.getContext('2d');
+L.forEach(([a,o],i)=>{g.save();g.scale(S,S);g.translate((i%kol)*W,Math.floor(i/kol)*HH+OF);g.beginPath();g.rect(0,-OF,W,HH);g.clip();
+ const t=typeof o.tema==='string'?M.TEMA[o.tema]:o.tema;M.manzara(g,W,-OF,640+OF,{...o,tema:t});g.restore();
+ g.fillStyle='#fff';g.font='20px sans-serif';g.fillText(a,(i%kol)*W*S+8,Math.floor(i/kol)*HH*S+24);});
+document.title='ok';
+</script>

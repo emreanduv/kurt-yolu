@@ -1,5 +1,7 @@
 // Kızılkum: rüzgâr dalgalı kum, kervan izi, gölgeli kum tepeleri, saksağul çalıları, taş kuyular, Saruca'nın vahası.
 import { tuval, zeminTuvali } from './piksel.js';
+import { hdDoku } from '../netlik.js';
+import * as K from '../cizim/kum.js';
 
 const P = { k: '#3a2410' };
 
@@ -57,6 +59,8 @@ function kavak(scene) {   // vaha ılgını
 export function kumSanatHazirla(scene) {
   saksagul(scene, 'k_saksagul0', false); saksagul(scene, 'k_saksagul1', true);
   kuyu(scene); cadir(scene); kavak(scene);
+  hdDoku(scene, 'k_saksagul0', 39, 36, (g) => K.saksagul(g, false)); hdDoku(scene, 'k_saksagul1', 39, 36, (g) => K.saksagul(g, true));
+  hdDoku(scene, 'k_kuyu', 60, 57, K.kuyu); hdDoku(scene, 'k_cadir', 66, 54, K.cadir); hdDoku(scene, 'k_kavak', 36, 54, K.kavak);
 }
 
 export function kumZemini(scene, gw, gh) {
@@ -74,6 +78,11 @@ export function kumZemini(scene, gw, gh) {
   // kervan izi: deve tabanları
   for (let y = 300; y < gh; y += 12) { const x = 260 + Math.sin(y / 140) * 18; z.px(x - 9, y, '#b8893e'); z.px(x + 6, y + 6, '#b8893e'); }
   z.bitir();
+  // Yüksek çözünürlüklü zemin: tepe ve vaha sahnede sonradan eklendiği için tuval açık tutulur, vaha() onu yeniler.
+  const onceden = scene.textures.exists('k_zemin') && scene.textures.get('k_zemin').__hd;
+  const tex = hdDoku(scene, 'k_zemin', gw, gh, (g) => K.kumZemin(g, gw, gh), 2);
+  z.hd = !onceden && tex && tex.getSourceImage ? { tex, g: tex.getSourceImage().getContext('2d') } : null;
+  z.bitir = () => {};   // eski piksel tuval artık kullanılmıyor
   return z;
 }
 
@@ -85,6 +94,7 @@ export function kumTepesi(z, x, y) {
     return a + b * 0.6 > 0.15 ? '#c9a05a' : a + b * 0.6 < -0.45 ? '#f0d494' : '#e2c07a';
   });
   for (let i = -36; i <= 36; i += 3) z.px(x + i, y - 6 + Math.round((i / 36) ** 2 * 6), '#f6dea4');
+  if (z.hd) K.kumTepesi(z.hd.g, x, y);
 }
 
 export function vaha(z) {
@@ -92,4 +102,5 @@ export function vaha(z) {
   z.elips(260, 210, 56, 21, (x, y, d) => (d > 0.75 ? '#5f9fcf' : d > 0.3 ? '#3f7fb5' : '#336fa5'));
   [[236, 206], [268, 214], [286, 204]].forEach(([x, y]) => { z.px(x, y, '#9fd0ee'); z.px(x + 3, y, '#9fd0ee'); });
   z.bitir();
+  if (z.hd) { K.vaha(z.hd.g); z.hd.tex.refresh ? z.hd.tex.refresh() : z.hd.tex.source[0].update(); }
 }

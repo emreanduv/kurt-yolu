@@ -1,0 +1,12 @@
+<!doctype html><body style="margin:0;background:#6a7a5a"><canvas id=c></canvas><script type=module>
+import * as E from '../cizim/esya.js';
+const L=[...Object.entries(E.YIGIT).map(([a,f])=>[a,36,48,f]),['dumrul(b)',36,48,E.YIGIT.dumrul],['at',42,33,E.at],['deve',45,30,E.deve],['karaBugra',45,30,E.karaBugra],
+ ...['kemer:24:15','ag:24:15','yumurta:24:21','koruk:24:21','tamga:21:21','kopuz:21:24','yay:21:24','kalp:22:14'].map(s=>{const[a,w,h]=s.split(':');return[a,+w,+h,E[a]];}),
+ ...Object.entries(E.EFEKT).map(([a,[w,h,f]])=>[a,w,h,f])];
+const c=document.getElementById('c'),S=2,kol=6,hc=150,wc=170;
+c.width=kol*wc*S;c.height=Math.ceil(L.length/kol)*hc*S;const g=c.getContext('2d');g.scale(S,S);g.lineJoin='round';g.lineCap='round';
+L.forEach(([a,w,h,f],i)=>{const x=(i%kol)*wc,y=Math.floor(i/kol)*hc;const k=Math.min(4,150/w,125/h);
+ g.save();g.translate(x+(wc-w*k)/2,y+(hc-14-h*k));g.scale(k,k);g.strokeStyle='rgba(255,255,255,0.15)';g.lineWidth=0.3;g.strokeRect(0,0,w,h);
+ f(g);g.restore();g.fillStyle='#fff';g.font='11px sans-serif';g.fillText(a,x+4,y+hc-2);});
+document.title='ok';
+</script>

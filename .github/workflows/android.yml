@@ -4,7 +4,7 @@ on:
     inputs:
       version_name:
         description: "Sürüm adı (ör. 1.0.0)"
-        default: "1.2.0"
+        default: "1.5.0"
 permissions:
   contents: write
 jobs:

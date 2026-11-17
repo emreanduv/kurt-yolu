@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { dokulariUret } from '../sprites.js';
+import { dokulariUret, efektleriUret } from '../sprites.js';
 
 export class Boot extends Phaser.Scene {
   constructor() { super('Boot'); }
@@ -51,6 +51,7 @@ export class Boot extends Phaser.Scene {
     g.fillTriangle(0, 7, 6, 5, 6, 9).fillTriangle(14, 7, 8, 5, 8, 9);
     g.generateTexture('parilti', 14, 14);
     g.destroy();
+    efektleriUret(this);
     this.scene.start('Menu');
   }
 }

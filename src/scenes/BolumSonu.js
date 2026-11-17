@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
 import { W, H, OFS, RENK, BASLIK, yazi, buton, imza } from '../theme.js';
 import { D, kaydet, SV_CAN } from '../state.js';
+import { arkaPlan, canli } from '../arka.js';
+import { TEMA, gece } from '../cizim/sahne.js';
 import { Diyalog } from '../dialog.js';
 import { SFX, muzik } from '../ses.js';
 import {
@@ -14,11 +16,11 @@ import { ipucu, puanSor, paylas } from '../rehber.js';
 
 // Bölüm sonları: hikâye, ödüller (can, güç) ve sonraki bölgeye geçiş
 const BOLUMLER = {
-  1: { ad: 'Kayın Ormanı', sonraki: 'Idil', sonrakiAd: 'İdil Kıyısı', maxCan: 36, guc: 1.15, zemin: 0x24170c, gok: 0x0b0f24 },
-  2: { ad: 'İdil Kıyısı', sonraki: 'Ural', sonrakiAd: 'Ural Dağları', maxCan: 42, guc: 1.3, zemin: 0x6f8f4a, gok: 0x10233a },
-  3: { ad: 'Ural Dağları', sonraki: 'Kizilkum', sonrakiAd: 'Kızılkum', maxCan: 48, guc: 1.45, zemin: 0xcfdbe6, gok: 0x1c2a3a },
-  4: { ad: 'Kızılkum', sonraki: 'Ergenekon', sonrakiAd: 'Ergenekon', maxCan: 54, guc: 1.6, zemin: 0xd9b36a, gok: 0x3a1c10 },
-  5: { ad: 'Ergenekon', sonraki: 'Altay', sonrakiAd: 'Altay Dağları', maxCan: 60, guc: 1.75, zemin: 0x2a2622, gok: 0x0b0f24 },
+  1: { ad: 'Kayın Ormanı', sonraki: 'Idil', sonrakiAd: 'İdil Kıyısı', maxCan: 36, guc: 1.15, zemin: 0x24170c, gok: 0x0b0f24, tema: 'Orman' },
+  2: { ad: 'İdil Kıyısı', sonraki: 'Ural', sonrakiAd: 'Ural Dağları', maxCan: 42, guc: 1.3, zemin: 0x6f8f4a, gok: 0x10233a, tema: 'Idil' },
+  3: { ad: 'Ural Dağları', sonraki: 'Kizilkum', sonrakiAd: 'Kızılkum', maxCan: 48, guc: 1.45, zemin: 0xcfdbe6, gok: 0x1c2a3a, tema: 'Ural' },
+  4: { ad: 'Kızılkum', sonraki: 'Ergenekon', sonrakiAd: 'Ergenekon', maxCan: 54, guc: 1.6, zemin: 0xd9b36a, gok: 0x3a1c10, tema: 'Kizilkum' },
+  5: { ad: 'Ergenekon', sonraki: 'Altay', sonrakiAd: 'Altay Dağları', maxCan: 60, guc: 1.75, zemin: 0x2a2622, gok: 0x0b0f24, tema: 'Ergenekon' },
 };
 
 export class BolumSonu extends Phaser.Scene {
@@ -29,17 +31,10 @@ export class BolumSonu extends Phaser.Scene {
   create() {
     SFX.bolumSonu(); muzik('menu');
     this.cameras.main.setScroll(0, -OFS);
-    const g = this.add.graphics();
     const B = BOLUMLER[this.bolum];
-    g.fillStyle(B.gok).fillRect(0, -OFS, W, H);
-    for (let i = 0; i < 60; i++) this.add.rectangle(Phaser.Math.Between(0, W), Phaser.Math.Between(0, 380), 2, 2, 0xffffff, Math.random());
-    g.fillStyle(0x1d2238).fillTriangle(-20, 440, 120, 260, 260, 440).fillTriangle(140, 440, 280, 230, 420, 440);
-    g.fillStyle(0xdfe6ef).fillTriangle(280, 230, 258, 262, 302, 262);
-    g.fillStyle(B.zemin).fillRect(0, 430, W, 640 + OFS - 430);
-    // kamp ateşi
-    const ates = this.add.ellipse(80, 430, 16, 24, 0xe0602a).setOrigin(0.5, 1);
-    this.tweens.add({ targets: ates, scaleY: 1.3, duration: 200, yoyo: true, repeat: -1 });
-
+    // Bölgenin gecesinde kamp: bölge manzarası karartılır, ateş yanar, kıvılcım uçar (vektör, A7)
+    arkaPlan(this, 'bolum' + this.bolum, { tema: gece(TEMA[B.tema]), ufuk: 392, zemin: 428, tepe: 8, ay: [W - 70, 70, 18], ates: [80, 432], tohum: 20 + this.bolum });
+    canli(this, { yildiz: B.tema === 'Ergenekon' ? 0 : 22, yildizAlt: 300, ates: [80, 432, 1], kivilcim: B.tema === 'Ergenekon' ? [0, 380] : null });
     this.temur = this.add.image(140, 430, 'b_temur').setOrigin(0.5, 1).setScale(0.6);
     this.boru = this.add.image(230, 430, D().borubuyudu ? 'b_kurt' : 'b_yavru').setOrigin(0.5, 1)
       .setScale(D().borubuyudu ? 0.75 : 0.7).setFlipX(true);

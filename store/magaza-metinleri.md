@@ -6,12 +6,30 @@
 - Geliştirici adı (mağazada görünen): **Mr. Anduv!**
 - Kategori: Oyun → Rol Yapma (ikincil: Macera)
 - Fiyat: Ücretsiz, reklamsız, uygulama içi satın alma yok
-- Yaş sınıflandırması: Piksel sanat, kansız fantastik dövüş, düşmanı bağışlama seçeneği. Beklenen: Google Play PEGI 7, Apple 9+
+- Yaş sınıflandırması: Çizgi film tarzı çizim, kansız fantastik dövüş, düşmanı bağışlama seçeneği. Beklenen: Google Play PEGI 7, Apple 9+
 - Veri toplama: Yok (ilerleme yalnızca cihazda saklanır)
 - Dil: Türkçe
 - Destek / iletişim e-postası: emreanduvart@gmail.com
 
 ---
+
+## Sürüm 1.5.0 notları (Yenilikler / What's New)
+
+**Türkçe (emojisiz)**
+Yeni görünüm: Kurt Yolu baştan sona yeniden çizildi
+• Temür, Bozbörü, Dede Korkut, oba halkı ve beş Oğuz yiğidi ışığı ve gölgesiyle yeni çizimlerinde
+• Bütün yaratıklar ve düşmanlar: Tepegöz, Yelbegen, Şahmeran, Albastı, Karaçor Han ve diğerleri
+• Yedi bölgenin haritaları ve dövüş manzaraları: Kuş Yolu, karlı Altay, kayın ormanı, İdil suyu, Kızılkum, Ergenekon
+• Bölüm sonlarında kamp ateşi gecesi, finalde Altay şafağı
+• Telefonun ekranında keskin, yüksek çözünürlüklü çizim
+
+**English (no emoji)**
+A new look: Kurt Yolu has been redrawn from start to finish
+• Temür, Bozbörü, Dede Korkut, the camp folk and the five Oghuz heroes in new art with light and shadow
+• Every creature and enemy: Tepegöz, Yelbegen, Şahmeran, Albastı, Karaçor Han and more
+• New maps and battle landscapes for all seven regions: the Milky Way, the snowy Altai, the beech forest, the Volga, the Red Sands, Ergenekon
+• A campfire night at the end of each chapter and an Altai dawn at the finale
+• Sharp, high-resolution art on your phone screen
 
 ## Sürüm 1.4.1 notları (Yenilikler / What's New)
 
@@ -44,7 +62,7 @@ Dede Korkut ve Türk mitolojisi RPG'si: kurdunla vur, bağışla, töreyle konu�
 Bir yiğit ile kurdunun destanı
 
 **Uzun açıklama**
-Kurt Yolu, Türk mitolojisinden ve Dede Korkut hikâyelerinden doğan, piksel sanatlı bir rol yapma (RPG) macerası. Genç Temür ile kurdu Bozbörü'nün Altay'a uzanan destanında her dövüşte seçim senin: vur, bağışla ya da töreyle konuş.
+Kurt Yolu, Türk mitolojisinden ve Dede Korkut hikâyelerinden doğan, ayrıntılı çizimli bir rol yapma (RPG) macerası. Genç Temür ile kurdu Bozbörü'nün Altay'a uzanan destanında her dövüşte seçim senin: vur, bağışla ya da töreyle konuş.
 
 Altınorda diyarı bir kış gecesi Kara Tümen'in baskınına uğradı. Genç Temür'ün ağabeyi Ural kaçırıldı. Ertesi sabah Temür, karda yaralı bir kurt yavrusu buldu. Altay Ata ona Bozbörü adını verdi ve dedi ki: "Her kılıç bir kapı kapar, her merhamet bir kapı açar."
 
@@ -69,11 +87,11 @@ Bozbörü yolculuk boyunca büyür: yavru bir kurttan, sırtına binilen dev bir
 • Yan görevler, salla nehir geçişi, susuz çöl ve karanlık mağara
 • Yaklaşık 3,5 saatlik macera
 • Seçimlerine göre değişen 3 son, biri gizli
-• Piksel sanat, bölgelere özel müzik, tamamen Türkçe
+• Işığı, gölgesi ve canlı manzaralarıyla ayrıntılı çizimler, bölgelere özel müzik, Türkçe ve İngilizce
 • Reklam yok, internet gerekmez, veri toplanmaz
 
 **Anahtar kelimeler (App Store, en fazla 100 karakter)**
-dede korkut,kurt,bozkurt,türk,mitoloji,rpg,destan,altay,tepegöz,piksel,macera,deli dumrul,şahmeran
+dede korkut,kurt,bozkurt,türk,mitoloji,rpg,destan,altay,tepegöz,kopuz,macera,deli dumrul,şahmeran
 
 
 **Bu sürümde yenilikler (1.3.6, App Store / Google Play; emoji kullanma)**
@@ -118,13 +136,13 @@ Thanks to our testers!
 ## English
 
 **Short description (Google Play, max 80)**
-Turkic mythology pixel RPG: a boy, his wolf and Dede Korkut. Strike or spare!
+Turkic mythology RPG: a boy, his wolf and Dede Korkut. Strike or spare!
 
 **Subtitle (App Store, max 30)**
 A boy, a wolf, an epic
 
 **Full description**
-Kurt Yolu is a pixel-art RPG adventure rooted in Turkic mythology and the tales of Dede Korkut. In the epic of young Temür and his wolf Bozbörü every battle is your choice: strike, spare or talk it out.
+Kurt Yolu is a richly illustrated RPG adventure rooted in Turkic mythology and the tales of Dede Korkut. In the epic of young Temür and his wolf Bozbörü every battle is your choice: strike, spare or talk it out.
 
 One winter night the land of Altınorda was raided by the Black Horde, and young Temür's brother Ural was taken. The next morning Temür found a wounded wolf cub in the snow. The wise Altay Ata named it Bozbörü and told him: "Every sword closes a door, every mercy opens one."
 
@@ -140,7 +158,7 @@ In every battle the choice is yours: strike with perfect timing, calm your foe w
 • Side quests, river crossings, a thirsty desert and a pitch-dark cave
 • About 3.5 hours of adventure
 • 3 endings shaped by your choices, one of them secret
-• Pixel art, Turkish language
+• Detailed hand-drawn style art with light and living landscapes, music for every region, Turkish and English
 • No ads, works offline, no data collected
 
 ---

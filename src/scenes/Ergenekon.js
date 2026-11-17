@@ -80,20 +80,29 @@ export class Ergenekon extends HaritaTemel {
     this.cameras.main.fadeIn(400);
   }
 
-  // Karanlık örtü: Bozbörü'nün gözlerinin ışığı etrafı aydınlatır
+  // Karanlık örtü: Bozbörü'nün gözlerinin ışığı etrafı aydınlatır.
+  // Not (A8, Kasım 2026): eskiden renderTexture + erase idi; netlik.js tuvali S kat büyütünce (telefonda S=3)
+  // RenderTexture çerçeve tamponu bütün sahneyi karartıyordu. Şimdi yarım çözünürlüklü 2D tuval: her karede
+  // koyu örtü + 'destination-out' ile yumuşak ışık delikleri; yumuşak degrade olduğu için yarım çözünürlük fark ettirmez.
   karanlik() {
-    if (!this.textures.exists('isikFirca')) {
-      const t = this.textures.createCanvas('isikFirca', 260, 260);
-      const c = t.getContext();
-      const grad = c.createRadialGradient(130, 130, 20, 130, 130, 130);
-      grad.addColorStop(0, 'rgba(255,255,255,1)');
-      grad.addColorStop(0.6, 'rgba(255,255,255,0.75)');
-      grad.addColorStop(1, 'rgba(255,255,255,0)');
-      c.fillStyle = grad; c.fillRect(0, 0, 260, 260);
-      t.refresh();
-    }
-    this.ortu = this.add.renderTexture(0, 0, W, H).setOrigin(0).setScrollFactor(0).setDepth(8000);
-    this.firca = this.make.image({ key: 'isikFirca', add: false });
+    const K = 2, tw = Math.ceil(W / K), th = Math.ceil(H / K);
+    if (this.textures.exists('ergOrtu')) this.textures.remove('ergOrtu');
+    this.ortuDoku = this.textures.createCanvas('ergOrtu', tw, th);
+    this.ortuDoku.setFilter(Phaser.Textures.FilterMode.LINEAR);
+    this.ortuK = K;
+    this.ortu = this.add.image(0, 0, 'ergOrtu').setOrigin(0).setScale(K).setScrollFactor(0).setDepth(8000);
+    this.events.once('shutdown', () => { this.ortu = null; });
+  }
+
+  isikDelik(c, x, y, olcek) {
+    const K = this.ortuK, r = 130 * olcek / K;
+    x /= K; y /= K;
+    const g = c.createRadialGradient(x, y, 20 * olcek / K, x, y, r);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(0.6, 'rgba(0,0,0,0.75)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g;
+    c.fillRect(x - r, y - r, r * 2, r * 2);
   }
 
   update(t, dt) {
@@ -104,14 +113,17 @@ export class Ergenekon extends HaritaTemel {
       this.tamga.setAlpha(yakin ? 1 : 0.2);
     }
     if (this.ortu) {
-      const cam = this.cameras.main;
-      this.ortu.clear();
-      this.ortu.fill(0x05040a, 0.9);
-      const x = this.boru.x - cam.scrollX, y = this.boru.y - 20 - cam.scrollY;
-      this.firca.setScale(1 + Math.sin(t / 400) * 0.04);
-      this.ortu.erase(this.firca, x, y);
+      const cam = this.cameras.main, c = this.ortuDoku.getContext();
+      c.globalCompositeOperation = 'source-over';
+      c.clearRect(0, 0, this.ortuDoku.width, this.ortuDoku.height);
+      c.fillStyle = 'rgba(5,4,10,0.9)';
+      c.fillRect(0, 0, this.ortuDoku.width, this.ortuDoku.height);
+      c.globalCompositeOperation = 'destination-out';
+      this.isikDelik(c, this.boru.x - cam.scrollX, this.boru.y - 20 - cam.scrollY, 1 + Math.sin(t / 400) * 0.04);
       // demirci ocağı da biraz ışık verir
-      this.ortu.erase(this.firca, 400 - cam.scrollX, 1410 - cam.scrollY);
+      this.isikDelik(c, 400 - cam.scrollX, 1410 - cam.scrollY, 1);
+      c.globalCompositeOperation = 'source-over';
+      this.ortuDoku.refresh();
     }
   }
 

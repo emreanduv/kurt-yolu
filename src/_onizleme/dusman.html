@@ -1,0 +1,10 @@
+<!doctype html><body style="margin:0;background:#6a7a5a"><canvas id=c></canvas><script type=module>
+import { DUSMAN, BOY } from '../cizim/dusman.js';
+const c=document.getElementById('c'),S=3,ad=Object.keys(DUSMAN);const kol=6,hc=150,wc=170;
+c.width=kol*wc*S;c.height=Math.ceil(ad.length/kol)*hc*S;const g=c.getContext('2d');g.scale(S,S);
+const q=new URLSearchParams(location.search).get('b')==='1';
+ad.forEach((a,i)=>{const [w,h]=BOY[a];const x=(i%kol)*wc,y=Math.floor(i/kol)*hc;const k=q?Math.min(160/w,120/h):Math.min(2.4,160/w,120/h);
+ g.save();g.translate(x+(wc-w*k)/2,y+(hc-12-h*k));g.scale(k,k);g.strokeStyle='rgba(255,255,255,0.15)';g.lineWidth=0.3;g.strokeRect(0,0,w,h);
+ DUSMAN[a](g);g.restore();g.fillStyle='#fff';g.font='10px sans-serif';g.fillText(a,x+4,y+hc-2);});
+document.title='ok';
+</script>

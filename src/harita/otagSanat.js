@@ -2,6 +2,8 @@
 // Hepsi kodla, piksel piksel çiziliyor. Sonbahar bozkırı paleti.
 import Phaser from 'phaser';
 import { tuval as tuvalTemel, golge } from './piksel.js';
+import { hdDoku } from '../netlik.js';
+import * as O from '../cizim/oba.js';
 
 export { golge };
 
@@ -145,4 +147,9 @@ export function otagSanatHazirla(scene, gw, gh) {
   otagDokusu(scene, 'o_otag_yesil', '#3f6b2a');
   citDokusu(scene); tugDokusu(scene); kazanDokusu(scene); tulumDokusu(scene); samanDokusu(scene); serenDokusu(scene);
   zeminDokusu(scene, gw, gh);
+  // Mr. Anduv! görsel kalite tabanı: aynı anahtarlar, vektör çizim
+  for (const [ad, renk] of [['kirmizi', '#a8322a'], ['mavi', '#2f5f8f'], ['yesil', '#3f6b2a']]) hdDoku(scene, 'o_otag_' + ad, 102, 90, (g) => O.otag(g, renk));
+  hdDoku(scene, 'o_cit', 48, 36, O.cit); hdDoku(scene, 'o_tug', 30, 102, O.tug); hdDoku(scene, 'o_kazan', 60, 54, O.kazan);
+  hdDoku(scene, 'o_tulum', 36, 42, O.tulum); hdDoku(scene, 'o_saman', 54, 36, O.saman); hdDoku(scene, 'o_seren', 78, 54, O.seren);
+  hdDoku(scene, 'o_zemin', gw, gh, (g) => O.bozkir(g, gw, gh), 2);
 }

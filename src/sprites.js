@@ -1,3 +1,7 @@
+import { hdDoku } from './netlik.js';
+import * as K from './cizim/kadro.js';
+import { DUSMAN, BOY } from './cizim/dusman.js';
+import * as E from './cizim/esya.js';
 // Piksel sanat dokuları — kodla üretilir, dışarıdan görsel dosyası gerekmez.
 // Her harf bir renktir; '.' boştur.
 const P = {
@@ -782,4 +786,35 @@ export function dokulariUret(scene) {
   piksel(scene, 'b_bugra', BUGRA, 8);
   // Kaçma alanındaki küçük kurt başı (oyuncunun "kalbi")
   piksel(scene, 'kalp', YAVRU.slice(1, 8).map((s) => s), 2);
+  hdKadro(scene);
+}
+
+// Yüksek çözünürlüklü kadro (Mr. Anduv! görsel kalite tabanı): aynı anahtar ve aynı mantıksal ölçü, çizim vektörden.
+function hdKadro(scene) {
+  const b = (anahtar, w, h, kutuW, kutuH, fn) => hdDoku(scene, anahtar, w, h, (g) => { g.scale(w / kutuW, h / kutuH); fn(g); });
+  for (const [k, s] of [['temur', 1], ['b_temur', 2]]) b(k, 36 * s, 48 * s, 36, 48, (g) => K.insan(g, K.TEMUR_P));
+  for (const [k, s] of [['yavru', 1], ['b_yavru', 2]]) b(k, 33 * s, 33 * s, 33, 33, (g) => K.yavru(g));
+  for (const [k, s] of [['kurt', 1], ['b_kurt', 2]]) b(k, 81 * s, 39 * s, 81, 39, (g) => K.kurt(g));
+  for (const [k, s] of [['korkut', 1], ['b_korkut', 2]]) b(k, 39 * s, 48 * s, 39, 48, (g) => K.korkut(g));
+  b('k_ata', 39, 48, 39, 48, (g) => K.korkut(g, K.ATA_P));
+  for (const [k, p] of Object.entries(K.OBA)) b(k, 36, 48, 36, 48, (g) => K.insan(g, p));
+  // Düşmanlar ve yaratıklar (A5): küçük doku ×1, savaş boyu eski büyütmeyle (geniş haritalar ×2, ötekiler ×7/3)
+  for (const [ad, [w, h]] of Object.entries(BOY)) {
+    b(ad, w, h, w, h, DUSMAN[ad]);
+    const k = w / 3 > 14 ? 2 : 7 / 3;
+    b('b_' + ad, Math.round(w * k), Math.round(h * k), w, h, DUSMAN[ad]);
+  }
+  // Yiğitler, binekler, eşyalar (A6): eski anahtar ve eski ölçü (küçük ×3 kalıp, savaş ×6/×7/×8)
+  for (const [ad, f] of Object.entries(E.YIGIT)) { b('y_' + ad, 36, 48, 36, 48, f); b('b_y_' + ad, 72, 96, 36, 48, f); }
+  b('b_dumrul', 84, 112, 36, 48, E.YIGIT.dumrul);
+  b('at', 42, 33, 42, 33, (g) => E.at(g));
+  b('deve', 45, 30, 45, 30, E.deve);
+  b('bugra', 45, 30, 45, 30, E.karaBugra);
+  b('b_bugra', 120, 80, 45, 30, E.karaBugra);
+  for (const [ad, w, h] of [['kemer', 24, 15], ['ag', 24, 15], ['yumurta', 24, 21], ['koruk', 24, 21], ['tamga', 21, 21], ['kopuz', 21, 24], ['yay', 21, 24], ['kalp', 22, 14]]) b(ad, w, h, w, h, E[ad]);
+}
+
+// Savaş ve harita efektleri (Boot.js'in ürettiği dokuların HD karşılığı; aynı anahtar ve ölçü)
+export function efektleriUret(scene) {
+  for (const [ad, [w, h, f]] of Object.entries(E.EFEKT)) hdDoku(scene, ad, w, h, f);
 }

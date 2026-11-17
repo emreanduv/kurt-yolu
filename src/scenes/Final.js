@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { W, H, OFS, RENK, BASLIK, YAZI, yazi, buton, imza } from '../theme.js';
 import { D, kaydet, sifirla } from '../state.js';
+import { arkaPlan, canli } from '../arka.js';
 import { Diyalog } from '../dialog.js';
 import { SFX, muzik } from '../ses.js';
 import { SON_GIZLI, SON_TORE, SON_KILIC } from '../data/diyaloglar.js';
@@ -22,19 +23,9 @@ export class Final extends Phaser.Scene {
         : { ad: 'Kılıç Sonu', satir: SON_KILIC, renk: 0xb83a2b };
 
     this.cameras.main.setScroll(0, -OFS);
-    // Altay'da şafak
-    const g = this.add.graphics();
-    g.fillStyle(0x2c2440).fillRect(0, -OFS, W, OFS + 10);
-    for (let i = 0; i < 32; i++) {
-      const c = Phaser.Display.Color.Interpolate.ColorWithColor(
-        Phaser.Display.Color.ValueToColor(0x2c2440), Phaser.Display.Color.ValueToColor(0xf0a860), 31, i);
-      g.fillStyle(Phaser.Display.Color.GetColor(c.r, c.g, c.b)).fillRect(0, i * 14, W, 15);
-    }
-    g.fillStyle(0xf6d37a).fillCircle(W / 2, 420, 46);
-    g.fillStyle(0x1d2238).fillTriangle(-40, 470, 120, 300, 280, 470).fillTriangle(100, 470, 270, 260, 440, 470);
-    g.fillStyle(0xdfe6ef).fillTriangle(270, 260, 248, 292, 292, 292);
-    g.fillStyle(0x24202e).fillRect(0, 460, W, 640 + OFS - 460);
-
+    // Altay'da şafak: güneş dağların ardından doğar, ışınlar, balballar (vektör, A7)
+    arkaPlan(this, 'final', { tema: 'Safak', ufuk: 455, zemin: 466, tepe: 6, gunes: [W / 2, 300, 36], tohum: 31 });
+    canli(this, { yildiz: 10, yildizAlt: 120 });
     const kurt = this.add.image(220, 470, 'b_kurt').setOrigin(0.5, 1).setScale(0.75).setFlipX(true).setTint(0xf4f8ff);
     this.add.image(150, 470, 'b_temur').setOrigin(0.5, 1).setScale(0.6);
     this.add.image(100, 470, 'b_temur').setOrigin(0.5, 1).setScale(0.6).setTint(0x8fb4e0);
@@ -68,7 +59,7 @@ export class Final extends Phaser.Scene {
   jenerik() {
     const d = D();
     const perde = this.add.rectangle(0, 0, W, H, 0x120d08, 1).setOrigin(0).setDepth(10).setAlpha(0).setScrollFactor(0);
-    this.tweens.add({ targets: perde, alpha: 0.88, duration: 900 });
+    this.tweens.add({ targets: perde, alpha: 0.66, duration: 900 });   // şafak manzarası (A7) perdenin ardından görünsün
     const satirlar = [
       ['KURT YOLU', 34, '#f6d37a', BASLIK],
       ['Temür ile Bozbörü', 18, '#f3e6c8', BASLIK],
@@ -87,7 +78,7 @@ export class Final extends Phaser.Scene {
     const kap = this.add.container(0, H + 20).setDepth(11);
     let y = 0;
     satirlar.forEach(([m, b, r = '#f3e6c8', f]) => {
-      if (m) kap.add(yazi(this, W / 2, y, m, b, r, { fontFamily: f || YAZI, fontStyle: f ? 'bold' : 'normal', align: 'center' }).setOrigin(0.5, 0));
+      if (m) kap.add(yazi(this, W / 2, y, m, b, r, { fontFamily: f || YAZI, fontStyle: f ? 'bold' : 'normal', align: 'center' }).setOrigin(0.5, 0).setShadow(0, 2, '#000000', 6, false, true));
       y += b + 14;
     });
     this.tweens.add({ targets: kap, y: 60, duration: 5000, ease: 'Sine.out', onComplete: () => {
