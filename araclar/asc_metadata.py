@@ -41,7 +41,7 @@ r=api('PATCH',f'v1/appInfos/{IID}',{'data':{'type':'appInfos','id':IID,'relation
     'primarySubcategoryTwo':{'data':{'type':'appCategories','id':'GAMES_ADVENTURE'}}}}})
 if r is not None: ok('kategori: Oyun / Rol Yapma, Macera')
 locs={l['attributes']['locale']:l['id'] for l in api('GET',f'v1/appInfos/{IID}/appInfoLocalizations')['data']}
-for loc,m in meta.items():
+for loc,m in [(k,v) for k,v in meta.items() if isinstance(v,dict)]:
     attrs={'name':'Kurt Yolu','subtitle':m['subtitle']}
     if GIZLILIK: attrs['privacyPolicyUrl']=GIZLILIK
     if loc in locs: r=api('PATCH',f'v1/appInfoLocalizations/{locs[loc]}',{'data':{'type':'appInfoLocalizations','id':locs[loc],'attributes':attrs}})
@@ -68,7 +68,7 @@ v=[x for x in vers if x['attributes']['appStoreState'] in DUZENLENIR][0]; VID=v[
 api('PATCH',f'v1/appStoreVersions/{VID}',{'data':{'type':'appStoreVersions','id':VID,'attributes':{'versionString':os.environ.get('SURUM','1.0.0'),'copyright':'2026 Mr. Anduv!'}}})
 vlocs={l['attributes']['locale']:l['id'] for l in api('GET',f'v1/appStoreVersions/{VID}/appStoreVersionLocalizations')['data']}
 DESTEK=os.environ.get('DESTEK_URL') or GIZLILIK
-for loc,m in meta.items():
+for loc,m in [(k,v) for k,v in meta.items() if isinstance(v,dict)]:
     attrs={'description':m['description'],'keywords':m['keywords']}
     if m.get('whatsNew') and [x for x in vers if x['attributes']['appStoreState']=='READY_FOR_SALE']: attrs['whatsNew']=m['whatsNew']
     if DESTEK: attrs['supportUrl']=DESTEK
@@ -137,7 +137,7 @@ for x in (ev or {}).get('data',[]):
     if d and d.get('data'): src=d['data']['attributes']; break
 if src:
     attrs={k:src.get(k) for k in ('contactFirstName','contactLastName','contactPhone','contactEmail')}
-    attrs.update({'demoAccountRequired':False,'notes':'Oyun tamamen çevrimdışıdır, hesap gerekmez; ilerleme cihazda saklanır. Bu sürümde önemli yeni içerik var: Dede Korkut (Otağ\'da kopuzunu verir, her bölüm sonunda Dede Korkut Kitabı\'ndan bir boy anlatır, finalde ad koyar) ve haritalarda beş Oğuz yiğidi (Basat, Deli Dumrul düellosu, Bamsı Beyrek yay görevi, Kan Turalı ve Kara Buğra dövüşü, Salur Kazan); dövüşte Kopuz çal ve yiğit yardımları, sayfalı seçenek menüsü, bölgelere özel müzik ve sesler. / The game is fully offline, no account needed. This version adds major new story content: Dede Korkut, the legendary Oghuz bard, with five retold tales, five playable hero encounters, new battle options, music and sound.'})
+    attrs.update({'demoAccountRequired':False,'notes':meta.get('inceleme_notu') or 'Oyun tamamen çevrimdışıdır, hesap gerekmez.'})
     d=api('GET',f'v1/appStoreVersions/{VID}/appStoreReviewDetail')
     if d and d.get('data'):
         r=api('PATCH',f'v1/appStoreReviewDetails/{d["data"]["id"]}',{'data':{'type':'appStoreReviewDetails','id':d['data']['id'],'attributes':attrs}})
