@@ -109,8 +109,8 @@ for loc,lid in vlocs.items():
     ok(f'{loc} iPhone: '+yukle(lid,'APP_IPHONE_67',sorted(glob.glob('store/screenshots-ios/iphone-*.png'))))
     ok(f'{loc} iPad: '+yukle(lid,'APP_IPAD_PRO_3GEN_129',sorted(glob.glob('store/screenshots-ios/ipad-*.png'))))
 
-# Fiyat (ABD taban fiyatı; diğer ülkeler Apple'ın eşdeğer basamağına göre). Varsayılan 1.99 $ (Emre'nin kuralı)
-FIYAT=float(os.environ.get('FIYAT') or '1.99')
+# Fiyat: uygulama ücretsiz indirilir (Emre'nin kuralı: doğrudan paralı ürün yok; ilk bölüm bedava, sonra uygulama içi Tam Sürüm 1.99 $)
+FIYAT=float(os.environ.get('FIYAT') or '0')
 noktalar=[]; yol=f'v1/apps/{AID}/appPricePoints?filter[territory]=USA&limit=200'
 while yol:
     pp=api('GET',yol)

@@ -9,8 +9,8 @@ on:
         description: "App Store sürüm numarası"
         default: "1.5.0"
       fiyat:
-        description: "ABD fiyatı ($)"
-        default: "1.99"
+        description: "ABD fiyatı ($); kural: 0, satış Tam Sürüm ile"
+        default: "0"
       gorsel_yenile:
         description: "Ekran görüntülerini yeniden yükle (1/0)"
         default: "0"
