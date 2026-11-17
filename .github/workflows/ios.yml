@@ -4,7 +4,7 @@ on:
     inputs:
       version_name:
         description: "Sürüm adı (ör. 1.0.0)"
-        default: "1.2.0"
+        default: "1.5.0"
 env:
   ASC_KEY_ID: DJSHKK6T3P
   ASC_ISSUER_ID: f4943ef8-df6f-42c8-a561-58554097ea35

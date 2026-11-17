@@ -59,7 +59,7 @@ export class Final extends Phaser.Scene {
   jenerik() {
     const d = D();
     const perde = this.add.rectangle(0, 0, W, H, 0x120d08, 1).setOrigin(0).setDepth(10).setAlpha(0).setScrollFactor(0);
-    this.tweens.add({ targets: perde, alpha: 0.88, duration: 900 });
+    this.tweens.add({ targets: perde, alpha: 0.66, duration: 900 });   // şafak manzarası (A7) perdenin ardından görünsün
     const satirlar = [
       ['KURT YOLU', 34, '#f6d37a', BASLIK],
       ['Temür ile Bozbörü', 18, '#f3e6c8', BASLIK],
@@ -78,7 +78,7 @@ export class Final extends Phaser.Scene {
     const kap = this.add.container(0, H + 20).setDepth(11);
     let y = 0;
     satirlar.forEach(([m, b, r = '#f3e6c8', f]) => {
-      if (m) kap.add(yazi(this, W / 2, y, m, b, r, { fontFamily: f || YAZI, fontStyle: f ? 'bold' : 'normal', align: 'center' }).setOrigin(0.5, 0));
+      if (m) kap.add(yazi(this, W / 2, y, m, b, r, { fontFamily: f || YAZI, fontStyle: f ? 'bold' : 'normal', align: 'center' }).setOrigin(0.5, 0).setShadow(0, 2, '#000000', 6, false, true));
       y += b + 14;
     });
     this.tweens.add({ targets: kap, y: 60, duration: 5000, ease: 'Sine.out', onComplete: () => {
