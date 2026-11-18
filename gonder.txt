@@ -1,0 +1,10 @@
+HATA PATCH v1/reviewSubmissions/19def475-de7a-4c04-bac3-ea00916bcdf3 409 {
+  "errors" : [ {
+    "id" : "3aab2e59-7d4a-4235-b744-d66881cdb7de",
+    "status" : "409",
+    "code" : "STATE_ERROR.ENTITY_STATE_INVALID",
+    "title" : "Resource state is invalid.",
+    "detail" : "Resource is not in cancellable state"
+  } ]
+}
+taslaktan çıkarıldı: MTlkZWY0NzUtZGU3YS00YzA0LWJhYzMtZWEwMDkxNmJjZGYzfDZ8ODk1NDc5NTIw
