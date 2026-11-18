@@ -18,6 +18,10 @@ if os.environ.get('IPTAL')=='1':
         for x in (api('GET',f'v1/reviewSubmissions?filter[app]={A}&filter[platform]=IOS&filter[state]={st}') or {}).get('data',[]):
             r=api('PATCH',f"v1/reviewSubmissions/{x['id']}",{'data':{'type':'reviewSubmissions','id':x['id'],'attributes':{'canceled':True}}})
             if r: out.append('başvuru geri çekildi: '+str(r['data']['attributes'].get('state')))
+    # Gönderilmemiş taslaktaki öğeleri çıkar (sürüm yeniden düzenlenebilir olsun)
+    for x in (api('GET',f'v1/reviewSubmissions?filter[app]={A}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW') or {}).get('data',[]):
+        for it in (api('GET',f"v1/reviewSubmissions/{x['id']}/items") or {}).get('data',[]):
+            if api('DELETE',f"v1/reviewSubmissionItems/{it['id']}") is not None: out.append('taslaktan çıkarıldı: '+it['id'])
     bitir(); raise SystemExit(0)
 v=[x for x in api('GET',f'v1/apps/{A}/appStoreVersions?filter[platform]=IOS')['data'] if x['attributes']['versionString']==SURUM]
 if not v or v[0]['attributes']['appStoreState'] not in ('PREPARE_FOR_SUBMISSION','DEVELOPER_REJECTED','REJECTED','METADATA_REJECTED'):
