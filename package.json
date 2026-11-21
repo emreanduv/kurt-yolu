@@ -1,6 +1,6 @@
 {
   "name": "kurt-yolu",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Kurt Yolu — Temür ile Bozbörü. Bir Mr. Anduv! yapımıdır.",
   "scripts": {
     "dev": "vite --host",
