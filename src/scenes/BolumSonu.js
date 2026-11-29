@@ -136,7 +136,7 @@ export class BolumSonu extends Phaser.Scene {
       `Kurt Yolu'nda ${this.bolum}. bölümü (${b.ad}) bitirdim! ${d.yoldaslar.length} yoldaş, ${yol.toLowerCase()}. Temür ile Bozbörü'nün destanı:`), { boyut: 14 });
     imza(this, 640 + OFS - 18);
     // Olumlu an: ilk kez görülen bölüm sonunda rehber, 1. ve 3. bölümde nazik puan sorusu (yalnız telefonda)
-    if (window.BildirimOrtak) window.BildirimOrtak.basari();
+    if (window.BildirimOrtak) (window.BildirimOrtak.basari(), window.Titresim && Titresim.basari());
     this.time.delayedCall(700, () => { if (!ipucu(this, 'bolum') && (this.bolum === 1 || this.bolum === 3)) puanSor('bolum' + this.bolum, this); });
   }
 }
