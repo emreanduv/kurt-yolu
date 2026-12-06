@@ -1,4 +1,5 @@
-// Kodla üretilen sesler ve müzik (Web Audio). Dosya yok, her şey sentez.
+// Müzik ve çoğu ses kodla üretilir (Web Audio, kopuz ve kös). Vuruş, ıska, hasar ve düğme sesleri gerçek CC0 kayıtlar
+// (public/sesler, ornek-ses.js; kaynaklar sesler/LISANSLAR-SES.md); dosya yüklenmezse sentez yedek olarak çalar.
 const ANAHTAR = 'kurt-yolu-ses';
 let AC = null, ANA = null, MUZ = null, GURULTU = null;
 let acik = true;
@@ -14,6 +15,7 @@ function ses() {
   GURULTU = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
   const d = GURULTU.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  if (window.OrnekSes) { window.OrnekSes.kur({ ac: () => AC, sfx: () => ANA, muzik: () => MUZ, kok: 'sesler/', takim: { kilic: ['kilic1', 'kilic2', 'kilic3'], savur: ['savur1', 'savur2', 'savur3'], vurus: ['vurus1', 'vurus2', 'vurus3', 'vurus4'], tik: ['tik1'], akce: ['akce1', 'akce2'] } }); window.OrnekSes.yenile(); }
   return AC;
 }
 
@@ -71,14 +73,15 @@ function kos(gecikme = 0, buyuk = false, hedef = null) {   // kös davulu
 // Bozkır pentatoniği (La minör pentatonik)
 const PENTA = [220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25];
 let sonTik = 0;
+const ornek = (ad, o) => !!(acik && ses() && AC.state === 'running' && window.OrnekSes && window.OrnekSes.cal(ad, o));
 
 export const SFX = {
   tik() { const n = performance.now(); if (n - sonTik < 55) return; sonTik = n; ton(640 + Math.random() * 120, 0.03, 'square', 0.012); },
-  tikla() { ton(520, 0.05, 'triangle', 0.05); ton(780, 0.05, 'triangle', 0.03, 0, 0.03); },
-  vurIsabet() { hisirti(0.12, 0.16, 2400, 0, 'highpass'); ton(180, 0.16, 'square', 0.06, 0.4); },
-  vurTam() { hisirti(0.08, 0.14, 3500, 0, 'highpass'); ton(880, 0.08, 'square', 0.05, 1.5); ton(220, 0.22, 'square', 0.07, 0.35, 0.04); },
-  iska() { hisirti(0.25, 0.06, 1200, 0, 'bandpass'); },
-  hasarAl() { ton(160, 0.22, 'sawtooth', 0.06, 0.5); hisirti(0.1, 0.08, 600); },
+  tikla() { if (ornek('tik', { ses: 0.4, perde: 0.03 })) return; ton(520, 0.05, 'triangle', 0.05); ton(780, 0.05, 'triangle', 0.03, 0, 0.03); },
+  vurIsabet() { if (ornek('kilic', { ses: 0.55 })) { ton(180, 0.16, 'square', 0.03, 0.4); return; } hisirti(0.12, 0.16, 2400, 0, 'highpass'); ton(180, 0.16, 'square', 0.06, 0.4); },
+  vurTam() { if (ornek('kilic', { ses: 0.7, hiz: 0.9 })) { ornek('vurus', { ses: 0.5 }); ton(880, 0.08, 'square', 0.03, 1.5); return; } hisirti(0.08, 0.14, 3500, 0, 'highpass'); ton(880, 0.08, 'square', 0.05, 1.5); ton(220, 0.22, 'square', 0.07, 0.35, 0.04); },
+  iska() { if (ornek('savur', { ses: 0.6 })) return; hisirti(0.25, 0.06, 1200, 0, 'bandpass'); },
+  hasarAl() { ornek('vurus', { ses: 0.6, hiz: 0.85 }); ton(160, 0.22, 'sawtooth', 0.06, 0.5); hisirti(0.1, 0.08, 600); },
   konus() { [0, 2, 4].forEach((n, i) => kopuz(PENTA[n + 3], i * 0.09, 0.04)); },
   bagisFail() { ton(300, 0.18, 'triangle', 0.04, 0.8); },
   iyiles() { [3, 4, 5, 7].forEach((n, i) => ton(PENTA[n] * 2, 0.16, 'sine', 0.045, 0, i * 0.07)); },

@@ -136,7 +136,7 @@ export function nasilOynanir(geri) {
     <p class="soluk">Altın çerçeveliler henüz karşılaşmadığın ipuçları.</p>
     ${liste}
     <div class="kr-dz"><button class="kr-btn" data-a="bastan">↺ Rehberi baştan göster</button><button class="kr-btn sade" data-a="geri">Kapat</button></div>
-    <p class="soluk"><b>Lisanslar ve kaynaklar:</b> çizimler, müzik ve hikâye Mr. Anduv!; Phaser (MIT Lisansı, Photon Storm); Capacitor (MIT Lisansı, Ionic).</p>
+    <p class="soluk"><b>Lisanslar ve kaynaklar:</b> çizimler, müzik ve hikâye Mr. Anduv!; vuruş ve düğme sesleri OpenGameArt CC0 (artisticdude, rubberduck); Phaser (MIT Lisansı, Photon Storm); Capacitor (MIT Lisansı, Ionic).</p>
     <p class="imza">Bir Mr. Anduv! yapımıdır.</p>`);
   bagla(p, '[data-a="bastan"]', () => { bastan(); tost('Rehber açıldı: ipuçları yeniden gösterilecek.'); p.remove(); nasilOynanir(geri); });
   bagla(p, '[data-a="geri"]', () => { p.remove(); geri && geri(); });
