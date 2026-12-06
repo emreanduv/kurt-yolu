@@ -213,7 +213,7 @@ export class Savas extends Phaser.Scene {
     // Hasar alan düşman öfkelenir
     if (ofkelendir) this.ofke = Math.min(100, this.ofke + 5);
     SFX.vurIsabet();
-    this.cameras.main.shake(140, 0.01);
+    window.His.kamera(this, 140, 0.01);
     this.dusman.setTintFill(0xffffff);
     this.time.delayedCall(90, () => this.dusman.clearTint());
     const t = yazi(this, W / 2, 120, '-' + hasar, 28, '#ff6a4a', { fontStyle: 'bold', stroke: '#000', strokeThickness: 4 }).setOrigin(0.5);
@@ -424,7 +424,7 @@ export class Savas extends Phaser.Scene {
     else desenler = [tum[Math.floor(Math.random() * tum.length)]];
     if (this.y.boss && !this.asamaUyari && faz2) {
       this.asamaUyari = true;
-      this.cameras.main.shake(300, 0.015);
+      window.His.kamera(this, 300, 0.015);
       this.mesajYazi.setText(`${this.y.ad} öfkeden kudurdu! Saldırıları hızlandı!`);
     }
     const carpan = (faz2 ? 0.75 : 1) * (sakin ? 2 : 1);
@@ -562,7 +562,7 @@ export class Savas extends Phaser.Scene {
     const d = D();
     d.can = Math.max(0, d.can - Math.max(1, this.y.hasar - zirhAzalt()));   // zırh hasarı azaltır (en az 1)
     this.gok = Math.min(100, this.gok + Math.round(8 * this.gokCarpan()));
-    this.cameras.main.shake(120, 0.012);
+    window.His.kamera(this, 120, 0.012);
     if (d.can <= 0 && this.olumsuz) {
       this.olumsuz = false;
       d.can = Math.ceil(d.maxCan / 2);

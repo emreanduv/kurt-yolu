@@ -171,7 +171,7 @@ export class Sinav extends Savas {
     this.guncelle();
     const z = this.zorluk(this.dalga);
     this.mesajYazi.setText(z.bekci ? `${BOLGELER[this.bolge()].ad} bekçisi geliyor!` : `${this.dalga}. dalga`);
-    if (z.bekci) { muzik('boss'); this.cameras.main.shake(250, 0.01); }
+    if (z.bekci) { muzik('boss'); window.His.kamera(this, 250, 0.01); }
     this.time.delayedCall(z.bekci ? 1100 : 700, () => this.dalgaBasla(z));
   }
 
@@ -216,7 +216,7 @@ export class Sinav extends Savas {
     this.dokunulmaz = 900;
     SFX.hasarAl();
     this.can--;
-    this.cameras.main.shake(120, 0.012);
+    window.His.kamera(this, 120, 0.012);
     this.guncelle();
     if (this.can <= 0) this.dalgaBitti(false);
   }
