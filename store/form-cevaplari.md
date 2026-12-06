@@ -10,7 +10,7 @@
   - Korku: Hafif (karanlık gölge yaratıklar, korkutucu değil)
   - Cinsellik, çıplaklık, küfür, uyuşturucu/alkol/tütün, kumar: Hayır (kımız oyunda can yenileyen geleneksel bir içecek olarak geçer; sarhoşluk yok)
   - Kullanıcı etkileşimi, sohbet, içerik paylaşımı, konum paylaşımı: Hayır
-  - Dijital satın alma: Hayır
+  - Dijital satın alma: Evet (Tam Sürüm, tek seferlik)
   - Beklenen sonuç: PEGI 7 / ESRB Everyone 10+ civarı
 - **Hedef kitle:** 13 yaş ve üzeri (13–15, 16–17, 18+). Çocuklara yönelik değil.
 - **Veri güvenliği:** Uygulama kullanıcı verisi toplamıyor ya da paylaşmıyor → "Hayır" seçilir, form biter.
@@ -35,8 +35,8 @@
 - **App Privacy:** Data Not Collected
 - **Şifreleme (Export Compliance):** Hayır. Projeye zaten işlendi (`ITSAppUsesNonExemptEncryption = NO`).
 - **İçerik hakları:** Üçüncü taraf içerik yok. Karakterler ve görseller oyun içinde kodla çiziliyor. Kullanılan açık kaynak: Phaser (MIT).
-- **Fiyat:** Ücretsiz · **Erişilebilirlik:** Tüm ülkeler
+- **Fiyat:** Mağaza formunda "Ücretsiz" (indirme ücretsiz); oyun içinde Tam Sürüm 1,99 $ · **Erişilebilirlik:** Tüm ülkeler
 - **Destek URL'si:** gizlilik politikası linki · **Pazarlama URL'si:** boş bırakılabilir
 - **TestFlight test kullanıcıları:** emreanduv@hotmail.com, zeynepbayramcavus@icloud.com, mbayramcavus@icloud.com, mebayramcavus@icloud.com
-- **İnceleme notu (Review Notes):** "Kurt Yolu is a fully offline story RPG inspired by Turkic mythology. Tap to walk, tap characters to talk. In battles choose Strike, Spare, Talk or Items, and drag the wolf icon to dodge attacks. No login, no ads, no in-app purchases, no data collection."
+- **İnceleme notu (Review Notes):** "Kurt Yolu is a fully offline story RPG inspired by Turkic mythology. Tap to walk, tap characters to talk. In battles choose Strike, Spare, Talk or Items, and drag the wolf icon to dodge attacks. No login, no ads, no data collection. The game is a free download; the first part is open, and a one-time in-app purchase (Full Version, $1.99, non-consumable) unlocks the rest and can be restored from Settings ("Restore purchase")."
 - **Telif:** © 2026 Emre Anduv

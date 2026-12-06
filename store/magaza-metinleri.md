@@ -5,7 +5,7 @@
 - Paket / Bundle ID: `com.anduv.kurtyolu`
 - Geliştirici adı (mağazada görünen): **Mr. Anduv!**
 - Kategori: Oyun → Rol Yapma (ikincil: Macera)
-- Fiyat: Ücretsiz, reklamsız, uygulama içi satın alma yok
+- Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm); reklamsız.
 - Yaş sınıflandırması: Çizgi film tarzı çizim, kansız fantastik dövüş, düşmanı bağışlama seçeneği. Beklenen: Google Play PEGI 7, Apple 9+
 - Veri toplama: Yok (ilerleme yalnızca cihazda saklanır)
 - Dil: Türkçe
