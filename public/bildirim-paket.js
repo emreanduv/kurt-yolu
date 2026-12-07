@@ -26,3 +26,4 @@ BildirimOrtak.kur({
   silDugmesi: '[data-a="sil"]',
   renk: { zemin: '#1a1814', yazi: '#efe6d2', vurgu: '#c8963e' }
 });
+if (window.Vitrin) /* Vitrin (P06): Diğer oyunlarımız */ Vitrin.kur({ urun: 'kurtyolu', dil: () => (window.DIL && DIL.kod) || 'tr', ayarSatiri: '[data-a="paylas"]', renk: { zemin: '#1a1814', yazi: '#efe6d2', vurgu: '#c8963e' } });
