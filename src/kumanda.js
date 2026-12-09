@@ -80,6 +80,11 @@ function ustSahne() {
   const g = oyun(); if (!g) return null;
   return g.scene.getScenes(true)[0] || null;
 }
+/* Arka plana geçince (bildirim, arama, kilit) oyun kendiliğinden molaya girer (G128) */
+if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => {
+  if (!document.hidden || perdeAcik()) return;
+  const s = ustSahne(); if (s) try { molaAc(s); } catch { /* sahne değişiyor */ }
+});
 const haritaMi = (s) => !!(s.temur && Array.isArray(s.kisiler));
 const kalpli = (s) => !!(s.kalp && s.hedefKalp && s.alan);
 function gorunur(o) {
