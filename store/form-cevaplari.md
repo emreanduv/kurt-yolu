@@ -15,7 +15,7 @@
 - **Hedef kitle:** 13 yaş ve üzeri (13–15, 16–17, 18+). Çocuklara yönelik değil.
 - **Veri güvenliği:** Uygulama kullanıcı verisi toplamıyor ya da paylaşmıyor → "Hayır" seçilir, form biter.
 - **Haber / sağlık / finans / devlet uygulaması:** Hayır
-- **Gizlilik politikası URL'si:** https://claude.ai/artifact/Rza8Q7bj4unLh8L4KhZ4EM (herkese açık olmalı)
+- **Gizlilik politikası URL'si:** https://emreanduv.github.io/kurt-yolu/gizlilik.html (herkese açık olmalı)
 - **Mağaza kaydı:** `magaza-metinleri.md` · ikon `play-icon-512.png` · öne çıkan görsel `../assets/feature-graphic.png` · ekran görüntüleri `screenshots/`
 - **Kategori:** Oyun → Rol Yapma · Etiketler: Macera, Rol Yapma, Piksel
 - **İletişim e-postası:** emreanduvart@gmail.com

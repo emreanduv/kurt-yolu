@@ -4,7 +4,7 @@ on:
     inputs:
       gizlilik_url:
         description: "Gizlilik politikası URL'si"
-        default: "https://claude.ai/artifact/Rza8Q7bj4unLh8L4KhZ4EM"
+        default: "https://emreanduv.github.io/kurt-yolu/gizlilik.html"
       surum:
         description: "App Store sürüm numarası"
         default: "1.5.0"

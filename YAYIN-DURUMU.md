@@ -6,7 +6,7 @@
 - İkon, açılış ekranı, Play öne çıkan görsel: `assets/` (yeniden üretmek: `npm run gorseller && npm run ikonlar`)
 - Ekran görüntüleri: `store/screenshots/` (Android), `store/screenshots-ios/` (iPhone 6.9", iPad 13")
 - Mağaza metinleri: `store/magaza-metinleri.md` · Form cevapları: `store/form-cevaplari.md`
-- Gizlilik politikası: `store/gizlilik-politikasi.html` → yayında: https://claude.ai/artifact/Rza8Q7bj4unLh8L4KhZ4EM (Paylaş menüsünden herkese açık yapılmalı)
+- Gizlilik politikası: `store/gizlilik-politikasi.html` → yayında: https://emreanduv.github.io/kurt-yolu/gizlilik.html (vitrin, 10 Aralık 2026)
 - GitHub derleme akışları: `.github/workflows/android.yml`, `ios.yml` (Malazgirt ile aynı Apple anahtarı)
 
 ## Yükleme (imza) anahtarı — KAYBETME
