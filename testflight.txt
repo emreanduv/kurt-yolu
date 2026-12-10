@@ -1,0 +1,13 @@
+build 26 VALID
+dış gruba eklendi
+HATA POST v1/betaGroups/220cc350-92e5-4562-a870-bbb7c16c5ad2/relationships/builds 422 {
+  "errors" : [ {
+    "id" : "06043270-c8f0-4a9d-aec0-2a8638c58212",
+    "status" : "422",
+    "code" : "ENTITY_UNPROCESSABLE",
+    "title" : "Builds cannot be assigned to this internal group.",
+    "detail" : "Cannot add internal group to a build."
+  } ]
+}
+beta incelemesine gönderildi
+durum {'betaReviewState': 'WAITING_FOR_REVIEW', 'submittedDate': '2026-12-10T08:24:00-08:00'}
