@@ -21,7 +21,7 @@ function ses() {
 
 // iOS ve tarayıcılar sesi ilk dokunuşta açar
 function kilidiAc() {
-  const a = ses();
+  const a = ses(); voxYukle();
   if (a && a.state !== 'running') a.resume();
 }
 ['pointerdown', 'touchend', 'keydown'].forEach((e) => window.addEventListener(e, kilidiAc, { passive: true }));
@@ -29,6 +29,29 @@ document.addEventListener('visibilitychange', () => {
   if (!AC) return;
   if (document.hidden) AC.suspend(); else if (acik) AC.resume();
 });
+
+/* ---- Konuşmalar (G127): Temür'ün kısa replikleri, geliştiricinin kendi ses klonuyla (ElevenLabs, TR + EN; kayıt araclar/replik/README.md).
+   İki replik arası en az 6 sn, aynı replik en az 90 sn arayla; çalarken müzik kısılır. Dosya yoksa sessiz geçer. Ayarlar → Konuşmalar. */
+const VOX_AD = ['basla', 'hucum', 'zafer', 'yoldas', 'ofke', 'bolum', 'ganimet', 'iyiles'];
+const VOX_ANAHTAR = 'kurt-yolu-konusma';
+let voxAcik = true, voxSon = -99, voxYuklendi = '';
+const voxSonAd = {};
+try { voxAcik = localStorage.getItem(VOX_ANAHTAR) !== '0'; } catch (e) { /* varsayılan açık */ }
+const voxDil = () => (window.DIL && window.DIL.kod === 'en' ? 'en' : 'tr');
+function voxYukle() {
+  const d = voxDil(); if (!window.OrnekSes || !AC || voxYuklendi === d) return; voxYuklendi = d;
+  window.OrnekSes.kur({ onYukle: VOX_AD.map((a) => 'vox-' + d + '-' + a) });
+}
+export const konusmaAcik = () => voxAcik;
+export function konusmaDegistir() { voxAcik = !voxAcik; try { localStorage.setItem(VOX_ANAHTAR, voxAcik ? '1' : '0'); } catch (e) { /* yoksay */ } return voxAcik; }
+export function vox(ad) {
+  if (!acik || !voxAcik || !ses() || AC.state !== 'running' || !window.OrnekSes) return;
+  voxYukle();
+  const t = AC.currentTime; if (t - voxSon < 6 || t - (voxSonAd[ad] ?? -999) < 90) return;
+  if (!window.OrnekSes.cal('vox-' + voxDil() + '-' + ad, { ses: 1.0, perde: 0 })) return;
+  voxSon = t; voxSonAd[ad] = t;
+  try { const g = MUZ.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0.18, t + 0.15); g.setTargetAtTime(0.55, t + 2.8, 0.4); } catch (e) { /* yoksay */ }
+}
 
 export const sesAcik = () => acik;
 export function sesDegistir() {
@@ -84,18 +107,18 @@ export const SFX = {
   hasarAl() { ornek('vurus', { ses: 0.6, hiz: 0.85 }); ton(160, 0.22, 'sawtooth', 0.06, 0.5); hisirti(0.1, 0.08, 600); },
   konus() { [0, 2, 4].forEach((n, i) => kopuz(PENTA[n + 3], i * 0.09, 0.04)); },
   bagisFail() { ton(300, 0.18, 'triangle', 0.04, 0.8); },
-  iyiles() { [3, 4, 5, 7].forEach((n, i) => ton(PENTA[n] * 2, 0.16, 'sine', 0.045, 0, i * 0.07)); },
-  yoldas() { [4, 5, 7, 8].forEach((n, i) => kopuz(PENTA[n], i * 0.08, 0.05)); },
-  gokOfkesi() { kurt(); hisirti(0.9, 0.12, 1800, 0.1, 'bandpass'); [0, 2, 4, 5, 7].forEach((n, i) => ton(PENTA[n] * 2, 0.25, 'square', 0.04, 0, 0.3 + i * 0.07)); },
+  iyiles() { setTimeout(() => vox('iyiles'), 500); [3, 4, 5, 7].forEach((n, i) => ton(PENTA[n] * 2, 0.16, 'sine', 0.045, 0, i * 0.07)); },
+  yoldas() { setTimeout(() => vox('yoldas'), 600); [4, 5, 7, 8].forEach((n, i) => kopuz(PENTA[n], i * 0.08, 0.05)); },
+  gokOfkesi() { vox('ofke'); kurt(); hisirti(0.9, 0.12, 1800, 0.1, 'bandpass'); [0, 2, 4, 5, 7].forEach((n, i) => ton(PENTA[n] * 2, 0.25, 'square', 0.04, 0, 0.3 + i * 0.07)); },
   dusmanSaldiri() { kos(0, true); kos(0.18); },
-  zaferTore() { [4, 5, 7, 8, 7].forEach((n, i) => kopuz(PENTA[n], i * 0.14, 0.06)); ton(PENTA[5], 0.9, 'sine', 0.04, 0, 0.7); },
-  zaferKilic() { kos(0, true); [0, 2, 4, 5].forEach((n, i) => ton(PENTA[n] * 2, 0.16, 'square', 0.04, 0, 0.1 + i * 0.12)); kos(0.6, true); },
+  zaferTore() { setTimeout(() => vox('zafer'), 900); [4, 5, 7, 8, 7].forEach((n, i) => kopuz(PENTA[n], i * 0.14, 0.06)); ton(PENTA[5], 0.9, 'sine', 0.04, 0, 0.7); },
+  zaferKilic() { setTimeout(() => vox('zafer'), 900); kos(0, true); [0, 2, 4, 5].forEach((n, i) => ton(PENTA[n] * 2, 0.16, 'square', 0.04, 0, 0.1 + i * 0.12)); kos(0.6, true); },
   yenilgi() { [5, 4, 2, 1, 0].forEach((n, i) => ton(PENTA[n], 0.28, 'triangle', 0.05, 0, i * 0.2)); },
-  esya() { ton(988, 0.08, 'square', 0.035); ton(1318, 0.16, 'square', 0.035, 0, 0.07); },
+  esya() { setTimeout(() => vox('ganimet'), 400); ton(988, 0.08, 'square', 0.035); ton(1318, 0.16, 'square', 0.035, 0, 0.07); },
   gorevBitti() { [0, 2, 4, 5, 7].forEach((n, i) => kopuz(PENTA[n] * 2, i * 0.09, 0.05)); },
-  savasBasla() { hisirti(0.35, 0.1, 2000, 0, 'bandpass'); kos(0.05, true); kos(0.25, true); },
+  savasBasla() { setTimeout(() => vox('hucum'), 700); hisirti(0.35, 0.1, 2000, 0, 'bandpass'); kos(0.05, true); kos(0.25, true); },
   atla() { ton(300, 0.3, 'sine', 0.05, 2.2); },
-  bolumSonu() { kos(0, true); kos(0.3); kos(0.45); [0, 2, 3, 4, 5, 7, 5, 8].forEach((n, i) => kopuz(PENTA[n], 0.2 + i * 0.16, 0.06)); kos(1.6, true); },
+  bolumSonu() { setTimeout(() => vox('bolum'), 1600); kos(0, true); kos(0.3); kos(0.45); [0, 2, 3, 4, 5, 7, 5, 8].forEach((n, i) => kopuz(PENTA[n], 0.2 + i * 0.16, 0.06)); kos(1.6, true); },
   kurt() { kurt(); },
   kopuzEzgi() { [0, 2, 3, 4, 3, 2, 4, 5].forEach((n, i) => kopuz(PENTA[n] * 2, i * 0.13, 0.06)); kopuz(PENTA[0], 0, 0.05); kopuz(PENTA[0], 0.52, 0.05); },
 };
