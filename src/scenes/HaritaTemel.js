@@ -3,7 +3,7 @@ import { dukkanAc } from '../dukkan.js';
 import { W, H, RENK, yazi, buton } from '../theme.js';
 import { D, kaydet } from '../state.js';
 import { Diyalog } from '../dialog.js';
-import { SFX, muzik, sesAcik, sesDegistir } from '../ses.js';
+import { SFX, muzik, sesAcik, sesDegistir, vox } from '../ses.js';
 import { korkutEkle } from '../korkutHarita.js';
 import { ipucu, mola } from '../rehber.js';
 
@@ -43,6 +43,7 @@ export class HaritaTemel extends Phaser.Scene {
     this.diyalog = new Diyalog(this);
     this.arayuz();
     muzik(TEMA[this.scene.key] || 'harita');
+    this.time.delayedCall(1400, () => vox('basla'));
 
     this.rehberBekle();
     this.input.on('pointerdown', (p) => this.dokun(p));

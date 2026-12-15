@@ -7,7 +7,7 @@ import { Capacitor } from '@capacitor/core';
 import { Share } from '@capacitor/share';
 import { InAppReview } from '@capacitor-community/in-app-review';
 import { D } from './state.js';
-import { sesAcik, sesDegistir } from './ses.js';
+import { sesAcik, sesDegistir, konusmaAcik, konusmaDegistir } from './ses.js';
 import pkg from '../package.json';
 import { klasikAcik, klasikDegistir } from './kumanda.js';
 import { tamAlinabilir, tamMi, fiyat, satinAl, geriYukle } from './tamsurum.js';
@@ -87,8 +87,36 @@ function stilEkle() {
   .kr-etk{font-size:12px;color:#c9b98f;text-transform:uppercase;letter-spacing:1px;margin:6px 0 -2px}
   .kr-sat{border:1px solid #3b2614;border-radius:8px;padding:8px 10px;margin:0 0 8px}
   .kr-sat.yeni{border:2px solid #e0a83a;background:#24170c}
-  .kr-sat p{margin:0;font-size:14px}`;
+  .kr-sat p{margin:0;font-size:14px}
+  html.kr-acik .kr-perde{background:rgba(60,45,25,.45)}
+  html.kr-acik .kr-kutu{background:#f4ead2;color:#2a1c0e;border-color:#b07a22;box-shadow:0 6px 24px rgba(60,40,10,.35)}
+  html.kr-acik .kr-kutu h2,html.kr-acik .kr-kutu h3{color:#7a4d12}
+  html.kr-acik .kr-kutu .soluk,html.kr-acik .kr-etk{color:#6b5a3a}
+  html.kr-acik .kr-kutu .imza{color:#9a6418}
+  html.kr-acik .kr-btn{background:#ead9b2;color:#4a2e10;border-color:#b07a22}
+  html.kr-acik .kr-btn:active{background:#dcc592}
+  html.kr-acik .kr-btn.sade{border-color:#c4a56a;color:#2a1c0e}
+  html.kr-acik .kr-btn.altin{background:#e0a83a;color:#24170c}
+  html.kr-acik .kr-btn.tehlike{border-color:#b83a2b;color:#8a2216}
+  html.kr-acik .kr-sat{border-color:#d8c497}html.kr-acik .kr-sat.yeni{background:#efe0bb}`;
   document.head.appendChild(s);
+}
+/* ---- Tema (G125): Sistem / Aydınlık / Koyu. Menü ve paneller temaya uyar; oyun sahnesi kendi renginde kalır. Varsayılan Koyu (oyunun bilinen görünüşü). */
+const TEMA_ANAHTAR = 'kurt-yolu-tema';
+const TEMA_AD = { sistem: '🌓 Tema: Sistem', aydinlik: '🌓 Tema: Aydınlık', koyu: '🌓 Tema: Koyu' };
+let tema = 'koyu';
+try { tema = localStorage.getItem(TEMA_ANAHTAR) || 'koyu'; } catch (e) { /* varsayılan */ }
+const temaMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+function temaUygula() {
+  const acik = tema === 'aydinlik' || (tema === 'sistem' && !!(temaMq && temaMq.matches));
+  document.documentElement.classList.toggle('kr-acik', acik);
+}
+if (temaMq && temaMq.addEventListener) temaMq.addEventListener('change', temaUygula);
+temaUygula();
+function temaSirada() {
+  const sira = ['sistem', 'aydinlik', 'koyu']; tema = sira[(sira.indexOf(tema) + 1) % 3];
+  try { localStorage.setItem(TEMA_ANAHTAR, tema); } catch (e) { /* yoksay */ }
+  temaUygula(); return TEMA_AD[tema];
 }
 function perde(html, { ust = false } = {}) {
   stilEkle();
@@ -136,7 +164,7 @@ export function nasilOynanir(geri) {
     <p class="soluk">Altın çerçeveliler henüz karşılaşmadığın ipuçları.</p>
     ${liste}
     <div class="kr-dz"><button class="kr-btn" data-a="bastan">↺ Rehberi baştan göster</button><button class="kr-btn sade" data-a="geri">Kapat</button></div>
-    <p class="soluk"><b>Lisanslar ve kaynaklar:</b> çizimler, müzik ve hikâye Mr. Anduv!; vuruş ve düğme sesleri OpenGameArt CC0 (artisticdude, rubberduck); Phaser (MIT Lisansı, Photon Storm); Capacitor (MIT Lisansı, Ionic).</p>
+    <p class="soluk"><b>Lisanslar ve kaynaklar:</b> çizimler, müzik ve hikâye Mr. Anduv!; vuruş ve düğme sesleri OpenGameArt CC0 (artisticdude, rubberduck); konuşmalar geliştiricinin kendi sesinden yapay zekâ seslendirmesi (ElevenLabs); Phaser (MIT Lisansı, Photon Storm); Capacitor (MIT Lisansı, Ionic).</p>
     <p class="imza">Bir Mr. Anduv! yapımıdır.</p>`);
   bagla(p, '[data-a="bastan"]', () => { bastan(); tost('Rehber açıldı: ipuçları yeniden gösterilecek.'); p.remove(); nasilOynanir(geri); });
   bagla(p, '[data-a="geri"]', () => { p.remove(); geri && geri(); });
@@ -147,6 +175,8 @@ export function ayarlar(geri) {
   const p = perde(`<h2>⚙ Ayarlar</h2>
     <div class="kr-dz">
       <button class="kr-btn" data-a="ses">${sesAcik() ? '♪ Ses: Açık' : '✕ Ses: Kapalı'}</button>
+      <button class="kr-btn" data-a="tema">${TEMA_AD[tema]}</button>
+      <button class="kr-btn" data-a="konusma">${konusmaAcik() ? '🗣 Konuşmalar: Açık' : '🗣 Konuşmalar: Kapalı'}</button>
       <button class="kr-btn" data-a="kumanda">${klasikAcik() ? '🎮 Klasik kumanda: Açık' : '🎮 Klasik kumanda: Kapalı'}</button>
       <button class="kr-btn" data-a="dil">🌐 Dil · Language: ${window.DIL ? window.DIL.ad() : 'Türkçe'}</button>
       <button class="kr-btn" data-a="nasil">❓ Nasıl Oynanır</button>
@@ -162,6 +192,8 @@ export function ayarlar(geri) {
     <p class="soluk" style="margin-top:10px">Kurt Yolu ${esc(SURUM)} · ${esc(platform())} · Reklam yok, veri toplanmaz.</p>
     <p class="imza">Bir Mr. Anduv! yapımıdır.</p>`);
   bagla(p, '[data-a="ses"]', (b) => { b.textContent = sesDegistir() ? '♪ Ses: Açık' : '✕ Ses: Kapalı'; });
+  bagla(p, '[data-a="tema"]', (b) => { b.textContent = temaSirada(); });
+  bagla(p, '[data-a="konusma"]', (b) => { b.textContent = konusmaDegistir() ? '🗣 Konuşmalar: Açık' : '🗣 Konuşmalar: Kapalı'; });
   bagla(p, '[data-a="dil"]', () => { if (window.DIL) window.DIL.degistir(); });
   bagla(p, '[data-a="kumanda"]', (b) => { b.textContent = klasikDegistir() ? '🎮 Klasik kumanda: Açık' : '🎮 Klasik kumanda: Kapalı'; });
   bagla(p, '[data-a="nasil"]', () => { p.remove(); nasilOynanir(() => ayarlar(geri)); });
