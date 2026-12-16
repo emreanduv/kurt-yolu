@@ -1,5 +1,13 @@
 # Kurt Yolu — Temür ile Bozbörü
 
+<!-- mr-anduv:bas -->
+> **Bir yiğit ile kurdunun destanı; vur, bağışla, töreyle konuş. iOS ve Android.**
+>
+> [App Store](https://apps.apple.com/tr/app/id6824180601) · [Gizlilik](https://emreanduv.github.io/kurt-yolu/gizlilik.html) · [Bütün oyunlarımız](https://emreanduv.github.io/)
+>
+> Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm), reklamsız. *Bir Mr. Anduv! yapımıdır.*
+<!-- mr-anduv:son -->
+
 Bir Mr. Anduv! yapımıdır.
 
 Altınorda diyarından genç Temür ve kurt yoldaşı Bozbörü'nün, kaçırılan ağabeyi Ural'ı kurtarmak için
