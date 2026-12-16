@@ -166,7 +166,8 @@ function notaF(kok, n) {
 }
 
 function zamanla() {
-  if (!calan || !AC || AC.state !== 'running') return;
+  // Kendi müziğinle oyna (G140): Spotify/YouTube çalıyorsa ya da Ayarlar'da "Her zaman" seçiliyse oyun müziği susar, efektler sürer
+  if (!calan || !AC || AC.state !== 'running' || window.SesKurtarici?.disMuzik?.()) return;
   const t = TEMALAR[calan];
   const sekiz = 60 / t.bpm / 2;
   if (sonraki < AC.currentTime - 0.1) sonraki = AC.currentTime + 0.05;

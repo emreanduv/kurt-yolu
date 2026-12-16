@@ -38,9 +38,12 @@ export const IPUCU = {
   bolum: ['🔥 Bölüm sonu', 'Her bölümün sonunda canın ve gücün artar, kımızın tazelenir. Töre ya da kılıç: seçtiğin yol sonu değiştirir.'],
   sinav: ['🐺 Bozkır Sınavı', 'Finalden sonra açılan meydan okuma: 1923 dalga. Her dalgada Bozbörü\'yü sürükleyip saldırılardan kaç; üç canın var. Her 25 dalga bir menzildir: kayıt alınır, canın tazelenir, düşersen oradan devam edersin. Her 100 dalgada Dede Korkut bir söz söyler ve destanına bir kımız eklenir. 1923. dalgayı geçen Bozbörü Ak Börü olur.'],
   kumanda: ['🎮 Klasik kumanda', 'Ayarlar\'dan Klasik kumanda\'yı açarsan ekranın altında yön haçı, A, B ve MENÜ tuşları çıkar. Haritada yön haçıyla yürü, A ile yanındaki kişiyle konuş; diyalogda A ile ilerle; dövüşte yön haçıyla seç, A ile onayla, B ile geri dön; VUR çubuğunda A ile vur; kaçışta kalbi yön haçıyla sür. Telefona ya da bilgisayara bağlı gerçek bir oyun kumandası (Xbox, PlayStation, MFi) ya da klavye (oklar, Z = A, X = B, Esc = MENÜ) de aynı şekilde çalışır.'],
+  muzik: ['🎧 Kendi müziğin', 'Spotify, YouTube ya da başka bir uygulamada müzik açıkken oyuna geç: müziğin durmaz. Oyunun müziği susar, kılıç ve yaratık sesleri müziğinle birlikte çalar. Ayarlar → Kendi müziğim → Her zaman ile oyun müziğini hep kapalı tutarsın.'],
   binek: ['🏇 Bozbörü\'nün sırtında', 'Bozbörü büyüdü, artık sırtındasın: daha hızlı gidersin. Haritadaki işaretli yerlerden Bozbörü seni karşıya atlatır.'],
 };
-const SIRA = ['harita', 'savas', 'kac', 'gok', 'yoldas', 'bolum', 'binek', 'sinav', 'kumanda'];
+const SIRA = ['harita', 'savas', 'kac', 'gok', 'yoldas', 'bolum', 'binek', 'sinav', 'kumanda', 'muzik'];
+// Kendi müziğim (G140): Otomatik = Spotify/YouTube çalıyorsa oyun müziği susar; Her zaman = oyun müziği hiç çalmaz
+const disMz = () => (window.SesKurtarici?.disMuzikAyar?.() === 'acik' ? '🎧 Kendi müziğim: Her zaman' : '🎧 Kendi müziğim: Otomatik');
 
 export function durum() {
   let d = oku(ANAHTAR, null);
@@ -177,6 +180,7 @@ export function ayarlar(geri) {
       <button class="kr-btn" data-a="ses">${sesAcik() ? '♪ Ses: Açık' : '✕ Ses: Kapalı'}</button>
       <button class="kr-btn" data-a="tema">${TEMA_AD[tema]}</button>
       <button class="kr-btn" data-a="konusma">${konusmaAcik() ? '🗣 Konuşmalar: Açık' : '🗣 Konuşmalar: Kapalı'}</button>
+      <button class="kr-btn" data-a="dismz">${disMz()}</button>
       <button class="kr-btn" data-a="kumanda">${klasikAcik() ? '🎮 Klasik kumanda: Açık' : '🎮 Klasik kumanda: Kapalı'}</button>
       <button class="kr-btn" data-a="dil">🌐 Dil · Language: ${window.DIL ? window.DIL.ad() : 'Türkçe'}</button>
       <button class="kr-btn" data-a="nasil">❓ Nasıl Oynanır</button>
@@ -193,6 +197,7 @@ export function ayarlar(geri) {
     <p class="imza">Bir Mr. Anduv! yapımıdır.</p>`);
   bagla(p, '[data-a="ses"]', (b) => { b.textContent = sesDegistir() ? '♪ Ses: Açık' : '✕ Ses: Kapalı'; });
   bagla(p, '[data-a="tema"]', (b) => { b.textContent = temaSirada(); });
+  bagla(p, '[data-a="dismz"]', (b) => { const k = window.SesKurtarici; if (k?.disMuzikAyar) k.disMuzikAyar(k.disMuzikAyar() === 'acik' ? 'oto' : 'acik'); b.textContent = disMz(); });
   bagla(p, '[data-a="konusma"]', (b) => { b.textContent = konusmaDegistir() ? '🗣 Konuşmalar: Açık' : '🗣 Konuşmalar: Kapalı'; });
   bagla(p, '[data-a="dil"]', () => { if (window.DIL) window.DIL.degistir(); });
   bagla(p, '[data-a="kumanda"]', (b) => { b.textContent = klasikDegistir() ? '🎮 Klasik kumanda: Açık' : '🎮 Klasik kumanda: Kapalı'; });
