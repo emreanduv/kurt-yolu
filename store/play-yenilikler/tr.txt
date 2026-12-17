@@ -1,0 +1,3 @@
+- Temür artık konuşuyor: yolculuğun önemli anlarında kısa sözler (Türkçe ve İngilizce).
+- Ayarlar'da Tema: Sistem, Aydınlık ya da Koyu.
+- Kendi müziğinle oyna: telefonda başka bir uygulamadan müzik dinlerken oyun onu durdurmaz; oyunun müziği susar, efektler karışarak çalar. Ayarlar > Kendi müziğim: Otomatik ya da Her zaman.

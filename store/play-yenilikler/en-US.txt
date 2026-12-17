@@ -1,0 +1,3 @@
+- Temür now speaks: short lines at key moments of the journey (Turkish and English).
+- Theme in Settings: System, Light or Dark.
+- Play with your own music: when music is playing from another app, the game no longer stops it; the game's music goes quiet and sound effects mix in. Settings > My own music: Automatic or Always.
