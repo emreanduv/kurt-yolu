@@ -1,3 +1,1 @@
-- Temür now speaks: short lines at key moments of the journey (Turkish and English).
-- Theme in Settings: System, Light or Dark.
-- Play with your own music: when music is playing from another app, the game no longer stops it; the game's music goes quiet and sound effects mix in. Settings > My own music: Automatic or Always.
+The Steppe Trial is now open from the main menu, and its first 23 waves are free. If you are already past 23, you can play on to the next multiple of 23. Nothing changes if you already own the Full Version.
