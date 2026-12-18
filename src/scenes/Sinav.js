@@ -6,7 +6,8 @@ import { D, kaydet, yukle, kayitVar } from '../state.js';
 import { YARATIKLAR } from '../data/yaratiklar.js';
 import { arkaPlan } from '../arka.js';
 import { SFX, muzik } from '../ses.js';
-import { ipucu, mola, paylas, puanSor } from '../rehber.js';
+import { ipucu, mola, paylas, puanSor, tamSurumEkrani } from '../rehber.js';
+import { sinavKilitli, sinavSiniri } from '../tamsurum.js';
 import { Savas } from './Savas.js';
 
 export const SON_DALGA = 1923;
@@ -17,12 +18,9 @@ export function sinavDurum() {
   try { return { acik: false, menzil: 0, en: 0, bitti: false, kimiz: 0, ...JSON.parse(localStorage.getItem(ANAHTAR) || '{}') }; } catch { return { acik: false, menzil: 0, en: 0, bitti: false, kimiz: 0 }; }
 }
 export function sinavKaydet(s) { try { localStorage.setItem(ANAHTAR, JSON.stringify(s)); } catch { /* depolama yok */ } }
-// Finali görmüş eski oyuncular için de açık say
-export function sinavAcikMi() {
-  const s = sinavDurum();
-  if (s.acik) return true;
-  try { return !!JSON.parse(localStorage.getItem('kurt-yolu-kayit-v1') || '{}')?.bayrak?.final; } catch { return false; }
-}
+// 23 kuralı (19 Aralık 2026): Bozkır Sınavı baştan açık, ilk 23 dalga herkese ücretsiz
+export function sinavAcikMi() { return true; }
+const destanBitti = () => { try { return sinavDurum().acik || !!JSON.parse(localStorage.getItem('kurt-yolu-kayit-v1') || '{}')?.bayrak?.final; } catch { return false; } };
 export function sinavAc() { const s = sinavDurum(); if (!s.acik) { s.acik = true; sinavKaydet(s); } }
 
 const SINAV_TEMA = ['Orman', 'Idil', 'Ural', 'Kizilkum', 'Ergenekon', 'Altay'];
@@ -118,7 +116,8 @@ export class Sinav extends Savas {
     this.guncelle();
     const ilk = this.s.menzil === 0 && this.s.en === 0;
     this.mesajYazi.setText(ilk
-      ? 'Dede Korkut: "Destanın bitti ama yol bitmez. Bozkırın 1923 dalgasını geç, Bozbörü Ak Börü olsun."'
+      ? (destanBitti() ? 'Dede Korkut: "Destanın bitti ama yol bitmez. Bozkırın 1923 dalgasını geç, Bozbörü Ak Börü olsun."'
+        : 'Dede Korkut: "Bozkırın 1923 dalgası var. Hepsini geçen Bozbörü Ak Börü olur."')
       : `Menzil ${this.s.menzil / MENZIL}'den devam. Kaldığın yer: ${this.dalga}. dalga.`);
     if (!ipucu(this, 'sinav', () => this.time.delayedCall(400, () => this.dalgaHazir()))) this.time.delayedCall(ilk ? 2600 : 1400, () => this.dalgaHazir());
   }
@@ -168,6 +167,11 @@ export class Sinav extends Savas {
 
   dalgaHazir() {
     if (this.durum === 'son') return;
+    // 23 kuralı: kilit dalganın ortasında değil, dalga başlamadan çıkar
+    if (sinavKilitli(this.dalga)) {
+      this.mesajYazi.setText(`${sinavSiniri()}. dalga tamam!`);
+      return tamSurumEkrani({ sinav: sinavSiniri(), sonra: () => this.dalgaHazir(), kapat: () => this.git('Menu') });
+    }
     this.guncelle();
     const z = this.zorluk(this.dalga);
     this.mesajYazi.setText(z.bekci ? `${BOLGELER[this.bolge()].ad} bekçisi geliyor!` : `${this.dalga}. dalga`);

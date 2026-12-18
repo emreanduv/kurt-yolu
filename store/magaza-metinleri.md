@@ -17,7 +17,7 @@
 
 **Türkçe (emojisiz)**
 Kurt Yolu artık ücretsiz indirilir: ilk bölümü (Otağ ve Kayın Ormanı, Tepegöz'e kadar) baştan sona oyna, beğenirsen devamını Tam Sürüm ile aç.
-• Tam Sürüm tek seferlik ödemedir: 5 bölüm daha, Dede Korkut'un boyları, beş Oğuz yiğidi, final ve 1923 dalgalık Bozkır Sınavı. Reklam yok, abonelik yok.
+• Tam Sürüm tek seferlik ödemedir: 5 bölüm daha, Dede Korkut'un boyları, beş Oğuz yiğidi, final ve Bozkır Sınavı'nın 1923 dalgasının hepsi. Bozkır Sınavı'nın ilk 23 dalgası ücretsiz. Reklam yok, abonelik yok.
 • Ana menüde ve Ayarlar'da Tam Sürüm ve Satın alımı geri yükle
 • Daha önce birinci bölümü geçmiş oyuncular için destan kilitsiz devam ediyor
 

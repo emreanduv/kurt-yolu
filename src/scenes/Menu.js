@@ -34,11 +34,10 @@ export class Menu extends Phaser.Scene {
     const sesEtiket = () => sesBtn?.etiket.setText(sesAcik() ? '♪' : '✕');
     buton(this, W / 2 - 82, 594, 156, 36, '❓ Nasıl Oynanır', () => nasilOynanir(), { boyut: 14 });
     buton(this, W / 2 + 82, 594, 156, 36, '⚙ Ayarlar', () => ayarlar(sesEtiket), { boyut: 14 });
-    // Bozkır Sınavı: finalden sonra açılır
+    // Bozkır Sınavı: baştan açık, ilk 23 dalga ücretsiz (23 kuralı)
     const sv = sinavDurum(), acik = sinavAcikMi();
     const svEtiket = !acik ? '🔒 Bozkır Sınavı · destanı bitir' : sv.bitti ? '✦ Bozkır Sınavı · Ak Börü' : sv.en ? `🐺 Bozkır Sınavı · ${sv.en}/${SON_DALGA}` : '🐺 Bozkır Sınavı';
     const sb = buton(this, W / 2, 545, 220, 38, svEtiket, () => {
-      if (kilitliMi('Sinav')) return tamSurumEkrani({ sonra: () => this.scene.start('Sinav') });
       this.cameras.main.fadeOut(400, 0, 0, 0);
       this.time.delayedCall(420, () => this.scene.start('Sinav'));
     }, { boyut: 14 });

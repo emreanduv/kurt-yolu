@@ -36,7 +36,7 @@ export const IPUCU = {
   gok: ['✦ Gök Öfkesi', 'Gök çubuğu doldu! Vurdukça ve hasar aldıkça dolar. Ekranın altındaki GÖK ÖFKESİ düğmesiyle Bozbörü ile birlikte büyük bir saldırı yaparsın.'],
   yoldas: ['🐺 Yoldaşlar', 'Bağışladığın yaratık yoldaşın oldu. Dövüşte EŞYA / YOLDAŞ menüsünden her yoldaşı bir kez çağırabilirsin; her birinin kendi yeteneği var. Bütün yoldaşları toplayan gizli sonu görür.'],
   bolum: ['🔥 Bölüm sonu', 'Her bölümün sonunda canın ve gücün artar, kımızın tazelenir. Töre ya da kılıç: seçtiğin yol sonu değiştirir.'],
-  sinav: ['🐺 Bozkır Sınavı', 'Finalden sonra açılan meydan okuma: 1923 dalga. Her dalgada Bozbörü\'yü sürükleyip saldırılardan kaç; üç canın var. Her 25 dalga bir menzildir: kayıt alınır, canın tazelenir, düşersen oradan devam edersin. Her 100 dalgada Dede Korkut bir söz söyler ve destanına bir kımız eklenir. 1923. dalgayı geçen Bozbörü Ak Börü olur.'],
+  sinav: ['🐺 Bozkır Sınavı', 'Ana menüden açılan meydan okuma: 1923 dalga (ilk 23 dalga ücretsiz). Her dalgada Bozbörü\'yü sürükleyip saldırılardan kaç; üç canın var. Her 25 dalga bir menzildir: kayıt alınır, canın tazelenir, düşersen oradan devam edersin. Her 100 dalgada Dede Korkut bir söz söyler ve destanına bir kımız eklenir. 1923. dalgayı geçen Bozbörü Ak Börü olur.'],
   kumanda: ['🎮 Klasik kumanda', 'Ayarlar\'dan Klasik kumanda\'yı açarsan ekranın altında yön haçı, A, B ve MENÜ tuşları çıkar. Haritada yön haçıyla yürü, A ile yanındaki kişiyle konuş; diyalogda A ile ilerle; dövüşte yön haçıyla seç, A ile onayla, B ile geri dön; VUR çubuğunda A ile vur; kaçışta kalbi yön haçıyla sür. Telefona ya da bilgisayara bağlı gerçek bir oyun kumandası (Xbox, PlayStation, MFi) ya da klavye (oklar, Z = A, X = B, Esc = MENÜ) de aynı şekilde çalışır.'],
   muzik: ['🎧 Kendi müziğin', 'Spotify, YouTube ya da başka bir uygulamada müzik açıkken oyuna geç: müziğin durmaz. Oyunun müziği susar, kılıç ve yaratık sesleri müziğinle birlikte çalar. Ayarlar → Kendi müziğim → Her zaman ile oyun müziğini hep kapalı tutarsın.'],
   binek: ['🏇 Bozbörü\'nün sırtında', 'Bozbörü büyüdü, artık sırtındasın: daha hızlı gidersin. Haritadaki işaretli yerlerden Bozbörü seni karşıya atlatır.'],
@@ -221,11 +221,11 @@ function silOnay(geri) {
 }
 
 /* ---- Tam Sürüm (G70): ilk bölüm ücretsiz, devamı tek seferlik satın alma ---- */
-export function tamSurumEkrani({ bolumSonu = false, sonra, kapat } = {}) {
+export function tamSurumEkrani({ bolumSonu = false, sinav = 0, sonra, kapat } = {}) {
   if (document.querySelector('.kr-perde')) return;
   const p = perde(`<h2>★ Tam Sürüm</h2>
-    <p>${bolumSonu ? 'Birinci bölüm tamam, Tepegöz yolunu açtı! Destan buradan İdil Kıyısı\'na, Ural Dağları\'na, Kızılkum\'a, Ergenekon\'a ve Altay\'a uzanıyor.' : 'İlk bölüm (Otağ ve Kayın Ormanı) ücretsiz. Destanın devamı Tam Sürüm ile açılır.'}</p>
-    <p>Tam Sürüm ile: 5 bölüm daha, Dede Korkut'un boyları, beş Oğuz yiğidi, final ve 1923 dalgalık Bozkır Sınavı. Tek seferlik ödeme; reklam yok, abonelik yok.</p>
+    <p>${sinav ? `Bozkır Sınavı'nın ${sinav} dalgası ücretsizdi, hepsini geçtin! Kalan dalgalar ve destanın devamı Tam Sürüm ile açılır.` : bolumSonu ? 'Birinci bölüm tamam, Tepegöz yolunu açtı! Destan buradan İdil Kıyısı\'na, Ural Dağları\'na, Kızılkum\'a, Ergenekon\'a ve Altay\'a uzanıyor.' : 'İlk bölüm (Otağ ve Kayın Ormanı) ücretsiz. Destanın devamı Tam Sürüm ile açılır.'}</p>
+    <p>Tam Sürüm ile: 5 bölüm daha, Dede Korkut'un boyları, beş Oğuz yiğidi, final ve Bozkır Sınavı'nın 1923 dalgasının hepsi. Tek seferlik ödeme; reklam yok, abonelik yok.</p>
     <div class="kr-dz">
       <button class="kr-btn altin" data-a="al">★ Tam Sürüm'ü al <span class="kr-fiyat"></span></button>
       <button class="kr-btn" data-a="geri">↺ Satın alımı geri yükle</button>
