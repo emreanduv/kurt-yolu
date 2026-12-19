@@ -42,10 +42,18 @@ function voxYukle() {
   const d = voxDil(); if (!window.OrnekSes || !AC || voxYuklendi === d) return; voxYuklendi = d;
   window.OrnekSes.kur({ onYukle: VOX_AD.map((a) => 'vox-' + d + '-' + a) });
 }
-export const konusmaAcik = () => voxAcik;
-export function konusmaDegistir() { voxAcik = !voxAcik; try { localStorage.setItem(VOX_ANAHTAR, voxAcik ? '1' : '0'); } catch (e) { /* yoksay */ } return voxAcik; }
+// Ayarlar › Müzik / Ses efektleri / Konuşmalar ayrı ayrı kapanır (ortak ses-ayar.js, G150). Eski "Konuşmalar: Kapalı" kaydı bir kez taşınır.
+const SA = () => window.SesAyar;
+if (!voxAcik && SA()) { SA().ayarla('konusma', false); voxAcik = true; try { localStorage.removeItem(VOX_ANAHTAR); } catch (e) { /* yoksay */ } }
+export const konusmaAcik = () => (SA() ? SA().konusma() : voxAcik);
+export function konusmaDegistir() { if (SA()) { SA().ayarla('konusma', !SA().konusma()); return SA().konusma(); } voxAcik = !voxAcik; try { localStorage.setItem(VOX_ANAHTAR, voxAcik ? '1' : '0'); } catch (e) { /* yoksay */ } return voxAcik; }
+export const muzikAcik = () => (SA() ? SA().muzik() : true);
+export function muzikDegistir() { if (SA()) SA().ayarla('muzik', !SA().muzik()); return muzikAcik(); }
+export const efektAcik = () => (SA() ? SA().efekt() : true);
+export function efektDegistir() { if (SA()) SA().ayarla('efekt', !SA().efekt()); return efektAcik(); }
+const izin = (hedef) => !SA() || (hedef === MUZ ? SA().muzik() : SA().efekt());
 export function vox(ad) {
-  if (!acik || !voxAcik || !ses() || AC.state !== 'running' || !window.OrnekSes) return;
+  if (!acik || !konusmaAcik() || !ses() || AC.state !== 'running' || !window.OrnekSes) return;
   voxYukle();
   const t = AC.currentTime; if (t - voxSon < 6 || t - (voxSonAd[ad] ?? -999) < 90) return;
   if (!window.OrnekSes.cal('vox-' + voxDil() + '-' + ad, { ses: 1.0, perde: 0 })) return;
@@ -62,7 +70,7 @@ export function sesDegistir() {
 }
 
 function ton(f, sure = 0.12, tip = 'square', v = 0.04, kayma = 0, gecikme = 0, hedef = null) {
-  if (!ses() || AC.state !== 'running') return;
+  if (!ses() || AC.state !== 'running' || !izin(hedef)) return;
   const t0 = AC.currentTime + gecikme;
   const o = AC.createOscillator(), g = AC.createGain();
   o.type = tip; o.frequency.setValueAtTime(f, t0);
@@ -74,7 +82,7 @@ function ton(f, sure = 0.12, tip = 'square', v = 0.04, kayma = 0, gecikme = 0, h
 }
 
 function hisirti(sure = 0.15, v = 0.1, frek = 900, gecikme = 0, tip = 'lowpass', hedef = null) {
-  if (!ses() || AC.state !== 'running') return;
+  if (!ses() || AC.state !== 'running' || !izin(hedef)) return;
   const t0 = AC.currentTime + gecikme;
   const s = AC.createBufferSource(); s.buffer = GURULTU;
   const f = AC.createBiquadFilter(); f.type = tip; f.frequency.value = frek;
@@ -167,7 +175,7 @@ function notaF(kok, n) {
 
 function zamanla() {
   // Kendi müziğinle oyna (G140): Spotify/YouTube çalıyorsa ya da Ayarlar'da "Her zaman" seçiliyse oyun müziği susar, efektler sürer
-  if (!calan || !AC || AC.state !== 'running' || window.SesKurtarici?.disMuzik?.()) return;
+  if (!calan || !AC || AC.state !== 'running' || window.SesKurtarici?.disMuzik?.() || !muzikAcik()) return;
   const t = TEMALAR[calan];
   const sekiz = 60 / t.bpm / 2;
   if (sonraki < AC.currentTime - 0.1) sonraki = AC.currentTime + 0.05;
