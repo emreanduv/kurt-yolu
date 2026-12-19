@@ -47,7 +47,10 @@ export function sinavSiniri() {
   }
   return t.sinir23;
 }
-export const sinavKilitli = (dalga) => !tamMi() && dalga > sinavSiniri();
+// Web (başka bilgisayar, Emre 19 Aralık 2026): 23 kuralı web'de de geçerli (satın alma yok; kilit ekranı mağaza ve MrAnduvOS
+// bağlantılı, public/web-kilit.js). Destan bölümleri 23'ten az olduğu için web'de açık; Bozkır Sınavı 23. dalgada durur.
+export const webKilit = () => typeof window !== 'undefined' && !!(window.WebKilit && window.WebKilit.var());
+export const sinavKilitli = (dalga) => (!tamMi() || (webKilit() && !oku().tam)) && dalga > sinavSiniri();
 export const tamAlinabilir = () => satisVar() && !oku().tam;
 
 export function tamAc(neden = 'satin') { const t = oku(); t.tam = true; t.neden = t.neden || neden; yaz(t); }

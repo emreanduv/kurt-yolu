@@ -223,6 +223,7 @@ function silOnay(geri) {
 /* ---- Tam Sürüm (G70): ilk bölüm ücretsiz, devamı tek seferlik satın alma ---- */
 export function tamSurumEkrani({ bolumSonu = false, sinav = 0, sonra, kapat } = {}) {
   if (document.querySelector('.kr-perde')) return;
+  if (window.WebKilit && window.WebKilit.var()) { window.WebKilit.ac({ n: sinav || 23, dil: window.DIL ? window.DIL.kod : 'tr', ios: '6824180601', sonra: kapat }); return; }
   const p = perde(`<h2>★ Tam Sürüm</h2>
     <p>${sinav ? `Bozkır Sınavı'nın ${sinav} dalgası ücretsizdi, hepsini geçtin! Kalan dalgalar ve destanın devamı Tam Sürüm ile açılır.` : bolumSonu ? 'Birinci bölüm tamam, Tepegöz yolunu açtı! Destan buradan İdil Kıyısı\'na, Ural Dağları\'na, Kızılkum\'a, Ergenekon\'a ve Altay\'a uzanıyor.' : 'İlk bölüm (Otağ ve Kayın Ormanı) ücretsiz. Destanın devamı Tam Sürüm ile açılır.'}</p>
     <p>Tam Sürüm ile: 5 bölüm daha, Dede Korkut'un boyları, beş Oğuz yiğidi, final ve Bozkır Sınavı'nın 1923 dalgasının hepsi. Tek seferlik ödeme; reklam yok, abonelik yok.</p>
