@@ -34,7 +34,7 @@ export class Menu extends Phaser.Scene {
     const sesEtiket = () => sesBtn?.etiket.setText(sesAcik() ? '♪' : '✕');
     buton(this, W / 2 - 82, 594, 156, 36, '❓ Nasıl Oynanır', () => nasilOynanir(), { boyut: 14 });
     buton(this, W / 2 + 82, 594, 156, 36, '⚙ Ayarlar', () => ayarlar(sesEtiket), { boyut: 14 });
-    // Bozkır Sınavı: baştan açık, ilk 23 dalga ücretsiz (23 kuralı)
+    // Bozkır Sınavı: baştan açık, ilk 38 dalga ücretsiz (38 kuralı)
     const sv = sinavDurum(), acik = sinavAcikMi();
     const svEtiket = !acik ? '🔒 Bozkır Sınavı · destanı bitir' : sv.bitti ? '✦ Bozkır Sınavı · Ak Börü' : sv.en ? `🐺 Bozkır Sınavı · ${sv.en}/${SON_DALGA}` : '🐺 Bozkır Sınavı';
     const sb = buton(this, W / 2, 545, 220, 38, svEtiket, () => {

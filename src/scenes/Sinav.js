@@ -18,7 +18,7 @@ export function sinavDurum() {
   try { return { acik: false, menzil: 0, en: 0, bitti: false, kimiz: 0, ...JSON.parse(localStorage.getItem(ANAHTAR) || '{}') }; } catch { return { acik: false, menzil: 0, en: 0, bitti: false, kimiz: 0 }; }
 }
 export function sinavKaydet(s) { try { localStorage.setItem(ANAHTAR, JSON.stringify(s)); } catch { /* depolama yok */ } }
-// 23 kuralı (19 Aralık 2026): Bozkır Sınavı baştan açık, ilk 23 dalga herkese ücretsiz
+// 38 kuralı (19 Aralık 2026): Bozkır Sınavı baştan açık, ilk 38 dalga herkese ücretsiz
 export function sinavAcikMi() { return true; }
 const destanBitti = () => { try { return sinavDurum().acik || !!JSON.parse(localStorage.getItem('kurt-yolu-kayit-v1') || '{}')?.bayrak?.final; } catch { return false; } };
 export function sinavAc() { const s = sinavDurum(); if (!s.acik) { s.acik = true; sinavKaydet(s); } }
@@ -167,7 +167,7 @@ export class Sinav extends Savas {
 
   dalgaHazir() {
     if (this.durum === 'son') return;
-    // 23 kuralı: kilit dalganın ortasında değil, dalga başlamadan çıkar
+    // 38 kuralı: kilit dalganın ortasında değil, dalga başlamadan çıkar
     if (sinavKilitli(this.dalga)) {
       this.mesajYazi.setText(`${sinavSiniri()}. dalga tamam!`);
       return tamSurumEkrani({ sinav: sinavSiniri(), sonra: () => this.dalgaHazir(), kapat: () => this.git('Menu') });

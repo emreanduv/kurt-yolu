@@ -1,8 +1,8 @@
-/* Kurt Yolu — Tam Sürüm (Mr. Anduv! kuralı G70, 17 Kasım 2026; 23 kuralı G146, 19 Aralık 2026)
+/* Kurt Yolu — Tam Sürüm (Mr. Anduv! kuralı G70, 17 Kasım 2026; 38 kuralı G146, 19 Aralık 2026)
    Oyun ücretsiz indirilir; 1. bölüm (Otağ + Kayın Ormanı, Tepegöz'e kadar) sonuna kadar oynanır.
    İdil Kıyısı ve sonrası uygulama içi tek seferlik "Tam Sürüm" ile açılır (1,99 $).
-   Bozkır Sınavı (1923 dalga) baştan açıktır; 23 kuralı: ilk 23 dalga ücretsiz. 23'ü geçmiş eski
-   oyuncu, ulaştığı dalganın üstündeki ilk 23 katında durur (sinir = 23 * max(1, ceil(h / 23))),
+   Bozkır Sınavı (1923 dalga) baştan açıktır; 38 kuralı: ilk 38 dalga ücretsiz. 38'i geçmiş eski
+   oyuncu, ulaştığı dalganın üstündeki ilk 38 katında durur (sinir = 38 * max(1, ceil(h / 38))),
    sınır bir kez hesaplanıp kayda yazılır, sonra büyümez.
    - Kilit ekranı oyunun ortasında değil, 1. bölüm sonunda "Devam" deyince çıkar.
    - Her zaman bulunabilir: ana menüde ★ Tam Sürüm, Ayarlar'da satın al ve "Satın alımı geri yükle" (Apple 2.1(b) dersi, Malazgirt).
@@ -14,7 +14,7 @@ import { platform } from './rehber.js';
 export const URUN = 'com.anduv.kurtyolu.tamsurum';
 const ANAHTAR = 'kurt-yolu-tam';           // hak kaydı (kişisel veri değil; "Verilerimi sil" de korur)
 const KILITLI = ['Idil', 'Ural', 'Kizilkum', 'Ergenekon', 'Altay', 'Final'];
-const ADIM = 23;   // 23 kuralı
+const ADIM = 38;   // 38 kuralı
 
 const oku = () => { try { return JSON.parse(localStorage.getItem(ANAHTAR)) || {}; } catch { return {}; } };
 const yaz = (v) => { try { localStorage.setItem(ANAHTAR, JSON.stringify(v)); } catch { /* */ } };
@@ -36,19 +36,19 @@ const satisVar = () => ['ios', 'android'].includes(platform()) || (typeof window
 
 export const tamMi = () => !satisVar() || !!oku().tam;
 export const kilitliMi = (sahne) => !tamMi() && KILITLI.includes(sahne);
-// 23 kuralı: Bozkır Sınavı'nın ücretsiz dalga sınırı (h = ulaşılan en yüksek dalga)
+// 38 kuralı: Bozkır Sınavı'nın ücretsiz dalga sınırı (h = ulaşılan en yüksek dalga)
 export function sinavSiniri() {
   const t = oku();
-  if (!t.sinir23) {
+  if (!t.sinir38) {
     let h = 1;
     try { h = (JSON.parse(localStorage.getItem('kurt-yolu-sinav') || 'null')?.en || 0) + 1; } catch { /* */ }
-    t.sinir23 = ADIM * Math.max(1, Math.ceil(h / ADIM));
+    t.sinir38 = ADIM * Math.max(1, Math.ceil(h / ADIM));
     yaz(t);
   }
-  return t.sinir23;
+  return t.sinir38;
 }
-// Web (başka bilgisayar, Emre 19 Aralık 2026): 23 kuralı web'de de geçerli (satın alma yok; kilit ekranı mağaza ve MrAnduvOS
-// bağlantılı, public/web-kilit.js). Destan bölümleri 23'ten az olduğu için web'de açık; Bozkır Sınavı 23. dalgada durur.
+// Web (başka bilgisayar, Emre 19 Aralık 2026): 38 kuralı web'de de geçerli (satın alma yok; kilit ekranı mağaza ve MrAnduvOS
+// bağlantılı, public/web-kilit.js). Destan bölümleri 38'den az olduğu için web'de açık; Bozkır Sınavı 38. dalgada durur.
 export const webKilit = () => typeof window !== 'undefined' && !!(window.WebKilit && window.WebKilit.var());
 export const sinavKilitli = (dalga) => (!tamMi() || (webKilit() && !oku().tam)) && dalga > sinavSiniri();
 export const tamAlinabilir = () => satisVar() && !oku().tam;
