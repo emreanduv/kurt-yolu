@@ -180,6 +180,7 @@ export function ayarlar(geri) {
       <button class="kr-btn" data-a="konusma">${konusmaAcik() ? '🗣 Konuşmalar: Açık' : '🗣 Konuşmalar: Kapalı'}</button>
       <button class="kr-btn" data-a="muzik">${muzikAcik() ? '🎵 Müzik: Açık' : '🎵 Müzik: Kapalı'}</button>
       <button class="kr-btn" data-a="efekt">${efektAcik() ? '⚔ Ses efektleri: Açık' : '⚔ Ses efektleri: Kapalı'}</button>
+      ${window.GrafikAyar ? `<button class="kr-btn" data-a="grafik">🖼 ${window.GrafikAyar.etiket()}</button>` : ''}
       <button class="kr-btn" data-a="kumanda">${klasikAcik() ? '🎮 Klasik kumanda: Açık' : '🎮 Klasik kumanda: Kapalı'}</button>
       <button class="kr-btn" data-a="dil">🌐 Dil · Language: ${window.DIL ? window.DIL.ad() : 'Türkçe'}</button>
       <button class="kr-btn" data-a="nasil">❓ Nasıl Oynanır</button>
@@ -200,6 +201,7 @@ export function ayarlar(geri) {
   bagla(p, '[data-a="muzik"]', (b) => { b.textContent = muzikDegistir() ? '🎵 Müzik: Açık' : '🎵 Müzik: Kapalı'; });
   bagla(p, '[data-a="efekt"]', (b) => { b.textContent = efektDegistir() ? '⚔ Ses efektleri: Açık' : '⚔ Ses efektleri: Kapalı'; });
   bagla(p, '[data-a="konusma"]', (b) => { b.textContent = konusmaDegistir() ? '🗣 Konuşmalar: Açık' : '🗣 Konuşmalar: Kapalı'; });
+  bagla(p, '[data-a="grafik"]', (b) => { b.textContent = '🖼 ' + window.GrafikAyar.dongu(); });   // G152: Otomatik / Düşük / Orta / Yüksek
   bagla(p, '[data-a="dil"]', () => { if (window.DIL) window.DIL.degistir(); });
   bagla(p, '[data-a="kumanda"]', (b) => { b.textContent = klasikDegistir() ? '🎮 Klasik kumanda: Açık' : '🎮 Klasik kumanda: Kapalı'; });
   bagla(p, '[data-a="nasil"]', () => { p.remove(); nasilOynanir(() => ayarlar(geri)); });
@@ -321,6 +323,7 @@ export async function puanVer() {
 export async function verileriSil() {
   try { for (const k of Object.keys(localStorage)) if ((k.startsWith('kurt-yolu') || KAYIT_ANAHTARLARI.includes(k)) && k !== 'kurt-yolu-tam') localStorage.removeItem(k); } catch { /* */ } // Tam Sürüm hakkı korunur
   try { sessionStorage.clear(); } catch { /* */ }
+  try { window.GrafikAyar && window.GrafikAyar.ayarla('oto'); } catch { /* */ }
   try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch { /* */ }
 }
 
