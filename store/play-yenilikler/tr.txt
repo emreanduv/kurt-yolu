@@ -1,1 +1,3 @@
+Müzik açıkken yaşanan takılma giderildi, oyun yeniden akıcı.
+
 Bozkır Sınavı artık ana menüden baştan açık ve ilk 38 dalgası ücretsiz. 38'i çoktan geçtiysen kaldığın dalganın üstündeki ilk 38 katına kadar sürersin. Tam Sürüm'ü alanlar için hiçbir şey değişmedi.
