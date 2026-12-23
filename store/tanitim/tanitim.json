@@ -1,0 +1,190 @@
+{
+ "kok": "../..",
+ "cikti": "store/tanitim/cikti",
+ "tema": {
+  "arka": "radial-gradient(ellipse at 50% 0%,#3a2a1a 0%,#1f160d 55%,#120d08 100%)",
+  "baslik": "#f6d37a",
+  "metin": "#f4e6c8",
+  "imza": "#bfa676",
+  "cerceve": "#d9a94a",
+  "golge": "#3a2610",
+  "baslikYazi": "Lora",
+  "metinYazi": "Lora",
+  "baslikKalin": 700,
+  "boy": 96
+ },
+ "yazi": [
+  [
+   "Lora",
+   700,
+   "store/tanitim/yazi/lora-latin-700-normal.woff2"
+  ],
+  [
+   "Lora",
+   700,
+   "store/tanitim/yazi/lora-latin-ext-700-normal.woff2"
+  ],
+  [
+   "Lora",
+   600,
+   "store/tanitim/yazi/lora-latin-500-normal.woff2"
+  ],
+  [
+   "Lora",
+   600,
+   "store/tanitim/yazi/lora-latin-ext-500-normal.woff2"
+  ]
+ ],
+ "kareler": [
+  {
+   "ad": "01-tepegoz",
+   "tr": [
+    "Türk mitolojisinden bir RPG",
+    "Tepegöz, Alkarısı, Şahmeran: destanın yaratıkları"
+   ],
+   "en": [
+    "An RPG born of Turkic myth",
+    "Tepegöz, Alkarısı, Şahmeran: creatures of the epic"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-03-tepegoz.png",
+     "en": "store/tanitim/ham/iphone-en-03-tepegoz.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/ipad-tr-03-tepegoz.png",
+     "en": "store/tanitim/ham/ipad-en-03-tepegoz.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/play-tr-03-tepegoz.png",
+     "en": "store/tanitim/ham/play-en-03-tepegoz.png"
+    }
+   }
+  },
+  {
+   "ad": "02-karacor",
+   "tr": [
+    "Vur, bağışla ya da töreyle konuş",
+    "Her dövüşte seçim senin"
+   ],
+   "en": [
+    "Strike, spare or speak by töre",
+    "Every fight is your choice"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-05-karacor.png",
+     "en": "store/tanitim/ham/iphone-en-05-karacor.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/ipad-tr-05-karacor.png",
+     "en": "store/tanitim/ham/ipad-en-05-karacor.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/play-tr-05-karacor.png",
+     "en": "store/tanitim/ham/play-en-05-karacor.png"
+    }
+   }
+  },
+  {
+   "ad": "03-dede-korkut",
+   "tr": [
+    "Dede Korkut ateşin başında",
+    "Her bölümün sonunda bir boy soylar"
+   ],
+   "en": [
+    "Dede Korkut by the fire",
+    "He tells a tale at the end of every chapter"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-01b-dede-korkut.png",
+     "en": "store/tanitim/ham/iphone-en-01b-dede-korkut.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/ipad-tr-01b-dede-korkut.png",
+     "en": "store/tanitim/ham/ipad-en-01b-dede-korkut.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/play-tr-01b-dede-korkut.png",
+     "en": "store/tanitim/ham/play-en-01b-dede-korkut.png"
+    }
+   }
+  },
+  {
+   "ad": "04-deli-dumrul",
+   "tr": [
+    "Destanın yiğitleri yolunda",
+    "Deli Dumrul, Bamsı Beyrek, Kan Turalı"
+   ],
+   "en": [
+    "Heroes of the epic on your road",
+    "Deli Dumrul, Bamsı Beyrek, Kan Turalı"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-04b-deli-dumrul.png",
+     "en": "store/tanitim/ham/iphone-en-04b-deli-dumrul.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/ipad-tr-04b-deli-dumrul.png",
+     "en": "store/tanitim/ham/ipad-en-04b-deli-dumrul.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/play-tr-04b-deli-dumrul.png",
+     "en": "store/tanitim/ham/play-en-04b-deli-dumrul.png"
+    }
+   }
+  },
+  {
+   "ad": "05-ural",
+   "tr": [
+    "Ormandan Ural'a, Altay'a",
+    "İdil Kıyısı, Kızılkum, Ergenekon"
+   ],
+   "en": [
+    "From the forest to the Urals and Altai",
+    "The Idil shore, Kyzylkum, Ergenekon"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-04-ural.png",
+     "en": "store/tanitim/ham/iphone-en-04-ural.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/ipad-tr-04-ural.png",
+     "en": "store/tanitim/ham/ipad-en-04-ural.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/play-tr-04-ural.png",
+     "en": "store/tanitim/ham/play-en-04-ural.png"
+    }
+   }
+  },
+  {
+   "ad": "06-altay-ata",
+   "tr": [
+    "Temür ile Bozbörü",
+    "Bir yiğit ile kurdunun destanı"
+   ],
+   "en": [
+    "Temür and Bozbörü",
+    "The epic of a hero and his wolf"
+   ],
+   "ham": {
+    "iphone-6.9": {
+     "tr": "store/tanitim/ham/iphone-tr-02-altay-ata.png",
+     "en": "store/tanitim/ham/iphone-en-02-altay-ata.png"
+    },
+    "ipad-13": {
+     "tr": "store/tanitim/ham/ipad-tr-02-altay-ata.png",
+     "en": "store/tanitim/ham/ipad-en-02-altay-ata.png"
+    },
+    "play": {
+     "tr": "store/tanitim/ham/play-tr-02-altay-ata.png",
+     "en": "store/tanitim/ham/play-en-02-altay-ata.png"
+    }
+   }
+  }
+ ]
+}

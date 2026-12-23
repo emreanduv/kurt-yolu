@@ -106,8 +106,9 @@ def yukle(locid,disp,files):
     return f'{n} görsel'
 for loc,lid in vlocs.items():
     if loc not in meta: continue
-    ok(f'{loc} iPhone: '+yukle(lid,'APP_IPHONE_67',sorted(glob.glob('store/screenshots-ios/iphone-*.png'))))
-    ok(f'{loc} iPad: '+yukle(lid,'APP_IPAD_PRO_3GEN_129',sorted(glob.glob('store/screenshots-ios/ipad-*.png'))))
+    kok='store/en/screenshots-ios' if loc.startswith('en') and glob.glob('store/en/screenshots-ios/*.png') else 'store/screenshots-ios'  # açıklamalı set dile göre (P19)
+    ok(f'{loc} iPhone: '+yukle(lid,'APP_IPHONE_67',sorted(glob.glob(kok+'/iphone-*.png'))))
+    ok(f'{loc} iPad: '+yukle(lid,'APP_IPAD_PRO_3GEN_129',sorted(glob.glob(kok+'/ipad-*.png'))))
 
 # Fiyat: uygulama ücretsiz indirilir (Emre'nin kuralı: doğrudan paralı ürün yok; ilk bölüm bedava, sonra uygulama içi Tam Sürüm 1.99 $)
 FIYAT=float(os.environ.get('FIYAT') or '0')
