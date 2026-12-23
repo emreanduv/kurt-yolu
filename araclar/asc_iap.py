@@ -17,7 +17,7 @@ var=[x for x in (api('GET',f'v1/apps/{A}/inAppPurchasesV2?limit=50') or {}).get(
 if var: I=var[0]['id']; ok('ürün zaten var: %s (%s)'%(I,var[0]['attributes'].get('state')))
 else:
     r=api('POST','v2/inAppPurchases',{'data':{'type':'inAppPurchases','attributes':{'name':'Tam Sürüm','productId':URUN,'inAppPurchaseType':'NON_CONSUMABLE','familySharable':False,
-        'reviewNote':"Oyun ücretsiz indirilir. 1. bölüm (Otağ ve Kayın Ormanı) ücretsizdir; Tepegöz'ü geçip bölüm sonunda 'Devam: İdil Kıyısı' deyince Tam Sürüm ekranı açılır. Satın alma her zaman ana menüdeki '★ Tam Sürüm' düğmesinden ve Ayarlar'dan da açılır; 'Satın alımı geri yükle' aynı yerlerde. / The game is free to download. Chapter 1 is free; the Full Version screen appears at the end of chapter 1 and can always be opened from the '★ Tam Sürüm' button on the main menu and from Settings, where Restore purchase also is."},
+        'reviewNote':"Oyun ücretsiz indirilir. İlk 38 bölüm ücretsizdir; 38. bölüm bitince bölüm sonunda Tam Sürüm ekranı açılır. Satın alma her zaman ana menüdeki '★ Tam Sürüm' düğmesinden ve Ayarlar'dan da açılır; 'Satın alımı geri yükle' aynı yerlerde. / The game is free to download. The first 38 chapters are free; the Full Version screen appears at the end of chapter 38 and can always be opened from the '★ Tam Sürüm' button on the main menu and from Settings, where Restore purchase also is."},
         'relationships':{'app':{'data':{'type':'apps','id':A}}}}})
     if not r: raise SystemExit(open('/tmp/rapor.txt','w').write('\n'.join(out)) and 1)
     I=r['data']['id']; ok('ürün oluşturuldu '+I)
