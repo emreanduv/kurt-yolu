@@ -22,7 +22,7 @@
 
 ## Google Play → Kapalı test
 - Test kanalı: "Kapalı test – Alpha"
-- Test kullanıcıları: emreanduvart@gmail.com, melikebayramcavus@gmail.com (ve Hisar/Malazgirt'teki test listesi)
+- Test kullanıcıları: test ekibi (adresler depoda durmaz: Play Console › "Mr. Anduv! Testçiler" listesi)
 - Süre: 12 kişi katıldıktan sonra 14 gün kesintisiz. Sonra "Üretime erişim başvurusu".
 
 ### Testçilere gönderilecek mesaj
@@ -37,6 +37,6 @@
 - **İçerik hakları:** Üçüncü taraf içerik yok. Karakterler ve görseller oyun içinde kodla çiziliyor. Kullanılan açık kaynak: Phaser (MIT).
 - **Fiyat:** Mağaza formunda "Ücretsiz" (indirme ücretsiz); oyun içinde Tam Sürüm 1,99 $ · **Erişilebilirlik:** Tüm ülkeler
 - **Destek URL'si:** gizlilik politikası linki · **Pazarlama URL'si:** boş bırakılabilir
-- **TestFlight test kullanıcıları:** emreanduv@hotmail.com, zeynepbayramcavus@icloud.com, mbayramcavus@icloud.com, mebayramcavus@icloud.com
+- **TestFlight test kullanıcıları:** test ekibi (adresler depoda durmaz: App Store Connect › "Mr. Anduv! Testçileri")
 - **İnceleme notu (Review Notes):** "Kurt Yolu is a fully offline story RPG inspired by Turkic mythology. Tap to walk, tap characters to talk. In battles choose Strike, Spare, Talk or Items, and drag the wolf icon to dodge attacks. No login, no ads, no data collection. The game is a free download; the first part is open, and a one-time in-app purchase (Full Version, $1.99, non-consumable) unlocks the rest and can be restored from Settings ("Restore purchase")."
 - **Telif:** © 2026 Emre Anduv
