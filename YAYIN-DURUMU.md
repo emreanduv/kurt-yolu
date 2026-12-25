@@ -23,7 +23,7 @@
 
 ## 18 Ekim 2026 durumu
 - App Store: 1.0.0 (build 9) incelemeye gönderildi — "Waiting for Review". Otomatik yayın açık.
-- TestFlight: iç grup (emreanduv@hotmail.com) tüm buildlere erişir; dış grup "Mr. Anduv! Testçiler" (4 kişi) build 7 ile beta incelemesinde.
+- TestFlight: iç grup (Emre) tüm buildlere erişir; dış grup "Mr. Anduv! Testçiler" (4 kişi) build 7 ile beta incelemesinde.
 - Google Play: dahili test yayında (1.0.0, sürüm 5), liste "Kurt Yolu Testçiler". Mağaza girişi, içerik derecelendirmesi (PEGI 7) ve beyanlar dolduruldu; Yayın özetinde "9 değişikliği incelemeye gönder" onayı bekliyor.
 - Üretime çıkış için kişisel hesap kuralı: 12 test kullanıcısıyla 14 gün kapalı test.
 - 1.1 (Dede Korkut ve Oğuz yiğitleri) `surum-1.1` dalında hazır; 1.0 onaylanınca gönderilecek.
