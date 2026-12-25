@@ -13,7 +13,7 @@ Genç Temür ile kurdu Bozbörü'nün Altay'a uzanan destanı. Her dövüşte vu
 | Audience | Her yaş, gündelik oyuncu; Türkçe + İngilizce |
 | Platforms and input | iOS, Android, (Steam, Quest uygun olanlarda) · Dokunmatik; klasik kumanda; WASD/oklar |
 | Session | ~3,5 saat; bölüm 20–40 dk |
-| Engine | Phaser 3 + Vite, Capacitor; ayrıca `unity/` ve `unreal/` iskeleti (G115) |
+| Engine | Phaser 3 + Vite, Capacitor |
 | Scope | Yayında / yayına hazırlanıyor; 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm) |
 | References | Seçimli dövüşlü RPG'ler (bağışlama), Dede Korkut hikâyeleri |
 
