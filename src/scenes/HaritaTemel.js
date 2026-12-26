@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { dukkanAc } from '../dukkan.js';
-import { W, H, RENK, yazi, buton } from '../theme.js';
+import { W, H, RENK, yazi, sigdir, buton } from '../theme.js';
 import { D, kaydet } from '../state.js';
 import { Diyalog } from '../dialog.js';
 import { SFX, muzik, sesAcik, sesDegistir, vox } from '../ses.js';
@@ -57,11 +57,11 @@ export class HaritaTemel extends Phaser.Scene {
     this.canYazi = yazi(this, 12, 11, '', 15, '#f3e6c8', { fontStyle: 'bold' });
     this.bolgeYazi = yazi(this, W - 12, 11, this.bolgeAdi || '', 14, '#e0a83a').setOrigin(1, 0);
     this.gorevYazi = yazi(this, 12, 44, '', 12, '#f6d37a', { backgroundColor: '#120d08bb', padding: { x: 6, y: 3 } });
-    const sesYazi = yazi(this, W - 14, 46, sesAcik() ? '♪' : '✕', 18, '#e0a83a', { fontStyle: 'bold' }).setOrigin(1, 0)
+    const sesYazi = yazi(this, W - 14, 46, sesAcik() ? '♪' : '✕', 18, '#e0a83a', { fontStyle: 'bold', strokeThickness: 7 }).setOrigin(1, 0)
       .setScrollFactor(0).setInteractive({ useHandCursor: true });
     sesYazi.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); this.sesTik = true; sesYazi.setText(sesDegistir() ? '♪' : '✕'); });
     // Mola: Devam, Nasıl Oynanır, Ayarlar, Ana Menü
-    const molaYazi = yazi(this, W - 44, 46, '❚❚', 16, '#e0a83a', { fontStyle: 'bold' }).setOrigin(1, 0)
+    const molaYazi = yazi(this, W - 44, 46, '❚❚', 16, '#e0a83a', { fontStyle: 'bold', strokeThickness: 7, padding: { bottom: 4 } }).setOrigin(1, 0)
       .setScrollFactor(0).setInteractive({ useHandCursor: true });
     molaYazi.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); this.sesTik = true; this.hedef = null; mola(this, () => this.anaMenuyeDon()); });
     ust.add([g, this.canYazi, this.bolgeYazi, this.gorevYazi, sesYazi, molaYazi]);
@@ -89,6 +89,7 @@ export class HaritaTemel extends Phaser.Scene {
   guncelleArayuz() {
     const d = D();
     this.canYazi?.setText(`❤ ${d.can}/${d.maxCan}  Kımız ${d.kimiz}  Akçe ${d.akce || 0}`);
+    if (this.bolgeYazi) sigdir(this.bolgeYazi, W - 32 - this.canYazi.width);   // kese dolunca bölge adıyla çakışmasın
     const satirlar = (this.gorevler || []).filter((g) => !g.kayit.bitti).map((g) => `◆ ${g.ad} ${g.kayit.alinan.length}/${g.toplam}`);
     if (this.ekSatir) satirlar.push(this.ekSatir);
     this.gorevYazi?.setText(satirlar.join('\n')).setVisible(satirlar.length > 0);
@@ -212,7 +213,7 @@ export class HaritaTemel extends Phaser.Scene {
   atlama(x, y, hx, hy, etiket = '⤴') {
     const isaret = this.add.image(x, y, 'parilti').setDepth(5).setTint(0x9fd0ef);
     this.tweens.add({ targets: isaret, scale: 1.5, duration: 600, yoyo: true, repeat: -1 });
-    this.add.text(x, y - 18, etiket, { fontSize: '14px', color: '#dff2ff' }).setOrigin(0.5).setDepth(5);
+    yazi(this, x, y - 18, etiket, 14, '#dff2ff').setOrigin(0.5).setDepth(5);
     const tk = { r: new Phaser.Geom.Rectangle(x - 22, y - 22, 44, 44), aktif: true };
     tk.fn = () => {
       this.hedef = null;

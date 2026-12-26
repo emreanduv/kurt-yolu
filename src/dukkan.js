@@ -49,15 +49,15 @@ export function dukkanAc(scene, bolge) {
     const g = scene.add.graphics();
     g.fillStyle(0x000000, 0.6).fillRect(0, 0, W, H);
     k.add(g);
-    k.add(yazi(scene, W / 2, 92, 'Seyyar Tüccar', 20, '#f6d37a', { fontFamily: BASLIK, fontStyle: 'bold' }).setOrigin(0.5, 0));
-    k.add(yazi(scene, W / 2, 124, `Kesende ${d.akce || 0} akçe`, 15, '#f3e6c8').setOrigin(0.5, 0));
+    k.add(yazi(scene, W / 2, 87, 'Seyyar Tüccar', 20, '#f6d37a', { fontFamily: BASLIK, fontStyle: 'bold' }).setOrigin(0.5, 0));
+    k.add(yazi(scene, W / 2, 117, `Kesende ${d.akce || 0} akçe`, 15, '#f3e6c8').setOrigin(0.5, 0));
     let y = 168;
     const satir = (metin, fiyat, al, pasif, not) => {
       const b = buton(scene, W / 2, y, W - 60, 40, `${metin}${fiyat != null ? `  ·  ${fiyat} akçe` : ''}`, al, { boyut: 13 });
       if (pasif) b.pasif(true);
       k.add(b);
       if (not) k.add(yazi(scene, W / 2, y + 22, not, 11, '#c9b98f').setOrigin(0.5, 0));
-      y += not ? 58 : 48;
+      y += not ? 64 : 48;
     };
     const ode = (fiyat, fn, metin) => () => {
       if ((d.akce || 0) < fiyat) { SFX.bagisFail?.(); return ciz('Akçen yetmiyor.'); }

@@ -40,13 +40,29 @@ export const RENK = {
 export const YAZI = '"Trebuchet MS", "Segoe UI", Verdana, sans-serif';
 export const BASLIK = 'Georgia, "Times New Roman", serif';
 
+// Okunurluk (G154): yazı çoğu zaman doğrudan sahnenin (çadır, kar, su, ay) üstüne düşer. Harfin çevresine boyuyla orantılı koyu kontur konur;
+// böylece açık renk yazı her zeminde okunur. Koyu panelin üstünde kontur zeminle birleşir, görünmez. Kendi zemini olan düğme konturu kapatır.
+export const KONTUR = '#120d08';
+const konturKalinlik = (boyut) => Math.max(4, Math.min(10, Math.round(boyut * 0.34)));
+
 export function yazi(scene, x, y, metin, boyut = 16, renk = '#f3e6c8', ekstra = {}) {
+  const kalin = ekstra.strokeThickness ?? konturKalinlik(boyut);
   return scene.add.text(x, y, metin, {
     fontFamily: YAZI,
     fontSize: boyut + 'px',
     color: renk,
+    stroke: KONTUR,
+    strokeThickness: kalin,
     ...ekstra,
+    lineSpacing: (ekstra.lineSpacing ?? 0) - kalin,   // Phaser konturu satır yüksekliğine katar; satır aralığı eskisi gibi kalsın
   });
+}
+
+// Yazı ayrılan yere sığmıyorsa (çoğu zaman İngilizcesi) taşıp çerçeveye ya da komşu yazıya binmesin: o kadar küçülür
+export function sigdir(t, enFazla) {
+  t.setScale(1);
+  if (t.width > enFazla) t.setScale(enFazla / t.width);
+  return t;
 }
 
 // Oyun tarzı buton: altın çerçeveli koyu panel
@@ -61,7 +77,10 @@ export function buton(scene, x, y, w, h, metin, onClick, opts = {}) {
     g.strokeRoundedRect(-w / 2, -h / 2, w, h, 8);
   };
   ciz(false);
-  const t = yazi(scene, 0, 0, metin, opts.boyut ?? 16, opts.renk ?? '#f6d37a', { fontStyle: 'bold', align: 'center' }).setOrigin(0.5);
+  const t = yazi(scene, 0, 0, metin, opts.boyut ?? 16, opts.renk ?? '#f6d37a', { fontStyle: 'bold', align: 'center', strokeThickness: 0 }).setOrigin(0.5);
+  const yaz = t.setText;
+  t.setText = (m) => { yaz.call(t, m); return sigdir(t, w - 12); };
+  sigdir(t, w - 12);
   c.add([g, t]);
   c.setSize(w, h);
   c.setInteractive({ useHandCursor: true });
@@ -72,7 +91,7 @@ export function buton(scene, x, y, w, h, metin, onClick, opts = {}) {
   c.on('pointerup', (p, lx, ly, ev) => { ev?.stopPropagation?.(); ciz(false); if (!basildi) return; basildi = false; if (!opts.sessiz) SFX.tikla(); onClick && onClick(); });
   c.etiket = t;
   (scene.__butonlar ||= []).push(c);   // klasik kumanda ve gerçek kumanda bu düğmeler arasında gezinir (kumanda.js)
-  c.pasif = (v) => { c.setAlpha(v ? 0.62 : 1); v ? c.disableInteractive() : c.setInteractive({ useHandCursor: true }); };
+  c.pasif = (v) => { c.setAlpha(v ? 0.7 : 1); v ? c.disableInteractive() : c.setInteractive({ useHandCursor: true }); };
   return c;
 }
 

@@ -112,15 +112,17 @@ export class BolumSonu extends Phaser.Scene {
     const d = D(), b = BOLUMLER[this.bolum];
     this.temur.setPosition(this.boru.x, 395);
     const p = this.add.graphics();
-    p.fillStyle(0x1a110a, 0.94).fillRoundedRect(20, 40, W - 40, 300, 12);
-    p.lineStyle(2, RENK.altin).strokeRoundedRect(20, 40, W - 40, 300, 12);
     yazi(this, W / 2, 66, `${this.bolum}. BÖLÜM TAMAMLANDI (${this.bolum}/6)`, 20, '#f6d37a', { fontFamily: BASLIK, fontStyle: 'bold' }).setOrigin(0.5).setFontSize(18);
     yazi(this, W / 2, 96, b.ad, 15, '#c9b98f', { fontStyle: 'italic' }).setOrigin(0.5);
     const yol = d.tore >= d.kilic ? 'Töre yolu' : 'Kılıç yolu';
     const ys = d.yoldaslar.length ? d.yoldaslar.map((i) => YOLDAS_ADI[i]).join(', ') : 'Yok';
     const yg = (d.yigitler || []).length ? d.yigitler.map((i) => YIGITLER[i].ad).join(', ') : 'Yok';
-    yazi(this, 40, 122, `Bağışlanan: ${d.tore}   Yenilen: ${d.kilic}\nYolun: ${yol}\nYoldaşlar: ${ys}\nYiğitler: ${yg}\nCan: ${d.maxCan}   Güç: ×${d.guc.toFixed(1)}   Akçe: ${d.akce || 0}`, 15, '#f3e6c8',
+    const oz = yazi(this, 40, 122, `Bağışlanan: ${d.tore}   Yenilen: ${d.kilic}\nYolun: ${yol}\nYoldaşlar: ${ys}\nYiğitler: ${yg}\nCan: ${d.maxCan}   Güç: ×${d.guc.toFixed(1)}   Akçe: ${d.akce || 0}`, 15, '#f3e6c8',
       { lineSpacing: 8, wordWrap: { width: W - 80 } });
+    // Yoldaş ve yiğit çoğalınca yazı kutudan taşıp sahnenin üstüne düşüyordu: kutu yazının boyuna uzar
+    const ky = Math.max(300, oz.y + oz.height + 12 - 40);
+    p.fillStyle(0x1a110a, 0.94).fillRoundedRect(20, 40, W - 40, ky, 12);
+    p.lineStyle(2, RENK.altin).strokeRoundedRect(20, 40, W - 40, ky, 12);
 
     buton(this, W / 2, 500, 250, 52, `Devam: ${b.sonrakiAd}`, () => {
       // 1. bölüm sonu: Tam Sürüm (G70) — kibarca, bölüm bittikten sonra

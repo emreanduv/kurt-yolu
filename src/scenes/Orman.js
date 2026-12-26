@@ -50,7 +50,7 @@ export class Orman extends HaritaTemel {
     if (!D().bayrak.tepegoz) {
       const tg = this.add.image(260, 250, 'tepegoz').setOrigin(0.5, 1).setDepth(250).setScale(1.6);
       this.tweens.add({ targets: tg, scaleY: 1.65, duration: 1400, yoyo: true, repeat: -1 });
-      yazi(this, 260, 120, '!', 26, '#e04a3a', { fontStyle: 'bold' }).setOrigin(0.5).setDepth(251);
+      yazi(this, 260, 120, '!', 26, '#ff6a4a', { fontStyle: 'bold' }).setOrigin(0.5).setDepth(251);
       this.tetik(170, 230, 180, 120, () => {
         const ileri = DUSMANLAR.some(([id]) => !D().yenilenler.includes(id));
         const satir = ileri

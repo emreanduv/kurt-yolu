@@ -267,12 +267,12 @@ function stil() {
       repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 7px),
       repeating-linear-gradient(65deg,rgba(0,0,0,.05) 0 3px,transparent 3px 9px),
       linear-gradient(#55585d,#3c3e42 60%,#2e3033)}
-  .km-tamga{position:absolute;left:50%;top:7px;transform:translateX(-50%);color:#c9973a;opacity:.55;font:bold 12px Georgia,serif;letter-spacing:6px;white-space:nowrap}
+  .km-tamga{position:absolute;left:50%;top:7px;transform:translateX(-50%);color:#ffe9b0;font:bold 12px Georgia,serif;letter-spacing:6px;white-space:nowrap}
   .km-hac{position:absolute;left:20px;top:32px;width:132px;height:132px}
   .km-hac i{position:absolute;background:#1d1e20;border:2px solid #8a8d92;box-sizing:border-box}
   .km-hac i.d{left:44px;top:0;width:44px;height:132px;border-radius:8px}
   .km-hac i.y{left:0;top:44px;width:132px;height:44px;border-radius:8px}
-  .km-hac b{position:absolute;color:#c9973a;font-size:16px;line-height:1}
+  .km-hac b{position:absolute;background:#1d1e20;color:#c9973a;font-size:16px;line-height:1}
   .km-hac .b1{left:58px;top:10px}.km-hac .b2{left:58px;bottom:10px}.km-hac .b3{left:10px;top:58px}.km-hac .b4{right:10px;top:58px}
   .km-hac.on-yukari .b1,.km-hac.on-asagi .b2,.km-hac.on-sol .b3,.km-hac.on-sag .b4{color:#fff1b8}
   .km-dug{position:absolute;width:66px;height:66px;border-radius:50%;border:3px solid #c9973a;color:#f6d37a;font:bold 26px Georgia,serif;
@@ -289,7 +289,7 @@ function stil() {
   .km-kabuk.yan .km-dug.b{right:calc(env(safe-area-inset-right) + 98px);top:calc(50% - 6px)}
   .km-kabuk.yan .km-menu{left:calc(env(safe-area-inset-left) + 90px);bottom:calc(12px + env(safe-area-inset-bottom))}
   .km-kabuk.yan .km-imza{right:calc(env(safe-area-inset-right) + 14px);bottom:calc(14px + env(safe-area-inset-bottom))}
-  .km-imza{position:absolute;right:18px;bottom:calc(16px + env(safe-area-inset-bottom));color:#c9973a;opacity:.6;font:italic 10px Georgia,serif}`;
+  .km-imza{position:absolute;right:18px;bottom:calc(16px + env(safe-area-inset-bottom));color:#ffe9b0;font:italic 10px Georgia,serif}`;
   document.head.appendChild(s);
 }
 function kabukKur() {

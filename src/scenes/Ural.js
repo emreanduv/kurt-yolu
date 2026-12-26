@@ -54,7 +54,7 @@ export class Ural extends HaritaTemel {
     if (!D().yenilenler.includes('ural_bahadir')) {
       const b = this.add.image(260, 260, 'bahadir').setOrigin(0.5, 1).setDepth(260).setScale(1.5);
       this.tweens.add({ targets: b, scaleY: 1.55, duration: 1200, yoyo: true, repeat: -1 });
-      yazi(this, 260, 160, '!', 26, '#e04a3a', { fontStyle: 'bold' }).setOrigin(0.5).setDepth(261);
+      yazi(this, 260, 160, '!', 26, '#ff6a4a', { fontStyle: 'bold' }).setOrigin(0.5).setDepth(261);
       this.tetik(170, 240, 180, 110, () => {
         this.diyalog.goster([{ kim: 'Demir Bahadır', metin: 'Dur! Karaçor Han\'ın geçidinden kimse geçemez. Hele bir kurtla hiç!' }],
           () => this.dovus('bahadir', 'ural_bahadir'));
