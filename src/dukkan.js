@@ -36,14 +36,18 @@ export function dukkanAc(scene, bolge) {
   const bi = Math.max(0, BOLGE_SIRA.indexOf(bolge));
   scene.kilit = true; scene.hedef = null;
   const k = scene.add.container(0, 0).setScrollFactor(0).setDepth(9500);
-  const kapat = () => { k.destroy(); scene.kilit = false; scene.guncelleArayuz?.(); kaydet(); };
+  // pencerenin dışına dokununca da kapanır; basış da dışarıda başlamış olmalı (pencereyi açan dokunuş sayılmasın)
+  let alt = H, disarida = false;
+  const disi = (p) => p.x < 14 || p.x > W - 14 || p.y < 70 || p.y > alt;
+  const basti = (p) => { disarida = disi(p); };
+  const birakti = (p) => { if (disarida && disi(p)) kapat(); disarida = false; };
+  scene.input.on('pointerdown', basti); scene.input.on('pointerup', birakti);
+  const kapat = () => { scene.input.off('pointerdown', basti); scene.input.off('pointerup', birakti); k.destroy(); scene.kilit = false; scene.guncelleArayuz?.(); kaydet(); };
   const ciz = (mesaj = '') => {
     k.removeAll(true);
     const d = D();
     const g = scene.add.graphics();
     g.fillStyle(0x000000, 0.6).fillRect(0, 0, W, H);
-    g.fillStyle(0x1a110a, 0.97).fillRoundedRect(14, 70, W - 28, H - 140, 12);
-    g.lineStyle(2, RENK.altin).strokeRoundedRect(14, 70, W - 28, H - 140, 12);
     k.add(g);
     k.add(yazi(scene, W / 2, 92, 'Seyyar Tüccar', 20, '#f6d37a', { fontFamily: BASLIK, fontStyle: 'bold' }).setOrigin(0.5, 0));
     k.add(yazi(scene, W / 2, 124, `Kesende ${d.akce || 0} akçe`, 15, '#f3e6c8').setOrigin(0.5, 0));
@@ -67,8 +71,15 @@ export function dukkanAc(scene, bolge) {
     const z = ZIRH[(d.zirh || 0) + 1];
     if (z) satir(z.bolge <= bi ? `${z.ad} (hasar −${z.azalt})` : `${z.ad} · ileride`, z.bolge <= bi ? z.fiyat : null, ode(z.fiyat, () => { d.zirh = (d.zirh || 0) + 1; }, `${z.ad} giydin. Aldığın hasar azaldı.`), z.bolge > bi, `Şimdiki: ${ZIRH[d.zirh || 0].ad}`);
     if (!d.tilsim) satir(TILSIM.bolge <= bi ? `${TILSIM.ad} (${TILSIM.aciklama})` : `${TILSIM.ad} · ileride`, TILSIM.bolge <= bi ? TILSIM.fiyat : null, ode(TILSIM.fiyat, () => { d.tilsim = true; }, 'Tılsımı boynuna taktın.'), TILSIM.bolge > bi);
-    if (mesaj) k.add(yazi(scene, W / 2, H - 120, mesaj, 13, '#f6d37a', { align: 'center', wordWrap: { width: W - 60 } }).setOrigin(0.5, 0));
-    k.add(buton(scene, W / 2, H - 92, 140, 38, '✕ Kapat', kapat, { boyut: 14 }));
+    if (mesaj) k.add(yazi(scene, W / 2, y - 14, mesaj, 13, '#f6d37a', { align: 'center', wordWrap: { width: W - 60 } }).setOrigin(0.5, 0));
+    y += 36;   // mesaj satırı
+    k.add(buton(scene, W / 2, y, 160, 44, '✕ Kapat', kapat, { boyut: 15 }));
+    alt = y + 22 + 16;
+    g.fillStyle(0x1a110a, 0.97).fillRoundedRect(14, 70, W - 28, alt - 70, 12);
+    g.lineStyle(2, RENK.altin).strokeRoundedRect(14, 70, W - 28, alt - 70, 12);
+    // Phaser dokunma alanını kabın değil, nesnenin kendi kaydırma çarpanıyla hesaplar: çocuklara da 0 verilmezse harita
+    // kaydıkça düğmeler göründükleri yerde olmaz ve pencere kapanmaz (Emre, 26 Aralık 2026)
+    k.setScrollFactor(0, 0, true);
     scene.guncelleArayuz?.();
   };
   ciz();
