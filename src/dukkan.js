@@ -63,8 +63,13 @@ export function dukkanAc(scene, bolge) {
       if (not) k.add(yazi(scene, W / 2, y + 22, not, 11, '#c9b98f').setOrigin(0.5, 0));
       y += not ? 58 : 48;
     };
+    // hızlı çift basış iki mal almasın: her alıştan sonra 250 ms alış sayılmaz (klavye, kol, fare, dokunma hepsi buradan geçer).
+    // Basışın işlendiği an değil yapıldığı an ölçülür: oyun yavaşlayıp ikinci basışı geç işlerse de tek mal alınır (kolda olay yok, o anki saat)
     const ode = (fiyat, fn, metin) => () => {
+      const an = window.event?.timeStamp || performance.now();
+      if (an < (scene.alisBekle || 0)) return;
       if ((d.akce || 0) < fiyat) { SFX.bagisFail?.(); return ciz('Akçen yetmiyor.'); }
+      scene.alisBekle = an + 250;
       d.akce -= fiyat; fn(); SFX.iyiles?.(); kaydet(); ciz(metin);
     };
     for (const e of ERZAK.filter((e) => (e.bolge ?? 0) <= bi)) {
