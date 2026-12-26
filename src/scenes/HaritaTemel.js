@@ -59,11 +59,12 @@ export class HaritaTemel extends Phaser.Scene {
     this.gorevYazi = yazi(this, 12, 44, '', 12, '#f6d37a', { backgroundColor: '#120d08bb', padding: { x: 6, y: 3 } });
     const sesYazi = yazi(this, W - 14, 46, sesAcik() ? '♪' : '✕', 18, '#e0a83a', { fontStyle: 'bold' }).setOrigin(1, 0)
       .setScrollFactor(0).setInteractive({ useHandCursor: true });
-    sesYazi.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); this.sesTik = true; sesYazi.setText(sesDegistir() ? '♪' : '✕'); });
+    sesYazi.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); this.basisYok = true; sesYazi.setText(sesDegistir() ? '♪' : '✕'); });
+    // basisYok: ♪ ya da ❚❚ üstünde başlayan basışta parmak kaysa da Temür yürümez; sonraki dokunuş (dokun) kendisi sıfırlar
     // Mola: Devam, Nasıl Oynanır, Ayarlar, Ana Menü
     const molaYazi = yazi(this, W - 44, 46, '❚❚', 16, '#e0a83a', { fontStyle: 'bold' }).setOrigin(1, 0)
       .setScrollFactor(0).setInteractive({ useHandCursor: true });
-    molaYazi.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); this.sesTik = true; this.hedef = null; mola(this, () => this.anaMenuyeDon()); });
+    molaYazi.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); this.basisYok = true; this.hedef = null; mola(this, () => this.anaMenuyeDon()); });
     ust.add([g, this.canYazi, this.bolgeYazi, this.gorevYazi, sesYazi, molaYazi]);
     this.guncelleArayuz();
   }
@@ -145,7 +146,6 @@ export class HaritaTemel extends Phaser.Scene {
     // pencereyi kapatan dokunuşun hızlı ikincisi Temür'ü yürütmesin (parmak kaysa da)
     this.basisYok = performance.now() < (this.dokunBekle || 0);
     if (this.basisYok) return;
-    if (this.sesTik) { this.sesTik = false; return; }
     if (this.kilit || this.diyalog.acik) return;
     // Bir kişiye mi dokunuldu?
     for (const k of this.kisiler) {

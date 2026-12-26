@@ -69,7 +69,11 @@ function olay(tus) {
   const liste = dugmeler(s);
   if (liste.length) {
     if (YON.includes(tus)) return odakTasi(s, liste, tus);
-    if (tus === 'a') return tikla(odakGecerli(s, liste));
+    if (tus === 'a') {
+      // tüccar yeni açıldı: konuşmayı hızlı geçen basışlar mal almasın; her erken basış beklemeyi uzatır (dukkan.js)
+      if (performance.now() < (s.dukkanBekle || 0)) { s.dukkanBekle = performance.now() + 400; return; }
+      return tikla(odakGecerli(s, liste));
+    }
     if (tus === 'b') { const kapat = liste.find((b) => KAPAT.test(b.etiket?.text || '')); if (kapat) tikla(kapat); return; }
     return;
   }

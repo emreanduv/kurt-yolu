@@ -89,5 +89,14 @@ export function dukkanAc(scene, bolge) {
     scene.guncelleArayuz?.();
   };
   ciz();
+  // konuşmayı hızlı geçen oyuncu mal almasın: son basıştan 400 ms geçene dek dokunuş da A da (kumanda.js) sayılmaz
+  scene.dukkanBekle = performance.now() + 400;
+  const ortu = scene.add.zone(0, 0, W, H).setOrigin(0).setScrollFactor(0).setInteractive();
+  ortu.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); scene.dukkanBekle = performance.now() + 400; });
+  k.add(ortu);
+  const say = scene.time.addEvent({ delay: 30, loop: true, callback: () => {
+    if (ortu.active && performance.now() < scene.dukkanBekle) return;
+    say.remove(); if (ortu.active) ortu.destroy();
+  } });
   ipucu(scene, 'dukkan');
 }
