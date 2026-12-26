@@ -1,3 +1,9 @@
-Traveling Merchant fixed: once the window opened, the Close and buy buttons did not respond and the game got stuck there. The buttons work again, and tapping outside the window also closes it.
+Quick or double presses at the Traveling Merchant no longer buy anything by accident.
+
+The Traveling Merchant window closes reliably; the Close and buy buttons work, and tapping outside also closes it.
+
+The A button on a controller works at the Merchant. Esc, Start and the Android back button close the open window first.
+
+When deleting a save, Cancel is now the first choice, so it is harder to delete by mistake.
 
 Disabled buttons are easier to read.
