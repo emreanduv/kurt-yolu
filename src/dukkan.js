@@ -33,18 +33,22 @@ export const tilsimCarpani = () => (D().tilsim ? 1.3 : 1);
 export const akceOdulu = (y) => Math.round(y.can / 2 + y.hasar * 2 + (y.boss ? 25 : 0) + (y.final ? 60 : 0));
 
 export function dukkanAc(scene, bolge) {
+  if (scene.__dukkan?.active) return;   // üst üste iki pencere açılmasın
   const bi = Math.max(0, BOLGE_SIRA.indexOf(bolge));
   scene.kilit = true; scene.hedef = null;
   const k = scene.add.container(0, 0).setScrollFactor(0).setDepth(9500);
+  scene.__dukkan = k;
   // pencerenin dışına dokununca da kapanır; basış da dışarıda başlamış olmalı (pencereyi açan dokunuş sayılmasın)
-  let alt = H, disarida = false;
+  let alt = H, disarida = false, satirlar = [];
   const disi = (p) => p.x < 14 || p.x > W - 14 || p.y < 70 || p.y > alt;
   const basti = (p) => { disarida = disi(p); };
   const birakti = (p) => { if (disarida && disi(p)) kapat(); disarida = false; };
   scene.input.on('pointerdown', basti); scene.input.on('pointerup', birakti);
-  const kapat = () => { scene.input.off('pointerdown', basti); scene.input.off('pointerup', birakti); k.destroy(); scene.kilit = false; scene.guncelleArayuz?.(); kaydet(); };
+  const kapat = () => { scene.input.off('pointerdown', basti); scene.input.off('pointerup', birakti); k.destroy(); scene.kilit = false; scene.dokunBekle = performance.now() + 400; scene.guncelleArayuz?.(); kaydet(); };
   const ciz = (mesaj = '') => {
-    k.removeAll(true);
+    // kumandayla gezen oyuncunun seçimi, alışverişten sonra aynı satırda kalsın
+    const odakSira = scene.__odak ? satirlar.indexOf(scene.__odak) : -1;
+    k.removeAll(true); satirlar = [];
     const d = D();
     const g = scene.add.graphics();
     g.fillStyle(0x000000, 0.6).fillRect(0, 0, W, H);
@@ -55,7 +59,7 @@ export function dukkanAc(scene, bolge) {
     const satir = (metin, fiyat, al, pasif, not) => {
       const b = buton(scene, W / 2, y, W - 60, 40, `${metin}${fiyat != null ? `  ·  ${fiyat} akçe` : ''}`, al, { boyut: 13 });
       if (pasif) b.pasif(true);
-      k.add(b);
+      k.add(b); satirlar.push(b);
       if (not) k.add(yazi(scene, W / 2, y + 22, not, 11, '#c9b98f').setOrigin(0.5, 0));
       y += not ? 58 : 48;
     };
@@ -73,7 +77,9 @@ export function dukkanAc(scene, bolge) {
     if (!d.tilsim) satir(TILSIM.bolge <= bi ? `${TILSIM.ad} (${TILSIM.aciklama})` : `${TILSIM.ad} · ileride`, TILSIM.bolge <= bi ? TILSIM.fiyat : null, ode(TILSIM.fiyat, () => { d.tilsim = true; }, 'Tılsımı boynuna taktın.'), TILSIM.bolge > bi);
     if (mesaj) k.add(yazi(scene, W / 2, y - 14, mesaj, 13, '#f6d37a', { align: 'center', wordWrap: { width: W - 60 } }).setOrigin(0.5, 0));
     y += 36;   // mesaj satırı
-    k.add(buton(scene, W / 2, y, 160, 44, '✕ Kapat', kapat, { boyut: 15 }));
+    const kapatDugme = buton(scene, W / 2, y, 160, 44, '✕ Kapat', kapat, { boyut: 15 });
+    k.add(kapatDugme); satirlar.push(kapatDugme);
+    if (odakSira >= 0) scene.__odak = satirlar.slice(odakSira).find((b) => b.input?.enabled) || kapatDugme;
     alt = y + 22 + 16;
     g.fillStyle(0x1a110a, 0.97).fillRoundedRect(14, 70, W - 28, alt - 70, 12);
     g.lineStyle(2, RENK.altin).strokeRoundedRect(14, 70, W - 28, alt - 70, 12);

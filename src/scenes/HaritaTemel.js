@@ -47,7 +47,7 @@ export class HaritaTemel extends Phaser.Scene {
 
     this.rehberBekle();
     this.input.on('pointerdown', (p) => this.dokun(p));
-    this.input.on('pointermove', (p) => { if (p.isDown && !this.kilit && !this.diyalog.acik) this.hedef = { x: p.worldX, y: p.worldY }; });
+    this.input.on('pointermove', (p) => { if (p.isDown && !this.basisYok && !this.kilit && !this.diyalog.acik) this.hedef = { x: p.worldX, y: p.worldY }; });
   }
 
   arayuz() {
@@ -142,6 +142,9 @@ export class HaritaTemel extends Phaser.Scene {
   tetik(x, y, w, h, fn) { this.tetikler.push({ r: new Phaser.Geom.Rectangle(x, y, w, h), fn, aktif: true }); }
 
   dokun(p) {
+    // pencereyi kapatan dokunuşun hızlı ikincisi Temür'ü yürütmesin (parmak kaysa da)
+    this.basisYok = performance.now() < (this.dokunBekle || 0);
+    if (this.basisYok) return;
     if (this.sesTik) { this.sesTik = false; return; }
     if (this.kilit || this.diyalog.acik) return;
     // Bir kişiye mi dokunuldu?

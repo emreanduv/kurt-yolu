@@ -273,6 +273,16 @@ export function mola(scene, anaMenuyeDon) {
   ac();
 }
 
+/* ---- Android geri tuşu, ana menüde (G158): oyun sorusuz kapanmaz ---- */
+export function cikisSor(scene) {
+  if (document.querySelector('.kr-perde')) return;
+  const durdu = dur(scene);
+  const p = perde(`<h2>Oyundan çıkılsın mı?</h2><p class="soluk">Destanın kendiliğinden kaydedilir.</p>
+    <div class="kr-yan"><button class="kr-btn" data-a="hayir">Oyunda kal</button><button class="kr-btn sade" data-a="evet">Çık</button></div>`);
+  bagla(p, '[data-a="hayir"]', () => { p.remove(); surdur(scene, durdu); });
+  bagla(p, '[data-a="evet"]', () => { p.remove(); surdur(scene, durdu); window.MrAndroid?.cik(); });
+}
+
 /* ---- paylaş: telefonun paylaşım menüsü, yoksa tarayıcınınki, yoksa panoya kopyala ---- */
 export async function paylas(metin) {
   metin ||= 'Kurt Yolu: Temür ile kurdu Bozbörü\'nün Altay\'a uzanan destanı. Vur, bağışla ya da töreyle konuş; Dede Korkut da yolda!';

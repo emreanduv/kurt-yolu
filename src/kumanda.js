@@ -14,6 +14,8 @@
    Hiçbir veri toplanmaz; seçim yalnız bu cihazda saklanır.
    Not: her oyunun klasik kumandası kendi kimliğiyle çizilir (Kurt Yolu: kurt postu grisi, keçe ve Göktürk tamgalı altın çerçeve). */
 
+import { cikisSor } from './rehber.js';
+
 const AYAR = 'kurt-yolu-kumanda';
 const oku = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
 const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* depolama yok */ } };
@@ -35,6 +37,7 @@ const oyun = () => (typeof window !== 'undefined' ? window.__oyun : null);
 const perdeAcik = () => { const l = document.querySelectorAll('.kr-perde'); return l[l.length - 1] || null; };
 
 /* ---------- yön birleşimi ---------- */
+const KAPAT = /Kapat|Vazgeç|Close|Cancel/;
 const YON = ['yukari', 'asagi', 'sol', 'sag'];
 function yonGuncelle() {
   for (const y of YON) {
@@ -61,14 +64,13 @@ function olay(tus) {
   if (tus === 'menu') return molaAc(s);
   if (s.diyalog?.acik) { if (tus === 'a' || tus === 'b') s.diyalog.ilerle(); return; }
   if (haritaMi(s)) {
-    if (tus === 'a') return haritaEtkiles(s);
-    if (!dugmeler(s).length) return;   // tüccar gibi bir pencere açıksa aşağıdaki düğme gezintisine düş
+    if (!dugmeler(s).length) { if (tus === 'a') haritaEtkiles(s); return; }   // tüccar penceresi açıksa aşağıdaki düğme gezintisine düş
   }
   const liste = dugmeler(s);
   if (liste.length) {
     if (YON.includes(tus)) return odakTasi(s, liste, tus);
     if (tus === 'a') return tikla(odakGecerli(s, liste));
-    if (tus === 'b') { const kapat = liste.find((b) => /Kapat|Vazgeç|Close|Cancel/.test(b.etiket?.text || '')); if (kapat) tikla(kapat); return; }
+    if (tus === 'b') { const kapat = liste.find((b) => KAPAT.test(b.etiket?.text || '')); if (kapat) tikla(kapat); return; }
     return;
   }
   // düğme yoksa: "dokun" bekleyen an (VUR çubuğu, mesajın sonu) — A bir dokunuş sayılır
@@ -160,11 +162,12 @@ function molaAc(s) {
   const ara = (l) => { for (const o of l || []) { if (o.text === '❚❚' && o.input?.enabled) return o; const ic = o.list && ara(o.list); if (ic) return ic; } return null; };
   const m = ara(s.children?.list);
   if (m) m.emit('pointerdown', sahteIsaretci(s), 0, 0, sahteOlay);
+  return !!m;
 }
 
 /* ---------- harita: A ile yanındaki kişiyle konuş ---------- */
 function haritaEtkiles(s) {
-  if (s.kilit) return;
+  if (s.kilit || performance.now() < (s.dokunBekle || 0)) return;   // pencereyi kapatan A'nın ikinci basışı konuşma açmasın
   let en = null, enM = Infinity;
   for (const k of s.kisiler) {
     if (!k.img?.active || !k.img.visible) continue;
@@ -180,6 +183,8 @@ function dongu(t) {
   const dt = Math.min(50, onceki ? t - onceki : 16); onceki = t;
   kolOku();
   const s = !perdeAcik() && ustSahne();
+  // tüccar penceresi kumandayla açıldıysa A'nın neyi seçeceği ilk andan görünsün
+  if (s && kumandaIzi && haritaMi(s) && !s.diyalog?.acik) { const l = dugmeler(s); if (l.length) odakGecerli(s, l); }
   const dx = (tut.sag ? 1 : 0) - (tut.sol ? 1 : 0), dy = (tut.asagi ? 1 : 0) - (tut.yukari ? 1 : 0);
   if (s && haritaMi(s) && !dugmeler(s).length) {
     if ((dx || dy) && !s.kilit && !s.diyalog?.acik) {
@@ -208,7 +213,8 @@ function perdeOlay(p, tus) {
   if (!o) { odakla(btn[0]); o = btn[0]; if (YON.includes(tus)) return; }
   if (tus === 'a') return o.click();
   if (tus === 'b' || tus === 'menu') {
-    const geri = ['geri', 'hayir', 'sonra', 'devam', 'tamam'].map((a) => p.querySelector(`[data-a="${a}"]`)).find(Boolean);
+    // 'sonra' önce: Tam Sürüm ekranında 'geri' satın alımı geri yükler
+    const geri = ['sonra', 'geri', 'hayir', 'devam', 'tamam'].map((a) => p.querySelector(`[data-a="${a}"]`)).find(Boolean);
     return geri && geri.click();
   }
   const r0 = o.getBoundingClientRect(), v = { yukari: [0, -1], asagi: [0, 1], sol: [-1, 0], sag: [1, 0] }[tus];
@@ -222,6 +228,21 @@ function perdeOlay(p, tus) {
     if (puan < enP) { enP = puan; en = b; }
   }
   if (en) odakla(en);
+}
+
+/* ---------- Android geri tuşu (G158): açık pencereyi kapatır, oyunda molayı açar, ana menüde "Oyundan çıkılsın mı?" ----------
+   MainActivity geri tuşunda window.mrGeri() çağırır; çıkış yalnız soruya "Çık" denince olur. */
+function geriTusu() {
+  if (document.getElementById('dilSoru')) return 'tamam';   // ilk açılıştaki dil sorusu atlanmaz
+  const ortak = document.querySelector('#bilOrtakH, .vtKapat');   // ortak pencereler
+  if (ortak) { ortak.click(); return 'tamam'; }
+  const p = perdeAcik();
+  if (p) { perdeOlay(p, 'b'); return 'tamam'; }
+  const s = ustSahne();
+  if (!s || s.scene.key === 'Boot') return 'tamam';
+  const kapat = dugmeler(s).find((b) => KAPAT.test(b.etiket?.text || ''));
+  if (kapat) tikla(kapat); else if (s.scene.key === 'Menu' || !molaAc(s)) cikisSor(s);
+  return 'tamam';
 }
 
 /* ---------- klavye ---------- */
@@ -399,5 +420,6 @@ export function kumandaBaslat() {
   window.addEventListener('gamepadconnected', () => { kumandaIzi = true; });
   kabukUygula();
   requestAnimationFrame(dongu);
+  window.mrGeri = geriTusu;
   window.__kumanda = { tut, klasikAcik, klasikDegistir, bas, ustSahne };   // test için
 }
