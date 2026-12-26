@@ -1,3 +1,9 @@
-Seyyar Tüccar düzeltildi: pencere açılınca Kapat ve satın alma düğmeleri çalışmıyor, oyun orada kalıyordu. Artık düğmeler çalışıyor, pencerenin dışına dokununca da kapanıyor.
+Seyyar Tüccar'da hızlı ya da çift basışla istemeden alışveriş olmuyor.
+
+Seyyar Tüccar penceresi takılmadan kapanıyor; Kapat ve satın alma düğmeleri çalışıyor, pencerenin dışına dokunmak da kapatıyor.
+
+Oyun kolunda A tuşu Tüccar'da çalışıyor. Esc, Start ve Android'de geri tuşu önce açık pencereyi kapatıyor.
+
+Kaydı silerken ilk seçenek artık Vazgeç; yanlışlıkla silmek zorlaştı.
 
 Pasif düğmeler daha okunur.
