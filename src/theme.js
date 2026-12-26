@@ -43,7 +43,7 @@ export const BASLIK = 'Georgia, "Times New Roman", serif';
 // Okunurluk (G154): yazı çoğu zaman doğrudan sahnenin (çadır, kar, su, ay) üstüne düşer. Harfin çevresine boyuyla orantılı koyu kontur konur;
 // böylece açık renk yazı her zeminde okunur. Koyu panelin üstünde kontur zeminle birleşir, görünmez. Kendi zemini olan düğme konturu kapatır.
 export const KONTUR = '#120d08';
-const konturKalinlik = (boyut) => Math.max(4, Math.min(10, Math.round(boyut * 0.34)));
+const konturKalinlik = (boyut) => Math.max(4, Math.min(10, Math.round(boyut * 0.4)));
 
 export function yazi(scene, x, y, metin, boyut = 16, renk = '#f3e6c8', ekstra = {}) {
   const kalin = ekstra.strokeThickness ?? konturKalinlik(boyut);
