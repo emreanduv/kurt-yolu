@@ -180,4 +180,7 @@ D3.update({
 "Geri yüklenecek satın alım bulunamadı.":"No purchase found to restore.",
 "Tam Sürüm geri yüklendi. Hayırlı yolculuklar!":"Full Version restored. Safe travels!",
 "Tam Sürüm açıldı. Hayırlı yolculuklar!":"Full Version unlocked. Safe travels!",
+"Oyundan çıkılsın mı?":"Leave the game?",
+"Oyunda kal":"Keep playing",
+"Çık":"Exit",
 })

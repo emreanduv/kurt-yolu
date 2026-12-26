@@ -218,7 +218,7 @@ function silOnay(geri) {
   const p = perde(`<h2>🗑 Verilerimi sil</h2>
     <p>Bu cihazdaki bütün Kurt Yolu verileri silinir: kayıtlı destanın (bölüm, yoldaşlar, seçimler), ses ayarı ve rehber. Bu işlem geri alınamaz.</p>
     <p class="soluk">Bu veriler zaten yalnızca bu cihazda duruyor; hiçbir yere gönderilmedi.</p>
-    <div class="kr-yan"><button class="kr-btn tehlike" data-a="evet">Evet, sil</button><button class="kr-btn sade" data-a="hayir">Vazgeç</button></div>`);
+    <div class="kr-yan"><button class="kr-btn sade" data-a="hayir">Vazgeç</button><button class="kr-btn tehlike" data-a="evet">Evet, sil</button></div>`);
   bagla(p, '[data-a="evet"]', async () => { await verileriSil(); p.remove(); tost('Verilerin silindi.'); setTimeout(() => location.reload(), 900); });
   bagla(p, '[data-a="hayir"]', () => { p.remove(); geri && geri(); });
 }
@@ -271,6 +271,16 @@ export function mola(scene, anaMenuyeDon) {
     bagla(p, '[data-a="menu"]', () => { p.remove(); surdur(scene, durdu); anaMenuyeDon && anaMenuyeDon(); });
   };
   ac();
+}
+
+/* ---- Android geri tuşu, ana menüde (G158): oyun sorusuz kapanmaz ---- */
+export function cikisSor(scene) {
+  if (document.querySelector('.kr-perde')) return;
+  const durdu = dur(scene);
+  const p = perde(`<h2>Oyundan çıkılsın mı?</h2><p class="soluk">Destanın kendiliğinden kaydedilir.</p>
+    <div class="kr-yan"><button class="kr-btn" data-a="hayir">Oyunda kal</button><button class="kr-btn sade" data-a="evet">Çık</button></div>`);
+  bagla(p, '[data-a="hayir"]', () => { p.remove(); surdur(scene, durdu); });
+  bagla(p, '[data-a="evet"]', () => { p.remove(); surdur(scene, durdu); window.MrAndroid?.cik(); });
 }
 
 /* ---- paylaş: telefonun paylaşım menüsü, yoksa tarayıcınınki, yoksa panoya kopyala ---- */
