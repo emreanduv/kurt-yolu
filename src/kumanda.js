@@ -15,6 +15,7 @@
    Not: her oyunun klasik kumandası kendi kimliğiyle çizilir (Kurt Yolu: kurt postu grisi, keçe ve Göktürk tamgalı altın çerçeve). */
 
 import { cikisSor } from './rehber.js';
+import { erkenBasis } from './dukkan.js';
 
 const AYAR = 'kurt-yolu-kumanda';
 const oku = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
@@ -70,9 +71,10 @@ function olay(tus) {
   if (liste.length) {
     if (YON.includes(tus)) return odakTasi(s, liste, tus);
     if (tus === 'a') {
-      // tüccar yeni açıldı: konuşmayı hızlı geçen basışlar mal almasın; her erken basış beklemeyi uzatır (dukkan.js)
-      if (performance.now() < (s.dukkanBekle || 0)) { s.dukkanBekle = performance.now() + 400; return; }
-      return tikla(odakGecerli(s, liste));
+      const o = odakGecerli(s, liste);
+      // tüccar yeni açıldı: konuşmayı hızlı geçen basışlar mal almasın (dukkan.js); Kapat seçiliyse bekletilmez
+      if (s.__dukkan?.active && o !== kapatDugmesi(s) && erkenBasis(s)) return;
+      return tikla(o);
     }
     if (tus === 'b') { const kapat = kapatDugmesi(s); if (kapat) tikla(kapat); return; }
     return;

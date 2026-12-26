@@ -1,6 +1,6 @@
 """Seyyar tüccar penceresi her bölgede GERÇEK dokunuşla kapanıyor mu? (Emre, 26 Aralık 2026: "Kaldı bu böyle ya")
 Ayrıca: A / Enter / oyun koluyla alışveriş ve görünür seçim, hızlı ikinci dokunuş, tek pencere, Android geri tuşu;
-konuşmayı hızlı geçen basışlar mal almaz; ♪ ve ❚❚ Temür'ü yürütmez, ardından gelen ilk dokunuş yutulmaz.
+konuşmayı hızlı ya da yarım saniyede bir geçen basışlar mal almaz; Kapat'a üst üste basınca kapanır; A, A kaydı silmez; ♪ ve ❚❚ Temür'ü yürütmez, ardından gelen ilk dokunuş yutulmaz.
 Beklemeler sabit süreye değil koşula bağlıdır (yoğun makinede de aynı sonuç).
 Kullanım: npx vite build && python3 araclar/tuccar-denetimi.py dist [Otag,Orman,...] [ekran-öneki]
 Harita kaydıkça düğmelerin dokunma alanı göründüğü yerden ayrılıyordu; bu yüzden haritanın kaydığı bölgeler önemlidir."""
@@ -49,12 +49,12 @@ KAPAT = "()=>{const s=__oyun.scene.getScenes(true)[0],b=(s.__butonlar||[]).filte
 KONUS = """()=>{const s=__oyun.scene.getScenes(true)[0],k=s.kisiler.find(k=>k.img.texture.key==='k_tuccar');s.hedef=null;
  s.temur.setPosition(k.img.x,k.img.y+18);s.cameras.main.centerOn(k.img.x,k.img.y);s.konus(k)}"""
 # tüccarla konuşmayı 150 ms arayla basarak (tur bir nokta ise oraya dokunarak; sayfa içinden, araya makine yükü girmesin) geçer, dükkân açıldıktan sonra 5 kez daha basar; en uzun ara da döner (makine takılırsa deneme geçersiz)
-HIZLI = """tur=>new Promise(r=>{const s=__oyun.scene.getScenes(true)[0];let son=0,en=0,sonra=0,n=0;
+HIZLI = """([tur,ara,kac])=>new Promise(r=>{const s=__oyun.scene.getScenes(true)[0];let son=0,en=0,sonra=0,n=0;
  const parmak=v=>{const t=new Touch({identifier:7,target:__oyun.canvas,clientX:tur[0],clientY:tur[1],pageX:tur[0],pageY:tur[1]});
   __oyun.canvas.dispatchEvent(new TouchEvent(v?'touchstart':'touchend',{touches:v?[t]:[],targetTouches:v?[t]:[],changedTouches:[t],bubbles:true,cancelable:true}))};
  const bas=v=>Array.isArray(tur)?parmak(v):tur==='kol'?window.__kol.buttons[0].pressed=v:tur==='klavye'?window.dispatchEvent(new KeyboardEvent(v?'keydown':'keyup',{code:'Enter'})):__kumanda.bas('pad','a',v);
  const f=()=>{const t=performance.now();if(son)en=Math.max(en,t-son);son=t;if(s.__dukkan?.active)sonra++;bas(true);
-  setTimeout(()=>{bas(false);if(sonra>=5||++n>60)setTimeout(()=>r({en,sonra}),60);else setTimeout(f,80)},70)};f()})"""
+  setTimeout(()=>{bas(false);if(sonra>=kac||++n>60)setTimeout(()=>r({en,sonra}),60);else setTimeout(f,ara-70)},70)};f()})"""
 USTYER = """ad=>{const s=__oyun.scene.getScenes(true)[0],c=__oyun.canvas.getBoundingClientRect(),f=c.width/__oyun.scale.width;
  const o=s.children.list.flatMap(o=>o.list||[]).find(o=>ad.includes(o.text)&&o.input);return[c.x+(o.x-o.width/2)*f,c.y+(o.y+o.height/2)*f]}"""
 SES = "()=>__oyun.scene.getScenes(true)[0].children.list.flatMap(o=>o.list||[]).find(o=>['♪','✕'].includes(o.text)&&o.input).text"
@@ -76,6 +76,13 @@ def kumanda_denetimi(b):
     r['menüde geri sorar'] = geri() == 'tamam' and perde('çıkılsın')
     geri(); r['ikinci geri kalır'] = perde('') and g.evaluate('__cik') == 0
     geri(); perde('çıkılsın'); g.evaluate("()=>document.querySelector('.kr-perde [data-a=evet]')?.click()"); r['Çık çıkar'] = olana(g, "()=>__cik===1")
+    # kayıt varken kumandanın ilk seçimi Devam Et; silme sorusunda Vazgeç: A, A hiçbir şeyi silmez
+    olana(g, "()=>__oyun.scene.getScenes(true)[0]?.__butonlar?.some(b=>b.etiket.text==='Devam Et')")
+    r['menüde seçim Devam Et'] = tk()['odak'] == 'Devam Et'
+    g.evaluate("()=>{const b=__oyun.scene.getScenes(true)[0].__butonlar.find(b=>b.etiket.text.includes('Ayarlar'));b.emit('pointerdown',{},0,0);b.emit('pointerup',{},0,0)}"); perde('Ayarlar')
+    g.evaluate("()=>document.querySelector('.kr-perde [data-a=sil]').click()"); perde('Verilerimi sil'); klavye('Enter')
+    r['silmede A vazgeçer'] = perde('Ayarlar') and g.evaluate("()=>!!localStorage.getItem('kurt-yolu-kayit-v1')")
+    geri(); perde('')
     klavye('ArrowDown')
     olana(g, "()=>__oyun.scene.getScenes(true)[0]?.__butonlar?.some(b=>b.etiket.text==='Devam Et')")
     g.evaluate("()=>{const s=__oyun.scene.getScenes(true)[0];s.__butonlar.find(b=>b.etiket.text==='Devam Et').emit('pointerdown',{},0,0);s.__butonlar.find(b=>b.etiket.text==='Devam Et').emit('pointerup',{},0,0)}")
@@ -98,10 +105,26 @@ def kumanda_denetimi(b):
             olana(g, SERBEST); once = para(); g.evaluate(KONUS); en, sonra = dene(); kare(g); d = tk(); ayni = para() == once and d['pencere'] == 1; kapa()
             if en < 350: r[ad + ' hızlı geçince almaz'] = ayni and sonra >= 5; return   # daha uzun ara gerçek bir duraklamadır: yeniden dene
         r[ad + ' hızlı geçince almaz'] = False; print(ad, 'makine çok yoğun: basış arası 350 ms altına inmedi')
-    def basla(tur): d = g.evaluate(HIZLI, tur); return d['en'], d['sonra']
+    def basla(tur): d = g.evaluate(HIZLI, [tur, 150, 5]); return d['en'], d['sonra']
+    # yarım saniyede bir basan da almaz (dükkân açıldıktan sonraki iki basış)
+    def yavas(ad, tur):
+        for _ in range(8):
+            olana(g, SERBEST); once = para(); g.evaluate(KONUS); d = g.evaluate(HIZLI, [tur, 470, 2]); kare(g); ayni = para() == once and tk()['pencere'] == 1; kapa()
+            if d['en'] < 560: r[ad + ' 470 ms arayla almaz'] = ayni; return
+        r[ad + ' 470 ms arayla almaz'] = False; print(ad, 'makine çok yoğun: basış arası 560 ms altına inmedi')
     for ad, tur in (('ekran A', 'pad'), ('klavye Enter', 'klavye'), ('oyun kolu A', 'kol')): hizli(ad, lambda: basla(tur))
     ac(); satir = g.evaluate(YER, 'Kımız'); kapa()
     hizli('parmak', lambda: basla(satir))
+    for ad, tur in (('ekran A', 'pad'), ('klavye Enter', 'klavye'), ('oyun kolu A', 'kol'), ('parmak', satir)): yavas(ad, tur)
+    # pencere açılır açılmaz Kapat'a ya da dışarıya üst üste basan kapatabilir
+    ac(); kk = g.evaluate(YER, 'Kapat'); kapa()
+    for ad, yer in (('Kapat', kk), ('dışarı', [196, 835])):
+        olana(g, SERBEST); g.evaluate(AC); n = 0
+        while not g.evaluate(KAPALI) and n < 16: g.touchscreen.tap(*yer); time.sleep(0.2); n += 1
+        r[ad + ' üst üste basınca kapanır'] = n < 16; g.evaluate(DURUL); kapa()
+    # aynı anda iki A tek mal alır; olay saati geriye giderse alış kilitlenmez
+    ac(); once = para(); g.evaluate("()=>{for(let i=0;i<2;i++){__kumanda.bas('pad','a',true);__kumanda.bas('pad','a',false)}}"); kare(g); r['çift A tek mal alır'] = para() == once - 8
+    g.evaluate("()=>{__oyun.scene.getScenes(true)[0].alisBekle=performance.now()+1e7}"); ekran_tusu('a'); r['bozuk saat alışı kilitlemez'] = para() == once - 16; kapa()
     # basılı tutulan A, dükkân açılıp bekleme dolsa da almaz; bırakıp basınca alır
     once = para(); g.evaluate(KONUS); g.evaluate("()=>{const s=__oyun.scene.getScenes(true)[0];s.diyalog.ilerle();__kumanda.bas('pad','a',true)}")   # son sözü geçen A basılı kalır
     acildi = olana(g, ACIK); kare(g, 10); r['basılı A almaz'] = acildi and para() == once
