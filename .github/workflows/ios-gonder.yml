@@ -4,7 +4,10 @@ on:
     inputs:
       surum:
         description: "Gönderilecek App Store sürümü"
-        default: "1.5.0"
+        required: true
+      derleme:
+        description: "TestFlight derleme numarası (verilirse sürüm açılır, yenilikler yazılır, derleme bağlanır)"
+        default: ""
       fiyat:
         description: "Yalnız fiyatı ayarla (boşsa dokunma; 0 = ücretsiz)"
         default: ""
@@ -33,6 +36,10 @@ jobs:
         if: ${{ inputs.fiyat != '' }}
         env: { FIYAT: "${{ inputs.fiyat }}" }
         run: python3 araclar/asc_fiyat.py && cp /tmp/rapor.txt /tmp/fiyat.txt
+      - name: Sürümü hazırla
+        if: ${{ inputs.fiyat == '' && inputs.derleme != '' && inputs.iptal != '1' && inputs.onay == 'EVET' }}
+        env: { SURUM: "${{ inputs.surum }}", DERLEME: "${{ inputs.derleme }}" }
+        run: python3 araclar/asc_surum.py
       - if: ${{ inputs.fiyat == '' }}
         env: { SURUM: "${{ inputs.surum }}", ONAY: "${{ inputs.onay }}", IPTAL: "${{ inputs.iptal }}" }
         run: python3 araclar/asc_gonder.py
