@@ -134,6 +134,11 @@ def kumanda_denetimi(b):
     # geri: pencere kapanır; oyunda mola; ikinci geri devam
     dur(); g.evaluate(DURUL); ac(); geri(); d = tk(); r['geri tüccarı kapatır'] = not d['kilit'] and d['pencere'] == 0 and g.evaluate(PERDE) == ''
     olana(g, SERBEST); geri(); r['geri mola açar'] = perde('Mola'); geri(); r['geri devam eder'] = perde('') and olana(g, SAHNEDE, 'Altay')
+    # Esc ve Start da önce pencereyi kapatır, pencere yoksa molayı açar ve kapatır
+    for ad, bas in (('Esc', lambda: klavye('Escape')), ('Start', lambda: kol(9)), ('ekran MENÜ', lambda: ekran_tusu('menu'))):
+        dur(); g.evaluate(DURUL); ac(); bas(); d = tk(); r[ad + ' tüccarı kapatır'] = d.get('kilit') is False and d['pencere'] == 0 and g.evaluate(PERDE) == ''
+        if not r[ad + ' tüccarı kapatır']: geri(); olana(g, SAHNEDE, 'Altay'); geri(); olana(g, KAPALI); continue   # molayı ve pencereyi kapatıp sıradakine geç
+        olana(g, SERBEST); bas(); r[ad + ' mola açar'] = perde('Mola'); bas(); r[ad + ' devam eder'] = perde('') and olana(g, SAHNEDE, 'Altay')
     # Tam Sürüm ekranında B ve geri "Sonra"dır, satın alımı geri yüklemez
     g.evaluate("""()=>{const p=document.createElement('div');p.className='kr-perde';window.__bas='';for(const a of ['al','geri','sonra']){const d=document.createElement('button');d.dataset.a=a;d.textContent=a;d.onclick=()=>{window.__bas=a;p.remove()};p.append(d)}document.body.append(p)}""")
     geri(); r['Tam Sürümde geri = Sonra'] = g.evaluate('__bas') == 'sonra'

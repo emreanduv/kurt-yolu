@@ -61,7 +61,7 @@ function olay(tus) {
   if (p) return perdeOlay(p, tus);
   const s = ustSahne();
   if (!s) return;
-  if (tus === 'menu') return molaAc(s);
+  if (tus === 'menu') { const kapat = kapatDugmesi(s); if (kapat) tikla(kapat); else molaAc(s); return; }   // Esc, P, Start: önce açık pencere kapanır (Android geri tuşuyla aynı sıra)
   if (s.diyalog?.acik) { if (tus === 'a' || tus === 'b') s.diyalog.ilerle(); return; }
   if (haritaMi(s)) {
     if (!dugmeler(s).length) { if (tus === 'a') haritaEtkiles(s); return; }   // tüccar penceresi açıksa aşağıdaki düğme gezintisine düş
@@ -74,7 +74,7 @@ function olay(tus) {
       if (performance.now() < (s.dukkanBekle || 0)) { s.dukkanBekle = performance.now() + 400; return; }
       return tikla(odakGecerli(s, liste));
     }
-    if (tus === 'b') { const kapat = liste.find((b) => KAPAT.test(b.etiket?.text || '')); if (kapat) tikla(kapat); return; }
+    if (tus === 'b') { const kapat = kapatDugmesi(s); if (kapat) tikla(kapat); return; }
     return;
   }
   // düğme yoksa: "dokun" bekleyen an (VUR çubuğu, mesajın sonu) — A bir dokunuş sayılır
@@ -82,6 +82,7 @@ function olay(tus) {
 }
 
 /* ---------- sahne yardımcıları ---------- */
+function kapatDugmesi(s) { return dugmeler(s).find((b) => KAPAT.test(b.etiket?.text || '')); }
 function ustSahne() {
   const g = oyun(); if (!g) return null;
   return g.scene.getScenes(true)[0] || null;
@@ -244,7 +245,7 @@ function geriTusu() {
   if (p) { perdeOlay(p, 'b'); return 'tamam'; }
   const s = ustSahne();
   if (!s || s.scene.key === 'Boot') return 'tamam';
-  const kapat = dugmeler(s).find((b) => KAPAT.test(b.etiket?.text || ''));
+  const kapat = kapatDugmesi(s);
   if (kapat) tikla(kapat); else if (s.scene.key === 'Menu' || !molaAc(s)) cikisSor(s);
   return 'tamam';
 }
