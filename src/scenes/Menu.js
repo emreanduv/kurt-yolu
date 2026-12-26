@@ -30,6 +30,7 @@ export class Menu extends Phaser.Scene {
     }, { boyut: 20 });
     const dv = buton(this, W / 2, 494, 220, 46, 'Devam Et', () => { yukle(); this.basla(); }, { boyut: 20 });
     dv.pasif(!devam);
+    if (devam) this.__odak = dv;   // kumandada A, A kaydı silmesin: kayıt varken seçim "Devam Et"te başlar
     // Nasıl Oynanır, Ayarlar ve Arkadaşına öner (test ekibinin önerisi)
     const sesEtiket = () => sesBtn?.etiket.setText(sesAcik() ? '♪' : '✕');
     buton(this, W / 2 - 82, 594, 156, 36, '❓ Nasıl Oynanır', () => nasilOynanir(), { boyut: 14 });
