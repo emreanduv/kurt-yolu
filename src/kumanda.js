@@ -61,8 +61,8 @@ function olay(tus) {
   if (tus === 'menu') return molaAc(s);
   if (s.diyalog?.acik) { if (tus === 'a' || tus === 'b') s.diyalog.ilerle(); return; }
   if (haritaMi(s)) {
-    if (tus === 'a') return haritaEtkiles(s);
-    if (!dugmeler(s).length) return;   // tüccar gibi bir pencere açıksa aşağıdaki düğme gezintisine düş
+    // tüccar gibi bir pencere açıksa A da yön tuşları da aşağıdaki düğme gezintisine düşer
+    if (!dugmeler(s).length) return tus === 'a' ? haritaEtkiles(s) : undefined;
   }
   const liste = dugmeler(s);
   if (liste.length) {
@@ -160,11 +160,20 @@ function molaAc(s) {
   const ara = (l) => { for (const o of l || []) { if (o.text === '❚❚' && o.input?.enabled) return o; const ic = o.list && ara(o.list); if (ic) return ic; } return null; };
   const m = ara(s.children?.list);
   if (m) m.emit('pointerdown', sahteIsaretci(s), 0, 0, sahteOlay);
+  return !!m;
+}
+/* Android geri tuşu (G158, public/geri-tusu.js): açık pencere kapanır; haritada ve dövüşte mola açılır. false: ana menü, "Oyundan çıkılsın mı?" sorulur */
+export function geriTusu() {
+  if (window.Vitrin?.acikMi?.()) { window.Vitrin.kapat(); return true; }
+  const p = perdeAcik(); if (p) { perdeOlay(p, 'b', true); return true; }
+  const s = ustSahne(); if (!s) return false;
+  if (s.dukkan?.acik()) { s.dukkan.kapat(); return true; }
+  return molaAc(s);
 }
 
 /* ---------- harita: A ile yanındaki kişiyle konuş ---------- */
 function haritaEtkiles(s) {
-  if (s.kilit) return;
+  if (s.kilit || s.yutuyor?.()) return;
   let en = null, enM = Infinity;
   for (const k of s.kisiler) {
     if (!k.img?.active || !k.img.visible) continue;
@@ -200,15 +209,16 @@ function dongu(t) {
 }
 
 /* ---------- açılır pencereler (Mola, Ayarlar, ipucu, tüccar onayı…) ---------- */
-function perdeOlay(p, tus) {
+function perdeOlay(p, tus, dogrudan = false) {
   const btn = [...p.querySelectorAll('button')].filter((b) => !b.disabled && b.offsetParent);
   if (!btn.length) return;
   let o = btn.find((b) => b.classList.contains('km-odak')) || null;
   const odakla = (b) => { btn.forEach((x) => x.classList.remove('km-odak')); b.classList.add('km-odak'); b.scrollIntoView({ block: 'nearest' }); };
-  if (!o) { odakla(btn[0]); o = btn[0]; if (YON.includes(tus)) return; }
+  if (!o && !dogrudan) { odakla(btn[0]); o = btn[0]; if (YON.includes(tus)) return; }
   if (tus === 'a') return o.click();
   if (tus === 'b' || tus === 'menu') {
-    const geri = ['geri', 'hayir', 'sonra', 'devam', 'tamam'].map((a) => p.querySelector(`[data-a="${a}"]`)).find(Boolean);
+    const geri = ['hayir', 'sonra', 'geri', 'devam', 'tamam']   // Tam Sürüm kartında 'geri' satın alımı geri yükler: kapatan 'sonra'
+      .map((a) => p.querySelector(`[data-a="${a}"]`)).find(Boolean);
     return geri && geri.click();
   }
   const r0 = o.getBoundingClientRect(), v = { yukari: [0, -1], asagi: [0, 1], sol: [-1, 0], sag: [1, 0] }[tus];

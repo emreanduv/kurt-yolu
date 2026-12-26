@@ -13,7 +13,8 @@ import { Idil } from './scenes/Idil.js';
 import { Kizilkum } from './scenes/Kizilkum.js';
 import { Ergenekon } from './scenes/Ergenekon.js';
 import { Sinav } from './scenes/Sinav.js';
-import { kumandaBaslat } from './kumanda.js';
+import { kumandaBaslat, geriTusu } from './kumanda.js';
+import { kaydet } from './state.js';
 import { netlikKur } from './netlik.js';
 import { tamSesi } from './rehber.js';
 import { SFX } from './ses.js';
@@ -47,3 +48,4 @@ const oyun = new Phaser.Game({
 
 window.__oyun = oyun; // test için
 kumandaBaslat();
+window.GeriTusu?.kur({ geri: geriTusu, kaydet });   // Android geri tuşu

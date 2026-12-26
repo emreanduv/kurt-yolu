@@ -47,7 +47,7 @@ export class HaritaTemel extends Phaser.Scene {
 
     this.rehberBekle();
     this.input.on('pointerdown', (p) => this.dokun(p));
-    this.input.on('pointermove', (p) => { if (p.isDown && !this.kilit && !this.diyalog.acik) this.hedef = { x: p.worldX, y: p.worldY }; });
+    this.input.on('pointermove', (p) => { if (p.isDown && !this.yutulan && !this.kilit && !this.diyalog.acik) this.hedef = { x: p.worldX, y: p.worldY }; });
   }
 
   arayuz() {
@@ -59,11 +59,11 @@ export class HaritaTemel extends Phaser.Scene {
     this.gorevYazi = yazi(this, 12, 44, '', 12, '#f6d37a', { backgroundColor: '#120d08bb', padding: { x: 6, y: 3 } });
     const sesYazi = yazi(this, W - 14, 46, sesAcik() ? '♪' : '✕', 18, '#e0a83a', { fontStyle: 'bold' }).setOrigin(1, 0)
       .setScrollFactor(0).setInteractive({ useHandCursor: true });
-    sesYazi.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); this.sesTik = true; sesYazi.setText(sesDegistir() ? '♪' : '✕'); });
+    sesYazi.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); sesYazi.setText(sesDegistir() ? '♪' : '✕'); });
     // Mola: Devam, Nasıl Oynanır, Ayarlar, Ana Menü
     const molaYazi = yazi(this, W - 44, 46, '❚❚', 16, '#e0a83a', { fontStyle: 'bold' }).setOrigin(1, 0)
       .setScrollFactor(0).setInteractive({ useHandCursor: true });
-    molaYazi.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); this.sesTik = true; this.hedef = null; mola(this, () => this.anaMenuyeDon()); });
+    molaYazi.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); this.hedef = null; mola(this, () => this.anaMenuyeDon()); });
     ust.add([g, this.canYazi, this.bolgeYazi, this.gorevYazi, sesYazi, molaYazi]);
     this.guncelleArayuz();
   }
@@ -141,8 +141,13 @@ export class HaritaTemel extends Phaser.Scene {
 
   tetik(x, y, w, h, fn) { this.tetikler.push({ r: new Phaser.Geom.Rectangle(x, y, w, h), fn, aktif: true }); }
 
+  /* pencere kapandıktan hemen sonraki dokunuş (Kapat'a hızlı iki dokunuş) haritaya sayılmaz: kahraman yürümez, tüccar yeniden konuşmaz */
+  yut(ms = 450) { this.yutT = performance.now() + ms; }
+  yutuyor() { return performance.now() < (this.yutT || 0); }
+
   dokun(p) {
-    if (this.sesTik) { this.sesTik = false; return; }
+    this.yutulan = this.yutuyor();
+    if (this.yutulan) return;
     if (this.kilit || this.diyalog.acik) return;
     // Bir kişiye mi dokunuldu?
     for (const k of this.kisiler) {

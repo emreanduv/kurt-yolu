@@ -33,6 +33,7 @@ export const tilsimCarpani = () => (D().tilsim ? 1.3 : 1);
 export const akceOdulu = (y) => Math.round(y.can / 2 + y.hasar * 2 + (y.boss ? 25 : 0) + (y.final ? 60 : 0));
 
 export function dukkanAc(scene, bolge) {
+  if (scene.dukkan?.acik()) return;   // zaten açık: üst üste iki pencere kurulmasın
   const bi = Math.max(0, BOLGE_SIRA.indexOf(bolge));
   scene.kilit = true; scene.hedef = null;
   const k = scene.add.container(0, 0).setScrollFactor(0).setDepth(9500);
@@ -42,8 +43,10 @@ export function dukkanAc(scene, bolge) {
   const basti = (p) => { disarida = disi(p); };
   const birakti = (p) => { if (disarida && disi(p)) kapat(); disarida = false; };
   scene.input.on('pointerdown', basti); scene.input.on('pointerup', birakti);
-  const kapat = () => { scene.input.off('pointerdown', basti); scene.input.off('pointerup', birakti); k.destroy(); scene.kilit = false; scene.guncelleArayuz?.(); kaydet(); };
+  const kapat = () => { scene.input.off('pointerdown', basti); scene.input.off('pointerup', birakti); k.destroy(); scene.dukkan = null; scene.kilit = false; scene.yut?.(); scene.guncelleArayuz?.(); kaydet(); };
+  scene.dukkan = { acik: () => k.active, kapat };
   const ciz = (mesaj = '') => {
+    const odak = scene.__odak?.parentContainer === k ? scene.__odak.mal : null;   // kol ve klavye: alışverişten sonra odak aynı malda kalır
     k.removeAll(true);
     const d = D();
     const g = scene.add.graphics();
@@ -52,9 +55,9 @@ export function dukkanAc(scene, bolge) {
     k.add(yazi(scene, W / 2, 92, 'Seyyar Tüccar', 20, '#f6d37a', { fontFamily: BASLIK, fontStyle: 'bold' }).setOrigin(0.5, 0));
     k.add(yazi(scene, W / 2, 124, `Kesende ${d.akce || 0} akçe`, 15, '#f3e6c8').setOrigin(0.5, 0));
     let y = 168;
-    const satir = (metin, fiyat, al, pasif, not) => {
+    const satir = (mal, metin, fiyat, al, pasif, not) => {
       const b = buton(scene, W / 2, y, W - 60, 40, `${metin}${fiyat != null ? `  ·  ${fiyat} akçe` : ''}`, al, { boyut: 13 });
-      if (pasif) b.pasif(true);
+      b.mal = mal; if (pasif) b.pasif(true); else if (mal === odak) scene.__odak = b;
       k.add(b);
       if (not) k.add(yazi(scene, W / 2, y + 22, not, 11, '#c9b98f').setOrigin(0.5, 0));
       y += not ? 58 : 48;
@@ -64,16 +67,17 @@ export function dukkanAc(scene, bolge) {
       d.akce -= fiyat; fn(); SFX.iyiles?.(); kaydet(); ciz(metin);
     };
     for (const e of ERZAK.filter((e) => (e.bolge ?? 0) <= bi)) {
-      satir(`${e.ad} (${e.aciklama})  ×${d[e.kod] || 0}`, e.fiyat, ode(e.fiyat, () => { d[e.kod] = (d[e.kod] || 0) + 1; }, `${e.ad} aldın.`));
+      satir(e.kod, `${e.ad} (${e.aciklama})  ×${d[e.kod] || 0}`, e.fiyat, ode(e.fiyat, () => { d[e.kod] = (d[e.kod] || 0) + 1; }, `${e.ad} aldın.`));
     }
     const s = SILAH[(d.silah || 0) + 1];
-    if (s) satir(s.bolge <= bi ? `${s.ad} (vuruş ×${s.carpan})` : `${s.ad} · ileride`, s.bolge <= bi ? s.fiyat : null, ode(s.fiyat, () => { d.silah = (d.silah || 0) + 1; }, `${s.ad} artık senin. Vuruşların daha güçlü.`), s.bolge > bi, `Şimdiki: ${SILAH[d.silah || 0].ad}`);
+    if (s) satir('silah', s.bolge <= bi ? `${s.ad} (vuruş ×${s.carpan})` : `${s.ad} · ileride`, s.bolge <= bi ? s.fiyat : null, ode(s.fiyat, () => { d.silah = (d.silah || 0) + 1; }, `${s.ad} artık senin. Vuruşların daha güçlü.`), s.bolge > bi, `Şimdiki: ${SILAH[d.silah || 0].ad}`);
     const z = ZIRH[(d.zirh || 0) + 1];
-    if (z) satir(z.bolge <= bi ? `${z.ad} (hasar −${z.azalt})` : `${z.ad} · ileride`, z.bolge <= bi ? z.fiyat : null, ode(z.fiyat, () => { d.zirh = (d.zirh || 0) + 1; }, `${z.ad} giydin. Aldığın hasar azaldı.`), z.bolge > bi, `Şimdiki: ${ZIRH[d.zirh || 0].ad}`);
-    if (!d.tilsim) satir(TILSIM.bolge <= bi ? `${TILSIM.ad} (${TILSIM.aciklama})` : `${TILSIM.ad} · ileride`, TILSIM.bolge <= bi ? TILSIM.fiyat : null, ode(TILSIM.fiyat, () => { d.tilsim = true; }, 'Tılsımı boynuna taktın.'), TILSIM.bolge > bi);
+    if (z) satir('zirh', z.bolge <= bi ? `${z.ad} (hasar −${z.azalt})` : `${z.ad} · ileride`, z.bolge <= bi ? z.fiyat : null, ode(z.fiyat, () => { d.zirh = (d.zirh || 0) + 1; }, `${z.ad} giydin. Aldığın hasar azaldı.`), z.bolge > bi, `Şimdiki: ${ZIRH[d.zirh || 0].ad}`);
+    if (!d.tilsim) satir('tilsim', TILSIM.bolge <= bi ? `${TILSIM.ad} (${TILSIM.aciklama})` : `${TILSIM.ad} · ileride`, TILSIM.bolge <= bi ? TILSIM.fiyat : null, ode(TILSIM.fiyat, () => { d.tilsim = true; }, 'Tılsımı boynuna taktın.'), TILSIM.bolge > bi);
     if (mesaj) k.add(yazi(scene, W / 2, y - 14, mesaj, 13, '#f6d37a', { align: 'center', wordWrap: { width: W - 60 } }).setOrigin(0.5, 0));
     y += 36;   // mesaj satırı
-    k.add(buton(scene, W / 2, y, 160, 44, '✕ Kapat', kapat, { boyut: 15 }));
+    const kp = buton(scene, W / 2, y, 160, 44, '✕ Kapat', kapat, { boyut: 15 }); k.add(kp);
+    if (odak && !scene.__odak?.active) scene.__odak = kp;   // o maldan alınacak kalmadı: yanlış malı aldırmasın
     alt = y + 22 + 16;
     g.fillStyle(0x1a110a, 0.97).fillRoundedRect(14, 70, W - 28, alt - 70, 12);
     g.lineStyle(2, RENK.altin).strokeRoundedRect(14, 70, W - 28, alt - 70, 12);
