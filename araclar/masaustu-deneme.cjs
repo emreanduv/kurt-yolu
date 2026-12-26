@@ -37,6 +37,22 @@ async function ac() {
   // Mac'te F11 sistemindir: oradaki deneme menüdeki Tam Ekran (Ctrl+Cmd+F) öğesiyle yapılır
   const mac = os.platform() === 'darwin';
   const degis = () => mac ? o.a.evaluate(({ Menu, BrowserWindow }) => { const m = Menu.getApplicationMenu().items[0].submenu.items.find((x) => /fullscreen/i.test(x.role || '')); m.click(undefined, BrowserWindow.getAllWindows()[0]); }).catch((e) => console.log('       menü: ' + e.message.split('\n')[0])) : f11();
+  if (mac) for (const yol of ['f11', 'f11-odakli', 'menu', 'dogrudan', 'basit']) {   // geçici teşhis
+    const r = await o.a.evaluate(async ({ app, BrowserWindow, Menu }, y) => {
+      const w = BrowserWindow.getAllWindows()[0], olay = [], b = (n) => new Promise((r) => setTimeout(r, n)), t0 = Date.now();
+      for (const e of ['enter-full-screen', 'leave-full-screen']) w.on(e, () => olay.push(e + '@' + (Date.now() - t0)));
+      if (y !== 'f11') { app.focus({ steal: true }); w.focus(); await b(800); }
+      const once = { odak: w.isFocused(), gorunur: w.isVisible(), olabilir: w.isFullScreenable(), boy: w.getBounds() };
+      if (y.startsWith('f11')) w.webContents.sendInputEvent({ type: 'keyDown', keyCode: 'F11' });
+      if (y === 'menu') Menu.getApplicationMenu().items[0].submenu.items[0].click();
+      if (y === 'dogrudan') w.setFullScreen(true);
+      if (y === 'basit') w.setSimpleFullScreen(true);
+      await b(6000); const acik = w.isFullScreen(), basit = w.isSimpleFullScreen();
+      if (basit) w.setSimpleFullScreen(false); else if (acik) w.setFullScreen(false); await b(4000);
+      w.removeAllListeners('enter-full-screen'); w.removeAllListeners('leave-full-screen');
+      return { y, once, acik, basit, olay, son: w.isFullScreen() };
+    }, yol); console.log('TESHIS ' + JSON.stringify(r));
+  }
   await degis(); const acildi = await olana(true); await bekle(1500); await o.s.screenshot({ path: path.join(cikti, 'tam-ekran.png') });
   await degis(); const kapandi = await olana(false); await bekle(1000);
   h(acildi && kapandi, `tam ekran açılıyor ve kapanıyor (${mac ? 'menü' : 'F11'}; açıldı=${acildi} kapandı=${kapandi})`);
