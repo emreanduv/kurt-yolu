@@ -68,7 +68,7 @@ function olay(tus) {
   if (liste.length) {
     if (YON.includes(tus)) return odakTasi(s, liste, tus);
     if (tus === 'a') return tikla(odakGecerli(s, liste));
-    if (tus === 'b') { const kapat = liste.find((b) => /✕|Kapat|Vazgeç/.test(b.etiket?.text || '')); if (kapat) tikla(kapat); return; }
+    if (tus === 'b') { const kapat = liste.find((b) => /Kapat|Vazgeç/.test(b.etiket?.text || '')); if (kapat) tikla(kapat); return; }
     return;
   }
   // düğme yoksa: "dokun" bekleyen an (VUR çubuğu, mesajın sonu) — A bir dokunuş sayılır
