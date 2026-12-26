@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { W, H, OFS, RENK, BASLIK, yazi, buton, imza } from '../theme.js';
-import { D, kaydet, SV_CAN } from '../state.js';
+import { D, kaydet, dil, SV_CAN } from '../state.js';
 import { arkaPlan, canli } from '../arka.js';
 import { TEMA, gece } from '../cizim/sahne.js';
 import { Diyalog } from '../dialog.js';
@@ -115,9 +115,15 @@ export class BolumSonu extends Phaser.Scene {
     yazi(this, W / 2, 66, `${this.bolum}. BÖLÜM TAMAMLANDI (${this.bolum}/6)`, 20, '#f6d37a', { fontFamily: BASLIK, fontStyle: 'bold' }).setOrigin(0.5).setFontSize(18);
     yazi(this, W / 2, 96, b.ad, 15, '#c9b98f', { fontStyle: 'italic' }).setOrigin(0.5);
     const yol = d.tore >= d.kilic ? 'Töre yolu' : 'Kılıç yolu';
-    const ys = d.yoldaslar.length ? d.yoldaslar.map((i) => YOLDAS_ADI[i]).join(', ') : 'Yok';
-    const yg = (d.yigitler || []).length ? d.yigitler.map((i) => YIGITLER[i].ad).join(', ') : 'Yok';
-    const oz = yazi(this, 40, 122, `Bağışlanan: ${d.tore}   Yenilen: ${d.kilic}\nYolun: ${yol}\nYoldaşlar: ${ys}\nYiğitler: ${yg}\nCan: ${d.maxCan}   Güç: ×${d.guc.toFixed(1)}   Akçe: ${d.akce || 0}`, 15, '#f3e6c8',
+    // satır satır ve ad ad çevrilir: virgüllü ad listesi sözlükte bütün olarak bulunmaz
+    const adlar = (l) => (l.length ? l : ['Yok']).map(dil).join(', ');
+    const oz = yazi(this, 40, 122, [
+      dil(`Bağışlanan: ${d.tore}   Yenilen: ${d.kilic}`),
+      `${dil('Yolun:')} ${dil(yol)}`,
+      `${dil('Yoldaşlar:')} ${adlar(d.yoldaslar.map((i) => YOLDAS_ADI[i]))}`,
+      `${dil('Yiğitler:')} ${adlar((d.yigitler || []).map((i) => YIGITLER[i].ad))}`,
+      dil(`Can: ${d.maxCan}   Güç: ×${d.guc.toFixed(1)}   Akçe: ${d.akce || 0}`),
+    ].join('\n'), 15, '#f3e6c8',
       { lineSpacing: 8, wordWrap: { width: W - 80 } });
     // Yoldaş ve yiğit çoğalınca yazı kutudan taşıp sahnenin üstüne düşüyordu: kutu yazının boyuna uzar
     const ky = Math.max(300, oz.y + oz.height + 12 - 40);
