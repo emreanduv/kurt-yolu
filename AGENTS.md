@@ -27,3 +27,4 @@ Bu depo **Mr. Anduv! Studio ortak çalışma protokolüne** bağlıdır: ChatGPT
 **Denetimler** (inceleme ve PR öncesi çalıştırılır):
 - Yayın öncesi kontrol: `bash araclar/yayin-kontrol.sh`
 - Tanımsız isim denetimi: `bash araclar/tanimsiz-denetimi.sh www`
+- Masaüstü paketi (Windows, macOS, Linux; `desktop/`): oyunu `desktop/www`'ye kopyala, sonra `node araclar/masaustu-deneme.cjs <çalıştırılabilir> [klasör]` (ekransız makinede `xvfb-run -a` ile). PR'da `masaustu.yml` üç sistemde kendisi dener. `desktop/main.js` ve deneme dosyası bütün oyunlarda aynıdır; oyuna özgü ayar `desktop/oyun.json`.
