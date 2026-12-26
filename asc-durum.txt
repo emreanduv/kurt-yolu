@@ -1,0 +1,10 @@
+SÜRÜM 1.6.13 WAITING_FOR_REVIEW
+SÜRÜM 1.6.11 READY_FOR_SALE
+SÜRÜM 1.6.9 READY_FOR_SALE
+SÜRÜM 1.6.5 READY_FOR_SALE
+SÜRÜM 1.6.3 READY_FOR_SALE
+BUILD 37 yüklendi 2026-12-26 işlem=VALID süre=2027-03-26 iç=IN_BETA_TESTING dış=READY_FOR_BETA_SUBMISSION betaİnceleme=None gruplar=[]
+BUILD 36 yüklendi 2026-12-26 işlem=VALID süre=2027-03-26 iç=IN_BETA_TESTING dış=READY_FOR_BETA_SUBMISSION betaİnceleme=None gruplar=[]
+BUILD 35 yüklendi 2026-12-26 işlem=VALID süre=2027-03-26 iç=IN_BETA_TESTING dış=READY_FOR_BETA_SUBMISSION betaİnceleme=None gruplar=[]
+BUILD 34 yüklendi 2026-12-21 işlem=VALID süre=2027-03-21 iç=IN_BETA_TESTING dış=READY_FOR_BETA_SUBMISSION betaİnceleme=None gruplar=[]
+BUILD 33 yüklendi 2026-12-21 işlem=VALID süre=2027-03-21 iç=IN_BETA_TESTING dış=READY_FOR_BETA_SUBMISSION betaİnceleme=None gruplar=[]
