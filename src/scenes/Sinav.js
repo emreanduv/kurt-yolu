@@ -80,7 +80,7 @@ export class Sinav extends Savas {
 
     yazi(this, W / 2, 16, 'Bozkır Sınavı', 22, '#f6d37a', { fontFamily: BASLIK, fontStyle: 'bold' }).setOrigin(0.5, 0);
     this.dalgaYazi = yazi(this, W / 2, 48, '', 16, '#f3e6c8', { fontStyle: 'bold' }).setOrigin(0.5, 0);
-    this.ilerleme = this.bar((W - 280) / 2 - yanda(40, 74), 76, '', 0xe0a83a, 280);
+    this.ilerleme = this.bar((W - 280) / 2 - yanda(40, 80), 76, '', 0xe0a83a, 280);
     this.bolgeYazi = yazi(this, 16, 96, '', 13, '#efe2bd').setDepth(5);   // bekçi büyüyünce yazının önüne geçmesin
     this.canYazi = yazi(this, W - 16, 96, '', 15, '#ff6a4a', { fontStyle: 'bold' }).setOrigin(1, 0);
     this.boss = this.add.image(W / 2, 200, 'kalp').setOrigin(0.5, 1).setVisible(false);

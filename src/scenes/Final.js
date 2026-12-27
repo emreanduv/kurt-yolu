@@ -79,7 +79,7 @@ export class Final extends Phaser.Scene {
     let y = 0;
     satirlar.forEach(([m, b0, r = '#f3e6c8', f]) => {
       const b = m ? punto(b0) : yanda(b0, 0);
-      if (m) kap.add(sigdir(yazi(this, W / 2, y, m, b, r, { fontFamily: f || YAZI, fontStyle: f ? 'bold' : 'normal', align: 'center' }).setOrigin(0.5, 0).setShadow(0, 2, '#000000', 6, false, true), W - 24));
+      if (m) kap.add(sigdir(yazi(this, W / 2, y, m, b, r === '#c9b98f' ? yanda(r, '#ddcfa8') : r, { fontFamily: f || YAZI, fontStyle: f ? 'bold' : 'normal', align: 'center' }).setOrigin(0.5, 0).setShadow(0, 2, '#000000', 6, false, true), W - 24));
       y += b + yanda(14, 12);
     });
     this.tweens.add({ targets: kap, y: 44, duration: 5000, ease: 'Sine.out', onComplete: () => {

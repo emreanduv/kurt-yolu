@@ -87,8 +87,8 @@ export class Savas extends Phaser.Scene {
   arkaPlan() { savasArka(this, this.donus); }
 
   bar(x, y, etiket, renk, w = 240) {
-    sigdir(yazi(this, x, y - yanda(2, 7), etiket, 12, '#efe2bd'), yanda(38, 70));
-    const bx = x + yanda(40, 74);
+    sigdir(yazi(this, x, y - yanda(2, 7), etiket, 12, '#efe2bd'), yanda(38, 76));
+    const bx = x + yanda(40, 80);
     const zemin = this.add.rectangle(bx, y, w, 10, 0x000000, 0.6).setOrigin(0, 0).setStrokeStyle(1, 0x6b4423);
     const dolu = this.add.rectangle(bx, y, w, 10, renk).setOrigin(0, 0);
     return { dolu, w };
