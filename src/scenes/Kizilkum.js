@@ -65,7 +65,7 @@ export class Kizilkum extends HaritaTemel {
     if (!D().yenilenler.includes('kum_saruca')) {
       const sb = this.add.image(260, 250, 'saruca').setOrigin(0.5, 1).setDepth(250).setScale(1.5);
       this.tweens.add({ targets: sb, scaleY: 1.55, duration: 1200, yoyo: true, repeat: -1 });
-      yazi(this, 260, 150, '!', 26, '#e04a3a', { fontStyle: 'bold' }).setOrigin(0.5).setDepth(251);
+      yazi(this, 260, 150, '!', 26, '#ff6a4a', { fontStyle: 'bold' }).setOrigin(0.5).setDepth(251);
       this.tetik(170, 240, 180, 100, () => {
         this.diyalog.goster([{ kim: 'Saruca Bey', metin: 'Bir kurt ve bir çocuk! Kuyu benim, çöl benim. Geri dön ya da kumda kal!' }],
           () => this.dovus('saruca', 'kum_saruca'));

@@ -93,7 +93,7 @@ function stilEkle() {
   html.kr-acik .kr-kutu{background:#f4ead2;color:#2a1c0e;border-color:#b07a22;box-shadow:0 6px 24px rgba(60,40,10,.35)}
   html.kr-acik .kr-kutu h2,html.kr-acik .kr-kutu h3{color:#7a4d12}
   html.kr-acik .kr-kutu .soluk,html.kr-acik .kr-etk{color:#6b5a3a}
-  html.kr-acik .kr-kutu .imza{color:#9a6418}
+  html.kr-acik .kr-kutu .imza{color:#8a5814}
   html.kr-acik .kr-btn{background:#ead9b2;color:#4a2e10;border-color:#b07a22}
   html.kr-acik .kr-btn:active{background:#dcc592}
   html.kr-acik .kr-btn.sade{border-color:#c4a56a;color:#2a1c0e}

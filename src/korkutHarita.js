@@ -74,7 +74,7 @@ export function korkutEkle(s) {
   if (s.scene.key === 'Ural' && !has('beyrek')) {
     const y = insan(s, 'y_beyrek', b.x + 120, b.y - 200, 'Bamsı Beyrek');
     // açık kafes
-    const g = s.add.image(y.p.x, y.p.y + 4, 'u_kafes').setOrigin(0.5, 1).setDepth(y.p.y + 2);
+    const g = s.add.image(y.p.x, y.p.y + 4, 'u_kafes').setOrigin(0.5, 1).setDepth(y.p.y + 2); y.et.setDepth(y.p.y + 3);   // ad kafesin arkasında kalmasın
     const yp = yerBul(s, b.x - 160, b.y - 520);
     s.toplama('beyrekYay', 'Beyrek\'in yayı', [[yp.x, yp.y, 'yay']], () => {
       d.bayrak.yay = true; kaydet();

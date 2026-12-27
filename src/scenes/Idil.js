@@ -69,7 +69,7 @@ export class Idil extends HaritaTemel {
     if (!D().yenilenler.includes('idil_evren')) {
       const ev = this.add.image(260, 260, 'evren').setOrigin(0.5, 1).setDepth(260).setScale(1.4);
       this.tweens.add({ targets: ev, y: 252, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-      yazi(this, 260, 150, '!', 26, '#e04a3a', { fontStyle: 'bold' }).setOrigin(0.5).setDepth(261);
+      yazi(this, 260, 150, '!', 26, '#ff6a4a', { fontStyle: 'bold' }).setOrigin(0.5).setDepth(261);
       this.tetik(170, 260, 180, 90, () => {
         this.diyalog.goster([{ kim: '', metin: 'Su köpürdü. Nehrin başındaki gölde dev bir gölge dolaştı...' }],
           () => this.dovus('evren', 'idil_evren'));
