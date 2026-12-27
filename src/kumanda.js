@@ -57,6 +57,7 @@ function bas(kay, tus, v) {
 
 /* ---------- tek seferlik basışlar: A, B, MENÜ ve yön (odak gezintisi) ---------- */
 function olay(tus) {
+  if (document.getElementById('dilSoru')) return;   // ilk açılış: tuşlar arkadaki menüye değil dil sorusuna gider (dil.js)
   if (gbAcik) kumandaIzi = true;
   const p = perdeAcik();
   if (p) return perdeOlay(p, tus);
@@ -81,6 +82,15 @@ function olay(tus) {
   }
   // düğme yoksa: "dokun" bekleyen an (VUR çubuğu, mesajın sonu) — A bir dokunuş sayılır
   if (tus === 'a' && !kalpli(s)) dokunusGonder(s);
+}
+
+/* İlk açılıştaki dil sorusu kolu kendisi okur (dil.js). Dili seçen basış ana menüde oyunu başlatmasın: soru açıkken kol okunmaz,
+   kapanınca da düğmeler bırakılana kadar beklenir. Açılışta da beklenir: English sayfayı yeniler, yavaş telefonda döngü soruyu hiç görmeyebilir. */
+let dilBekle = true;
+function dilSoruyor(kol) {
+  if (document.getElementById('dilSoru')) dilBekle = true;
+  else if (dilBekle && document.readyState === 'complete' && ![0, 1, 8, 9, 12, 13, 14, 15].some((i) => kol.buttons[i]?.pressed)) dilBekle = false;
+  return dilBekle;
 }
 
 /* ---------- sahne yardımcıları ---------- */
@@ -266,7 +276,7 @@ function klavye() {
 /* ---------- gerçek kumanda (Gamepad API: standart düzen) ---------- */
 function kolOku() {
   const kollar = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : [];
-  if (!kollar.length) return;
+  if (!kollar.length || dilSoruyor(kollar[0])) return;
   const k = kollar[0], b = (i) => !!k.buttons[i]?.pressed, ax = k.axes[0] || 0, ay = k.axes[1] || 0;
   const durum = {
     yukari: b(12) || ay < -0.5, asagi: b(13) || ay > 0.5, sol: b(14) || ax < -0.5, sag: b(15) || ax > 0.5,
