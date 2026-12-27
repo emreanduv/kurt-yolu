@@ -1,0 +1,28 @@
+name: Dil sorusu (bir basış bir iş)
+# İlk açılışta dil seçen basış oyunu başlatmamalı: kol, klavye ve dokunma; işlemci 1 ve 6 kat yavaş. Mağaza derlemesi ya da yükleme yapmaz.
+on:
+  pull_request:
+    paths: ['src/**', 'public/**', 'index.html', 'package.json', 'package-lock.json', 'vite.config.js', 'araclar/testler/dil-kol.cjs', '.github/workflows/dil-kol.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dil-kol-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        yavas: ['1', '6']
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm ci && npx vite build
+      - run: npm install --no-save --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: node araclar/testler/dil-kol.cjs
+        env: { YAVAS: "${{ matrix.yavas }}" }
