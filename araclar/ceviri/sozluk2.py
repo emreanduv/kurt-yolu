@@ -174,7 +174,7 @@ D3.update({
 "↺ Satın alımı geri yükle":"↺ Restore purchase",
 "Sonra":"Later",
 "Birinci bölüm tamam, Tepegöz yolunu açtı! Destan buradan İdil Kıyısı'na, Ural Dağları'na, Kızılkum'a, Ergenekon'a ve Altay'a uzanıyor.":"Chapter one is done, and Tepegöz has opened the way! From here the epic stretches on to the Volga Shore, the Ural Mountains, the Red Sands, Ergenekon and the Altai.",
-"İlk bölüm (Otağ ve Kayın Ormanı) ücretsiz. Destanın devamı Tam Sürüm ile açılır.":"The first chapter (the Camp and the Beech Forest) is free. The rest of the epic unlocks with the Full Version.",
+"İlk bölüm (Otağ ve Kayın Ormanı) ücretsiz. Destanın devamı Tam Sürüm ile açılır.":"The first chapter (the Camp and the Birch Forest) is free. The rest of the epic unlocks with the Full Version.",
 "Tam Sürüm ile: 5 bölüm daha, Dede Korkut'un boyları, beş Oğuz yiğidi, final ve 1923 dalgalık Bozkır Sınavı. Tek seferlik ödeme; reklam yok, abonelik yok.":"The Full Version brings 5 more chapters, Dede Korkut's tales, five Oghuz heroes, the finale and the 1923-wave Steppe Trial. One-time payment; no ads, no subscription.",
 "Satın alma tamamlanamadı. Bağlantını kontrol edip yeniden dene.":"The purchase couldn't be completed. Check your connection and try again.",
 "Geri yüklenecek satın alım bulunamadı.":"No purchase found to restore.",

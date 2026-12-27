@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { W, H, OFS, RENK, BASLIK, yazi, sigdir, buton } from '../theme.js';
-import { D, kaydet, svGuc, tecrubeEkle } from '../state.js';
+import { D, dil, kaydet, svGuc, tecrubeEkle } from '../state.js';
 import { YARATIKLAR, YOLDAS_ADI } from '../data/yaratiklar.js';
 import { savasArka } from '../arka.js';
 import { SFX, muzik } from '../ses.js';
@@ -281,7 +281,7 @@ export class Savas extends Phaser.Scene {
     this.guncelle();
     let ek = '';
     if (taban && this.ofke === taban && k.etki < 0) ek = this.y.tabanSoz || '';
-    this.mesaj(k.cevap + ek, () => this.dusmanTuru());
+    this.mesaj(dil(k.cevap) + dil(ek), () => this.dusmanTuru());
   }
 
   // ---- EŞYA / YOLDAŞ ----
