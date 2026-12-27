@@ -255,18 +255,18 @@ function geriTusu() {
 /* ---------- klavye ---------- */
 const TUS = {
   ArrowUp: 'yukari', KeyW: 'yukari', ArrowDown: 'asagi', KeyS: 'asagi', ArrowLeft: 'sol', KeyA: 'sol', ArrowRight: 'sag', KeyD: 'sag',
-  KeyZ: 'a', Space: 'a', Enter: 'a', NumpadEnter: 'a', KeyX: 'b', Backspace: 'b', Escape: 'menu', KeyP: 'menu',
+  KeyZ: 'a', Space: 'a', Enter: 'a', NumpadEnter: 'a', KeyX: 'b', Backspace: 'b', Escape: 'menu', KeyP: 'menu', Tab: 'sekme',
 };
 function klavye() {
-  window.addEventListener('keydown', (e) => { const t = TUS[e.code]; if (!t) return; e.preventDefault(); if (!e.repeat) bas('klavye', t, true); });
+  window.addEventListener('keydown', (e) => { const t = TUS[e.code]; if (!t || t === 'sekme') return; e.preventDefault(); if (!e.repeat) bas('klavye', t, true); });
   // Tab açık pencerenin düğmelerinde döner; arkadaki düğmelere geçmez
   window.addEventListener('keydown', (e) => {
-    const p = e.key === 'Tab' && perdeAcik(); if (!p) return;
+    const p = TUS[e.code] === 'sekme' && perdeAcik(); if (!p) return;
     const l = [...p.querySelectorAll('button')].filter((b) => !b.disabled && b.offsetParent); if (!l.length) return;
     e.preventDefault(); const i = l.findIndex((b) => b.classList.contains('km-odak')), b = l[i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + l.length) % l.length];
     l.forEach((x) => x.classList.toggle('km-odak', x === b)); b.focus();
   });
-  window.addEventListener('keyup', (e) => { const t = TUS[e.code]; if (t) bas('klavye', t, false); });
+  window.addEventListener('keyup', (e) => { const t = TUS[e.code]; if (t && t !== 'sekme') bas('klavye', t, false); });
   window.addEventListener('blur', () => { for (const t of Object.keys(kaynak.klavye)) bas('klavye', t, false); });
 }
 
