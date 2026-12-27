@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { W, H, OFS, RENK, BASLIK, yazi, sigdir, buton } from '../theme.js';
+import { W, H, OFS, RENK, BASLIK, yazi, sigdir, buton, yanda } from '../theme.js';
 import { D, dil, kaydet, svGuc, tecrubeEkle } from '../state.js';
 import { YARATIKLAR, YOLDAS_ADI } from '../data/yaratiklar.js';
 import { savasArka } from '../arka.js';
@@ -46,21 +46,22 @@ export class Savas extends Phaser.Scene {
     this.tweens.add({ targets: this.dusman, y: this.dusman.y - 6, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 
     this.adYazi = yazi(this, 16, 14, this.y.ad, 18, '#f3e6c8', { fontFamily: BASLIK, fontStyle: 'bold' });
-    this.canBar = this.bar(16, 42, 'Can', 0xb83a2b);
-    this.ofkeBar = this.bar(16, 62, 'Öfke', 0xe0602a);
+    this.canBar = this.bar(16, yanda(42, 44), 'Can', 0xb83a2b);
+    this.ofkeBar = this.bar(16, yanda(62, 68), 'Öfke', 0xe0602a);
 
     // Mesaj kutusu
-    const mg = this.add.graphics();
-    mg.fillStyle(0x1a110a, 0.95).fillRoundedRect(12, 282, W - 24, 104, 10);
-    mg.lineStyle(2, RENK.altin).strokeRoundedRect(12, 282, W - 24, 104, 10);
-    this.mesajYazi = yazi(this, 26, 294, '', 15, '#f3e6c8', { wordWrap: { width: W - 52 }, lineSpacing: 4 });
+    const mg = this.add.graphics(), kutuY = yanda(282, 272), kutuH = yanda(104, 132);
+    this.mesajAlt = kutuY + kutuH;
+    mg.fillStyle(0x1a110a, 0.95).fillRoundedRect(12, kutuY, W - 24, kutuH, 10);
+    mg.lineStyle(2, RENK.altin).strokeRoundedRect(12, kutuY, W - 24, kutuH, 10);
+    this.mesajYazi = yazi(this, 26, yanda(294, 280), '', 15, '#f3e6c8', { wordWrap: { width: W - 52 }, lineSpacing: 4 });
 
     // Oyuncu bilgisi
-    this.add.image(28, 418, 'temur').setScale(0.8);
-    this.boruIkon = this.add.image(56, 424, D().borubuyudu ? 'kurt' : 'yavru').setScale(D().borubuyudu ? 0.5 : 0.8).setFlipX(true);
+    this.add.image(28, yanda(418, 428), 'temur').setScale(0.8);
+    this.boruIkon = this.add.image(56, yanda(424, 434), D().borubuyudu ? 'kurt' : 'yavru').setScale(D().borubuyudu ? 0.5 : 0.8).setFlipX(true);
     if (D().bayrak.akboru) this.boruIkon.setTint(0xf4f8ff);
-    this.oyuncuYazi = yazi(this, 78, 400, '', 15, '#f3e6c8', { fontStyle: 'bold' });
-    this.gokBar = this.bar(78, 424, 'Gök', 0x6fa8c9, 200);
+    this.oyuncuYazi = yazi(this, 78, yanda(400, 407), '', 15, '#f3e6c8', { fontStyle: 'bold' });
+    this.gokBar = this.bar(78, yanda(424, 436), 'Gök', 0x6fa8c9, 200);
 
     this.menu = this.add.container(0, 0);
     this.altMenu = this.add.container(0, 0);
@@ -86,8 +87,8 @@ export class Savas extends Phaser.Scene {
   arkaPlan() { savasArka(this, this.donus); }
 
   bar(x, y, etiket, renk, w = 240) {
-    sigdir(yazi(this, x, y - 2, etiket, 12, '#efe2bd'), 38);
-    const bx = x + 40;
+    sigdir(yazi(this, x, y - yanda(2, 7), etiket, 12, '#efe2bd'), yanda(38, 70));
+    const bx = x + yanda(40, 74);
     const zemin = this.add.rectangle(bx, y, w, 10, 0x000000, 0.6).setOrigin(0, 0).setStrokeStyle(1, 0x6b4423);
     const dolu = this.add.rectangle(bx, y, w, 10, renk).setOrigin(0, 0);
     return { dolu, w };
@@ -130,14 +131,14 @@ export class Savas extends Phaser.Scene {
   }
 
   anaMenu() {
-    const bw = 162, bh = 50;
+    const bw = yanda(162, (W - 24) / 2), bh = 50, sol = yanda(96, 10 + bw / 2), sag = yanda(264, W - 10 - bw / 2), y1 = yanda(488, 495), y2 = yanda(546, 551);
     this.menu.add([
-      buton(this, 96, 488, bw, bh, '⚔ VUR', () => this.vur(), { boyut: 17 }),
-      buton(this, 264, 488, bw, bh, '🕊 BAĞIŞLA', () => this.bagisla(), { boyut: 17 }),
-      buton(this, 96, 546, bw, bh, '💬 TÖREYLE KONUŞ', () => this.konusMenu(), { boyut: 14 }),
-      buton(this, 264, 546, bw, bh, '🎒 EŞYA / YOLDAŞ', () => this.esyaMenu(), { boyut: 14 }),
+      buton(this, sol, y1, bw, bh, '⚔ VUR', () => this.vur(), { boyut: 17 }),
+      buton(this, sag, y1, bw, bh, '🕊 BAĞIŞLA', () => this.bagisla(), { boyut: 17 }),
+      buton(this, sol, y2, bw, bh, '💬 TÖREYLE KONUŞ', () => this.konusMenu(), { boyut: 14 }),
+      buton(this, sag, y2, bw, bh, '🎒 EŞYA / YOLDAŞ', () => this.esyaMenu(), { boyut: 14 }),
     ]);
-    this.gokBtn = buton(this, W / 2, 606, 330, 46, '✦ GÖK ÖFKESİ ✦', () => this.gokOfkesi(),
+    this.gokBtn = buton(this, W / 2, yanda(606, 608), yanda(330, W - 30), 46, '✦ GÖK ÖFKESİ ✦', () => this.gokOfkesi(),
       { dolgu: 0x1e3a52, cerceve: 0x9fd0ef, renk: '#dff2ff', boyut: 18 }).setVisible(false);
     this.tweens.add({ targets: this.gokBtn, scale: 1.04, duration: 500, yoyo: true, repeat: -1 });
   }
@@ -146,13 +147,13 @@ export class Savas extends Phaser.Scene {
   secenekler(liste, sayfa = 0) {
     this.altMenu.removeAll(true);
     const ADET = 7, toplam = Math.ceil(liste.length / ADET);
-    const arka = this.add.graphics();
-    arka.fillStyle(0x120d08, 1).fillRoundedRect(8, 280, W - 16, 360, 10);
-    arka.lineStyle(2, RENK.altin).strokeRoundedRect(8, 280, W - 16, 360, 10);
+    const arka = this.add.graphics(), ust = yanda(280, 270);
+    arka.fillStyle(0x120d08, 1).fillRoundedRect(8, ust, W - 16, 640 - ust, 10);
+    arka.lineStyle(2, RENK.altin).strokeRoundedRect(8, ust, W - 16, 640 - ust, 10);
     this.altMenu.add(arka);
-    let y = 304;
+    let y = yanda(304, 296);
     liste.slice(sayfa * ADET, sayfa * ADET + ADET).forEach((s) => {
-      const b = buton(this, W / 2, y, 330, 36, s.metin, s.fn, { boyut: s.metin.length > 38 ? 12 : 13 });
+      const b = buton(this, W / 2, y, yanda(330, W - 24), 36, s.metin, s.fn, { boyut: s.metin.length > 38 ? 12 : 13 });
       if (s.pasif) b.pasif(true);
       this.altMenu.add(b);
       y += 40;
@@ -160,7 +161,7 @@ export class Savas extends Phaser.Scene {
     this.altMenu.add(buton(this, W / 2, 612, 120, 34, '✕ Kapat', () => this.sira(), { boyut: 13 }));
     if (sayfa > 0) this.altMenu.add(buton(this, 52, 612, 76, 34, '◀︎', () => this.secenekler(liste, sayfa - 1), { boyut: 15 }));
     if (sayfa < toplam - 1) this.altMenu.add(buton(this, W - 52, 612, 76, 34, '▶︎', () => this.secenekler(liste, sayfa + 1), { boyut: 15 }));
-    if (toplam > 1) this.altMenu.add(yazi(this, W / 2, 586, `${sayfa + 1}/${toplam}`, 12, '#c9b98f').setOrigin(0.5));
+    if (toplam > 1) this.altMenu.add(yazi(this, W / 2, yanda(586, 578), `${sayfa + 1}/${toplam}`, 12, '#c9b98f').setOrigin(0.5));
     this.menu.setVisible(false);
     this.gokBtn.setVisible(false);
     this.altMenu.setVisible(true);
@@ -395,14 +396,14 @@ export class Savas extends Phaser.Scene {
     if (!sakin) SFX.dusmanSaldiri();
     this.mesajYazi.setText(sakin ? `${this.y.ad} isteksizce saldırıyor...` : 'Bozbörü\'yü sürükle, saldırılardan kaç!');
     const k = this.kacKatmani; k.removeAll(true); k.setVisible(true);
-    const bw = this.genis ? 330 : KUTU.w, bx = (W - bw) / 2, by = KUTU.y + 100;
+    const bw = this.genis ? 330 : KUTU.w, bx = (W - bw) / 2, by = KUTU.y + yanda(100, 114);
     this.maske.clear().fillStyle(0xffffff).fillRect(bx - 2, by - 2, bw + 4, KUTU.h + 4);
     const g = this.add.graphics();
     g.fillStyle(0x000000, 0.85).fillRect(bx, by, bw, KUTU.h);
     g.lineStyle(3, this.genis ? 0x9fd0ef : 0xffffff).strokeRect(bx, by, bw, KUTU.h);
     k.add(g);
     this.alan = new Phaser.Geom.Rectangle(bx + 8, by + 8, bw - 16, KUTU.h - 16);
-    this.kalp = this.add.image(W / 2, KUTU.y + 100 + KUTU.h / 2, 'kalp');
+    this.kalp = this.add.image(W / 2, by + KUTU.h / 2, 'kalp');
     k.add(this.kalp);
     this.hedefKalp = { x: this.kalp.x, y: this.kalp.y };
     this.dokunulmaz = 0;

@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { W, H } from './theme.js';
+import { W, H, olcuYenile, donduMu } from './theme.js';
 import { Boot } from './scenes/Boot.js';
 import { Menu } from './scenes/Menu.js';
 import { Otag } from './scenes/Otag.js';
@@ -46,4 +46,18 @@ const oyun = new Phaser.Game({
 });
 
 window.__oyun = oyun; // test için
+
+// Telefon çevrilince: her sahne kurulmadan hemen önce ölçü yenilenir. Ana menü ve harita hemen yeniden kurulur (harita, dövüşten
+// dönüşteki gibi aynı yerde); dövüş, sınav ve bölüm sonu yarıda kesilmez, bir sonraki sahnede uyar.
+const baslat = oyun.scene.start;
+oyun.scene.start = function (...a) {
+  if (olcuYenile()) { oyun.config.width = W; oyun.config.height = H; oyun.scale.setGameSize(W, H); window.dispatchEvent(new Event('resize')); }
+  return baslat.apply(this, a);
+};
+setInterval(() => {
+  if (!donduMu() || document.querySelector('.kr-perde,.vtPerde,.wkPerde,#dilSoru,#bilOrtak')) return;
+  const s = oyun.scene.getScenes(true)[0];
+  if (s?.scene.key === 'Menu') s.scene.restart();
+  else if (s?.yerindeKur) s.yerindeKur();
+}, 400);
 kumandaBaslat();

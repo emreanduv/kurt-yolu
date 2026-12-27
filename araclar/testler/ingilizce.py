@@ -85,7 +85,7 @@ def savaslar(o, b):   # her yaratıkla: açılış, gözle, bütün konuşmalar,
     for i, (y, _) in enumerate(SOZ["yaratik"].items()):
         o.yer(pg, "dövüş yolları, " + y); d = K.kayit("Orman", 5, yoldaslar=K.YOLDAS, yigitler=K.YIGIT, kurut=9, bal=9, can=20, bayrak=dict(kopuz=True, akboru=bool(i % 2)))
         s, tasan = ev("""([y, d, yet]) => { const S = () => __sahne('Savas'), gir = (ek = {}) => { localStorage.setItem('kurt-yolu-kayit-v1', JSON.stringify({ ...d, ...ek })); __git('Menu'); __kare(4); __bas('Menu', 'Devam Et'); __kare(16); __git('Savas', { yaratik: y, haritaId: 'deneme', donus: 'Orman' }); __kare(3); }; let n = 0; const tasan = new Set();
-          const yap = (f) => { S().durum = 'menu'; f(S()); n++; const m = S().mesajYazi; if (m.y + m.height > 388) tasan.add(m.text); }; gir(); const s0 = S();
+          const yap = (f) => { S().durum = 'menu'; f(S()); n++; const m = S().mesajYazi; if (m.y + m.height > S().mesajAlt + 2) tasan.add(m.text); }; gir(); const s0 = S();
           for (const ofke of [100, 50, 0]) yap((s) => { s.ofke = ofke; s.gozle(); });
           for (const k of s0.y.konusma) { yap((s) => { s.ofke = 60; s.konus(k); }); if (k.etki < 0) yap((s) => { s.ofke = s.y.taban || 0; s.konus(k); }); for (const f of [k.metin, k.cevap, k.olumlu, k.olumsuz]) if (f) __kaydet(__t(f), 'konuşma'); }
           for (const [id, ye] of Object.entries(yet)) if (ye && d.yoldaslar.includes(id)) yap((s) => s.yoldas(id, ye));
@@ -95,7 +95,7 @@ def savaslar(o, b):   # her yaratıkla: açılış, gözle, bütün konuşmalar,
           yap((s) => s.esyaMenu()); yap((s) => s.bagisla()); yap((s) => { s.ofke = 99; s.bagislaDene(); }); yap((s) => s.kacDene());
           gir({ yoldaslar: [], yigitler: [], seviye: 1, tecrube: 5 }); yap((s) => s.zafer('tore')); gir({ seviye: 1, tecrube: 5 }); yap((s) => s.zafer('kilic')); gir(); yap((s) => s.yenilgi()); return [n, [...tasan]] }""", [y, d, SOZ["yaratik"]])
         if s < 37: o.hata("dövüş yolları", f"{y}: yalnız {s} yol denendi")
-        for x in tasan: o.hata("dövüş yolları", "KUTUDAN TAŞTI: " + x[:200])   # yazı kutusu 282..386
+        for x in tasan: o.hata("dövüş yolları", "KUTUDAN TAŞTI: " + x[:200])   # yazı kutusunun alt kenarı: Savas.js mesajAlt
     ctx.close()
 
 

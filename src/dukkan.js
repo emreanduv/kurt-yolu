@@ -1,7 +1,7 @@
 // Seyyar tüccar ve dükkânı: dövüşlerden kazanılan akçe burada işe yarar.
 // Tüketilen erzak (dövüşte EŞYA menüsünden), kalıcı teçhizat (silah: vuruş gücü, zırh: alınan hasar, tılsım: Gök çubuğu).
 // Teçhizat bölge bölge açılır; her bölgenin tüccarı bir öncekinden daha iyi mal getirir.
-import { W, H, RENK, BASLIK, yazi, buton } from './theme.js';
+import { W, H, RENK, BASLIK, yazi, buton, yanda } from './theme.js';
 import { D, kaydet } from './state.js';
 import { SFX } from './ses.js';
 import { ipucu } from './rehber.js';
@@ -50,8 +50,9 @@ export function dukkanAc(scene, bolge) {
   const k = scene.add.container(0, 0).setScrollFactor(0).setDepth(9500);
   scene.__dukkan = k;
   // pencerenin dışına dokununca da kapanır; basış da dışarıda başlamış olmalı (pencereyi açan dokunuş sayılmasın)
+  const kenar = yanda(14, 8);
   let alt = H, disarida = false, satirlar = [], kapatDugme = null;
-  const disi = (p) => p.x < 14 || p.x > W - 14 || p.y < 70 || p.y > alt;
+  const disi = (p) => p.x < kenar || p.x > W - kenar || p.y < 70 || p.y > alt;
   const basti = (p) => { disarida = disi(p); };
   const birakti = (p) => { if (disarida && disi(p)) kapat(); disarida = false; };
   scene.input.on('pointerdown', basti); scene.input.on('pointerup', birakti);
@@ -68,11 +69,11 @@ export function dukkanAc(scene, bolge) {
     k.add(yazi(scene, W / 2, 117, `Kesende ${d.akce || 0} akçe`, 15, '#f3e6c8').setOrigin(0.5, 0));
     let y = 168;
     const satir = (metin, fiyat, al, pasif, not) => {
-      const b = buton(scene, W / 2, y, W - 60, 40, `${metin}${fiyat != null ? `  ·  ${fiyat} akçe` : ''}`, al, { boyut: 13 });
+      const b = buton(scene, W / 2, y, W - yanda(60, 26), 40, `${metin}${fiyat != null ? `  ·  ${fiyat} akçe` : ''}`, al, { boyut: 13 });
       if (pasif) b.pasif(true);
       k.add(b); satirlar.push(b);
       if (not) k.add(yazi(scene, W / 2, y + 22, not, 11, '#c9b98f').setOrigin(0.5, 0));
-      y += not ? 64 : 48;
+      y += not ? yanda(64, 72) : 48;
     };
     // hızlı çift basış iki mal almasın: her alıştan sonra 250 ms alış sayılmaz (klavye, kol, fare, dokunma hepsi buradan geçer).
     // Basışın işlendiği an değil yapıldığı an ölçülür: oyun yavaşlayıp ikinci basışı geç işlerse de tek mal alınır (kolda olay yok, o anki saat)
@@ -94,13 +95,13 @@ export function dukkanAc(scene, bolge) {
     if (z) satir(z.bolge <= bi ? `${z.ad} (hasar −${z.azalt})` : `${z.ad} · ileride`, z.bolge <= bi ? z.fiyat : null, ode(z.fiyat, () => { d.zirh = (d.zirh || 0) + 1; }, `${z.ad} giydin. Aldığın hasar azaldı.`), z.bolge > bi, `Şimdiki: ${ZIRH[d.zirh || 0].ad}`);
     if (!d.tilsim) satir(TILSIM.bolge <= bi ? `${TILSIM.ad} (${TILSIM.aciklama})` : `${TILSIM.ad} · ileride`, TILSIM.bolge <= bi ? TILSIM.fiyat : null, ode(TILSIM.fiyat, () => { d.tilsim = true; }, 'Tılsımı boynuna taktın.'), TILSIM.bolge > bi);
     if (mesaj) k.add(yazi(scene, W / 2, y - 14, mesaj, 13, '#f6d37a', { align: 'center', wordWrap: { width: W - 60 } }).setOrigin(0.5, 0));
-    y += 36;   // mesaj satırı
+    y += yanda(36, 60);   // mesaj satırı
     kapatDugme = buton(scene, W / 2, y, 160, 44, '✕ Kapat', kapat, { boyut: 15 });
     k.add(kapatDugme); satirlar.push(kapatDugme);
     if (odakSira >= 0) scene.__odak = satirlar.slice(odakSira).find((b) => b.input?.enabled) || kapatDugme;
     alt = y + 22 + 16;
-    g.fillStyle(0x1a110a, 0.97).fillRoundedRect(14, 70, W - 28, alt - 70, 12);
-    g.lineStyle(2, RENK.altin).strokeRoundedRect(14, 70, W - 28, alt - 70, 12);
+    g.fillStyle(0x1a110a, 0.97).fillRoundedRect(kenar, 70, W - 2 * kenar, alt - 70, 12);
+    g.lineStyle(2, RENK.altin).strokeRoundedRect(kenar, 70, W - 2 * kenar, alt - 70, 12);
     // Phaser dokunma alanını kabın değil, nesnenin kendi kaydırma çarpanıyla hesaplar: çocuklara da 0 verilmezse harita
     // kaydıkça düğmeler göründükleri yerde olmaz ve pencere kapanmaz (Emre, 26 Aralık 2026)
     k.setScrollFactor(0, 0, true);

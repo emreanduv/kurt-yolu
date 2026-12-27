@@ -1,4 +1,4 @@
-import { W, H, RENK, yazi } from './theme.js';
+import { W, H, RENK, yazi, yanda } from './theme.js';
 import { SFX } from './ses.js';
 
 // Ekranın altında, dokundukça ilerleyen diyalog kutusu
@@ -6,14 +6,14 @@ export class Diyalog {
   constructor(scene) {
     this.scene = scene;
     this.acik = false;
-    const kh = 150;
+    const kh = this.kutuH = yanda(150, 200);
     this.kap = scene.add.container(0, H - kh - 12).setDepth(10000).setScrollFactor(0).setVisible(false);
     const g = scene.add.graphics();
     g.fillStyle(0x1a110a, 0.94).fillRoundedRect(10, 0, W - 20, kh, 10);
     g.lineStyle(2, RENK.altin, 1).strokeRoundedRect(10, 0, W - 20, kh, 10);
     this.isim = yazi(scene, 24, 10, '', 15, '#f6d37a', { fontStyle: 'bold' });
-    this.metin = yazi(scene, 24, 34, '', 15, '#f3e6c8', { wordWrap: { width: W - 52 }, lineSpacing: 4 });
-    this.ok = yazi(scene, W - 34, kh - 26, '▼', 14, '#e0a83a');
+    this.metin = yazi(scene, 24, yanda(34, 40), '', 15, '#f3e6c8', { wordWrap: { width: W - 52 }, lineSpacing: 4 });
+    this.ok = yazi(scene, W - yanda(34, 42), kh - yanda(26, 34), '▼', 14, '#e0a83a');
     this.kap.add([g, this.isim, this.metin, this.ok]);
     scene.tweens.add({ targets: this.ok, alpha: 0.2, duration: 500, yoyo: true, repeat: -1 });
 

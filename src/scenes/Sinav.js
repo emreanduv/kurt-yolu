@@ -1,8 +1,8 @@
 // Bozkır Sınavı: finalden sonra açılan kaçınma modu. 1923 dalga, 25'te bir menzil (kayıt noktası),
 // 100'de bir Dede Korkut sözü ve kımız, 1923. dalgada Ak Börü sonu. Ana hikâyeye dokunmaz.
 import Phaser from 'phaser';
-import { W, OFS, BASLIK, yazi, buton } from '../theme.js';
-import { D, kaydet, yukle, kayitVar } from '../state.js';
+import { W, OFS, BASLIK, YAN, yazi, buton, punto, yanda } from '../theme.js';
+import { D, dil, kaydet, yukle, kayitVar } from '../state.js';
 import { YARATIKLAR } from '../data/yaratiklar.js';
 import { arkaPlan } from '../arka.js';
 import { SFX, muzik } from '../ses.js';
@@ -80,14 +80,14 @@ export class Sinav extends Savas {
 
     yazi(this, W / 2, 16, 'Bozkır Sınavı', 22, '#f6d37a', { fontFamily: BASLIK, fontStyle: 'bold' }).setOrigin(0.5, 0);
     this.dalgaYazi = yazi(this, W / 2, 48, '', 16, '#f3e6c8', { fontStyle: 'bold' }).setOrigin(0.5, 0);
-    this.ilerleme = this.bar(40, 76, '', 0xe0a83a, 280);
+    this.ilerleme = this.bar((W - 280) / 2 - yanda(40, 74), 76, '', 0xe0a83a, 280);
     this.bolgeYazi = yazi(this, 16, 96, '', 13, '#efe2bd').setDepth(5);   // bekçi büyüyünce yazının önüne geçmesin
     this.canYazi = yazi(this, W - 16, 96, '', 15, '#ff6a4a', { fontStyle: 'bold' }).setOrigin(1, 0);
     this.boss = this.add.image(W / 2, 200, 'kalp').setOrigin(0.5, 1).setVisible(false);
     this.tweens.add({ targets: this.boss, y: 194, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 
     // Kaçış kutusu (büyük, ortada)
-    const kx = 30, ky = 212, kw = 300, kh = 240;
+    const kx = (W - 300) / 2, ky = 212, kw = 300, kh = 240;
     const g = this.add.graphics();
     g.fillStyle(0x000000, 0.85).fillRect(kx, ky, kw, kh);
     g.lineStyle(3, 0xffffff).strokeRect(kx, ky, kw, kh);
@@ -100,7 +100,7 @@ export class Sinav extends Savas {
     this.hedefKalp = { x: this.kalp.x, y: this.kalp.y };
     this.dokunulmaz = 0;
 
-    this.mesajYazi = yazi(this, W / 2, 472, '', 15, '#f3e6c8', { align: 'center', wordWrap: { width: W - 40 }, lineSpacing: 4 }).setOrigin(0.5, 0);
+    this.mesajYazi = yazi(this, W / 2, yanda(472, 458), '', 15, '#f3e6c8', { align: 'center', wordWrap: { width: W - yanda(40, 24) }, lineSpacing: yanda(4, 0) }).setOrigin(0.5, 0);
     this.dugmeler = this.add.container(0, 0).setDepth(80);
 
     this.surukle = (p) => { if (p.isDown) this.hedefKalp = { x: p.worldX, y: p.worldY - 30 }; };
@@ -261,10 +261,11 @@ export class Sinav extends Savas {
     SFX.yenilgi();
     sinavKaydet(this.s);
     const geri = this.s.menzil + 1;
-    this.mesajKoy(`Bozbörü yere düştü: ${this.dalga}. dalga.\nEn iyi: ${this.s.en}. Menzilden devam: ${geri}. dalga.`, 535);
-    this.dugme(W / 2, 560, 220, 46, 'Yeniden dene', () => { this.dugmeler.removeAll(true); this.dalga = geri; this.can = 3; this.dalgaHazir(); });
-    this.dugme(W / 2 - 64, 614, 120, 38, 'Ana Menü', () => this.git('Menu'));
-    this.dugme(W / 2 + 64, 614, 120, 38, '📣 Paylaş', () => paylas(`Kurt Yolu'nun Bozkır Sınavı'nda ${this.s.en}. dalgaya ulaştım! Sen kaçıncı dalgada düşeceksin?`));
+    this.mesajKoy(`Bozbörü yere düştü: ${this.dalga}. dalga.\nEn iyi: ${this.s.en}. Menzilden devam: ${geri}. dalga.`, yanda(535, 580));
+    const y = yanda(614, 602), g = yanda(120, 150);   // yan ekranda üç düğme tek sırada: sözün altına yer kalır
+    this.dugme(W / 2, yanda(560, y), yanda(220, g), yanda(46, 40), 'Yeniden dene', () => { this.dugmeler.removeAll(true); this.dalga = geri; this.can = 3; this.dalgaHazir(); });
+    this.dugme(W / 2 - yanda(64, 156), y, g, 38, 'Ana Menü', () => this.git('Menu'));
+    this.dugme(W / 2 + yanda(64, 156), y, g, 38, '📣 Paylaş', () => paylas(`Kurt Yolu'nun Bozkır Sınavı'nda ${this.s.en}. dalgaya ulaştım! Sen kaçıncı dalgada düşeceksin?`));
   }
 
   akBoru() {
@@ -278,19 +279,20 @@ export class Sinav extends Savas {
     this.cameras.main.flash(900, 240, 248, 255);
     this.barAyarla(this.ilerleme, 1);
     this.dalgaYazi.setText(`${SON_DALGA} / ${SON_DALGA}`);
-    this.mesajKoy('Bozkırın 1923 dalgasını geçtin.\nDede Korkut: "Bozbörü artık Ak Börü\'dür. Yolunu şaşırmayan kurt, yolu da gösterir."', 556);
+    this.mesajKoy('Bozkırın 1923 dalgasını geçtin.\nDede Korkut: "Bozbörü artık Ak Börü\'dür. Yolunu şaşırmayan kurt, yolu da gösterir."', yanda(556, 580));
     this.time.delayedCall(1800, () => {
-      this.dugme(W / 2, 580, 200, 44, '📣 Paylaş', () => paylas(`Kurt Yolu'nun Bozkır Sınavı'nda 1923 dalganın hepsini geçtim. Bozbörü artık Ak Börü!`));
-      this.dugme(W / 2, 630, 200, 38, 'Ana Menü', () => this.git('Menu'));
+      this.dugme(W / 2 + yanda(0, 106), yanda(580, 602), 200, yanda(44, 40), '📣 Paylaş', () => paylas(`Kurt Yolu'nun Bozkır Sınavı'nda 1923 dalganın hepsini geçtim. Bozbörü artık Ak Börü!`));
+      this.dugme(W / 2 - yanda(0, 106), yanda(630, 602), 200, 38, 'Ana Menü', () => this.git('Menu'));
       this.time.delayedCall(900, () => puanSor('akboru', this));
     });
   }
 
   // Alttaki düğmelere binen uzun söz (çoğu zaman İngilizcesi) sığana kadar küçülür
   mesajKoy(metin, alt = 999) {
-    let b = 15;
+    let b = punto(15, true);
+    if (YAN) metin = dil(metin).replace(/\n\n/g, '\n');   // yan ekranda boş satıra yer yok
     this.mesajYazi.setFontSize(b).setText(metin);
-    while (b > 12 && this.mesajYazi.y + this.mesajYazi.height > alt) this.mesajYazi.setFontSize(--b);
+    while (b > punto(12, true) && this.mesajYazi.y + this.mesajYazi.height > alt) this.mesajYazi.setFontSize(--b);
   }
 
   dugme(x, y, w, h, metin, fn) { this.dugmeler.add(buton(this, x, y, w, h, metin, fn, { boyut: 15 })); }

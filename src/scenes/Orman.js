@@ -5,7 +5,7 @@ import { golge } from '../harita/piksel.js';
 import { D, kaydet } from '../state.js';
 import { OT_BULUNDU } from '../data/diyaloglar.js';
 import { YARATIKLAR } from '../data/yaratiklar.js';
-import { yazi } from '../theme.js';
+import { yazi, yanda } from '../theme.js';
 
 const GW = 520, GH = 1500;
 
@@ -61,7 +61,7 @@ export class Orman extends HaritaTemel {
     }
 
     // Güneyden otağa dönüş
-    yazi(this, 260, GH - 20, '▼ Altınorda', 12, '#f6d37a').setOrigin(0.5).setDepth(5);
+    yazi(this, 260, GH - 20, '▼ Altınorda', 12, '#f6d37a').setOrigin(0.5).setDepth(yanda(5, GH + 60));
     this.tetik(200, GH - 14, 120, 14, () => {
       this.kilit = true; D().bolge = 'Otag'; D().konum = { x: 240, y: 90 + 40 }; kaydet();
       this.cameras.main.fadeOut(400);

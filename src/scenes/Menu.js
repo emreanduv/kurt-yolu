@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { W, H, OFS, RENK, BASLIK, yazi, buton, imza } from '../theme.js';
+import { W, H, OFS, RENK, BASLIK, yazi, buton, imza, punto, yanda } from '../theme.js';
 import { D, kayitVar, yukle, sifirla } from '../state.js';
 import { arkaPlan, canli } from '../arka.js';
 import { muzik, sesAcik, sesDegistir } from '../ses.js';
@@ -23,33 +23,33 @@ export class Menu extends Phaser.Scene {
 
     const devam = kayitVar();
     let onay = false;
-    const yeni = buton(this, W / 2, 440, 220, 46, 'Yeni Destan', () => {
-      if (devam && !onay) { onay = true; yeni.etiket.setFontSize(14); yeni.etiket.setText('Emin misin? Kayıt silinir'); return; }
+    const yeni = buton(this, W / 2, yanda(440, 436), yanda(220, 384), 46, 'Yeni Destan', () => {
+      if (devam && !onay) { onay = true; yeni.etiket.setFontSize(punto(14)); yeni.etiket.setText('Emin misin? Kayıt silinir'); return; }
       sifirla();
       this.basla();
     }, { boyut: 20 });
-    const dv = buton(this, W / 2, 494, 220, 46, 'Devam Et', () => { yukle(); this.basla(); }, { boyut: 20 });
+    const dv = buton(this, W / 2, yanda(494, 488), yanda(220, 384), 46, 'Devam Et', () => { yukle(); this.basla(); }, { boyut: 20 });
     dv.pasif(!devam);
     if (devam) this.__odak = dv;   // kumandada A, A kaydı silmesin: kayıt varken seçim "Devam Et"te başlar
     // Nasıl Oynanır, Ayarlar ve Arkadaşına öner (test ekibinin önerisi)
     const sesEtiket = () => sesBtn?.etiket.setText(sesAcik() ? '♪' : '✕');
-    buton(this, W / 2 - 82, 594, 156, 36, '❓ Nasıl Oynanır', () => nasilOynanir(), { boyut: 14 });
-    buton(this, W / 2 + 82, 594, 156, 36, '⚙ Ayarlar', () => ayarlar(sesEtiket), { boyut: 14 });
+    buton(this, W / 2 - yanda(82, 104), yanda(594, 582), yanda(156, 200), 36, '❓ Nasıl Oynanır', () => nasilOynanir(), { boyut: 14 });
+    buton(this, W / 2 + yanda(82, 104), yanda(594, 582), yanda(156, 200), 36, '⚙ Ayarlar', () => ayarlar(sesEtiket), { boyut: 14 });
     // Bozkır Sınavı: baştan açık, ilk 38 dalga ücretsiz (38 kuralı)
     const sv = sinavDurum(), acik = sinavAcikMi();
     const svEtiket = !acik ? '🔒 Bozkır Sınavı · destanı bitir' : sv.bitti ? '✦ Bozkır Sınavı · Ak Börü' : sv.en ? `🐺 Bozkır Sınavı · ${sv.en}/${SON_DALGA}` : '🐺 Bozkır Sınavı';
-    const sb = buton(this, W / 2, 545, 220, 38, svEtiket, () => {
+    const sb = buton(this, W / 2, yanda(545, 536), yanda(220, 384), 38, svEtiket, () => {
       this.cameras.main.fadeOut(400, 0, 0, 0);
       this.time.delayedCall(420, () => this.scene.start('Sinav'));
     }, { boyut: 14 });
     sb.pasif(!acik);
     // Tam Sürüm her zaman bulunabilsin (inceleyici de görsün): ana menüde ★ Tam Sürüm
     if (tamAlinabilir()) {
-      const sol = 176, sag = W - 62, gen = Math.min(132, sag - sol);
+      const sol = yanda(176, 224), sag = W - 62, gen = Math.min(yanda(132, 190), sag - sol);
       buton(this, (sol + sag) / 2, 28, gen, 36, '★ Tam Sürüm', () => tamSurumEkrani({ kapat: () => this.scene.restart() }), { boyut: 13 });
     }
     sessizKontrol();
-    buton(this, 92, 28, 160, 36, '📣 Arkadaşına öner', () => paylas(), { boyut: 13 });
+    buton(this, yanda(92, 115), 28, yanda(160, 206), 36, '📣 Arkadaşına öner', () => paylas(), { boyut: 13 });
 
     imza(this, 640 + OFS - 18);
 
