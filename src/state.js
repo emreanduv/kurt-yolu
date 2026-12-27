@@ -55,4 +55,7 @@ export function tecrubeEkle(n) {
   return atladi;
 }
 
+// Dil: gösterilen yazının çevirisi (Türkçede aynısı). Kayda çevrilmiş ad yazılmaz, kayıtta kod kimliği durur
+export const dil = (s) => (window.DIL ? window.DIL.t(s) : s);
+
 export function sifirla() { durum = yeniDurum(); kaydet(); }

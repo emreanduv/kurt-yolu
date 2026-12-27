@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
-import { W, H, OFS, RENK, BASLIK, yazi, buton, imza } from '../theme.js';
-import { D, kaydet, SV_CAN } from '../state.js';
+import { W, H, OFS, RENK, BASLIK, yazi, buton, imza, punto, yanda } from '../theme.js';
+import { D, kaydet, dil, SV_CAN } from '../state.js';
 import { arkaPlan, canli } from '../arka.js';
 import { TEMA, gece } from '../cizim/sahne.js';
 import { Diyalog } from '../dialog.js';
@@ -112,29 +112,35 @@ export class BolumSonu extends Phaser.Scene {
     const d = D(), b = BOLUMLER[this.bolum];
     this.temur.setPosition(this.boru.x, 395);
     const p = this.add.graphics();
-    yazi(this, W / 2, 66, `${this.bolum}. BÖLÜM TAMAMLANDI (${this.bolum}/6)`, 20, '#f6d37a', { fontFamily: BASLIK, fontStyle: 'bold' }).setOrigin(0.5).setFontSize(18);
+    yazi(this, W / 2, 66, `${this.bolum}. BÖLÜM TAMAMLANDI (${this.bolum}/6)`, 20, '#f6d37a', { fontFamily: BASLIK, fontStyle: 'bold' }).setOrigin(0.5).setFontSize(punto(18));
     yazi(this, W / 2, 96, b.ad, 15, '#c9b98f', { fontStyle: 'italic' }).setOrigin(0.5);
     const yol = d.tore >= d.kilic ? 'Töre yolu' : 'Kılıç yolu';
-    const ys = d.yoldaslar.length ? d.yoldaslar.map((i) => YOLDAS_ADI[i]).join(', ') : 'Yok';
-    const yg = (d.yigitler || []).length ? d.yigitler.map((i) => YIGITLER[i].ad).join(', ') : 'Yok';
-    const oz = yazi(this, 40, 122, `Bağışlanan: ${d.tore}   Yenilen: ${d.kilic}\nYolun: ${yol}\nYoldaşlar: ${ys}\nYiğitler: ${yg}\nCan: ${d.maxCan}   Güç: ×${d.guc.toFixed(1)}   Akçe: ${d.akce || 0}`, 15, '#f3e6c8',
+    // satır satır ve ad ad çevrilir: virgüllü ad listesi sözlükte bütün olarak bulunmaz
+    const adlar = (l) => (l.length ? l : ['Yok']).map(dil).join(', ');
+    const oz = yazi(this, 40, 122, [
+      dil(`Bağışlanan: ${d.tore}   Yenilen: ${d.kilic}`),
+      `${dil('Yolun:')} ${dil(yol)}`,
+      `${dil('Yoldaşlar:')} ${adlar(d.yoldaslar.map((i) => YOLDAS_ADI[i]))}`,
+      `${dil('Yiğitler:')} ${adlar((d.yigitler || []).map((i) => YIGITLER[i].ad))}`,
+      dil(`Can: ${d.maxCan}   Güç: ×${d.guc.toFixed(1)}   Akçe: ${d.akce || 0}`),
+    ].join('\n'), 15, '#f3e6c8',
       { lineSpacing: 8, wordWrap: { width: W - 80 } });
     // Yoldaş ve yiğit çoğalınca yazı kutudan taşıp sahnenin üstüne düşüyordu: kutu yazının boyuna uzar
     const ky = Math.max(300, oz.y + oz.height + 12 - 40);
     p.fillStyle(0x1a110a, 0.94).fillRoundedRect(20, 40, W - 40, ky, 12);
     p.lineStyle(2, RENK.altin).strokeRoundedRect(20, 40, W - 40, ky, 12);
 
-    buton(this, W / 2, 500, 250, 52, `Devam: ${b.sonrakiAd}`, () => {
+    buton(this, W / 2, 500, yanda(250, 320), 52, `Devam: ${b.sonrakiAd}`, () => {
       // 1. bölüm sonu: Tam Sürüm (G70) — kibarca, bölüm bittikten sonra
       if (kilitliMi(b.sonraki)) return tamSurumEkrani({ bolumSonu: true, sonra: () => this.scene.start(b.sonraki) });
       this.cameras.main.fadeOut(400);
       this.time.delayedCall(420, () => this.scene.start(b.sonraki));
     }, { boyut: 17 });
-    buton(this, W / 2 - 64, 562, 120, 40, 'Ana Menü', () => {
+    buton(this, W / 2 - yanda(64, 82), 562, yanda(120, 156), 40, 'Ana Menü', () => {
       this.cameras.main.fadeOut(400);
       this.time.delayedCall(420, () => this.scene.start('Menu'));
     }, { boyut: 14 });
-    buton(this, W / 2 + 64, 562, 120, 40, '📣 Paylaş', () => paylas(
+    buton(this, W / 2 + yanda(64, 82), 562, yanda(120, 156), 40, '📣 Paylaş', () => paylas(
       `Kurt Yolu'nda ${this.bolum}. bölümü (${b.ad}) bitirdim! ${d.yoldaslar.length} yoldaş, ${yol.toLowerCase()}. Temür ile Bozbörü'nün destanı:`), { boyut: 14 });
     imza(this, 640 + OFS - 18);
     // Olumlu an: ilk kez görülen bölüm sonunda rehber, 1. ve 3. bölümde nazik puan sorusu (yalnız telefonda)

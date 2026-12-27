@@ -15,7 +15,7 @@ BildirimOrtak.kur({
     en: [
       ['Bozbörü howled', 'A howl came from the slopes of Ötüken. Temür is gathering his companions to ride out.'],
       ['A fire burns in the camp', 'The old bard has tuned his kopuz. The unfinished epic is waiting for you.'],
-      ['Snow from the north', 'The Altai passes must be crossed before they close. Bozbörü has found the trail.'],
+      ['Snow from the north', 'The Altay passes must be crossed before they close. Bozbörü has found the trail.'],
       ['Your companion calls', 'The horses graze at the camp. Everyone is ready for the road ahead.'],
       ['Tracks on the steppe', 'The wind-blown tracks point to the next trial. Temür is waiting.'],
       ['Night watch', 'The moon has risen and the wolves are howling closer. The camp needs guarding.'],

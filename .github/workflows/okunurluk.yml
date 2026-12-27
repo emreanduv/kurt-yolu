@@ -2,7 +2,7 @@ name: Okunurluk (G154)
 # Her yazı zeminine göre ölçülür: menüler, haritalar, dövüş, sınav, bölüm sonları; tuvale çizilen yazılar gerçek noktalardan. Mağaza derlemesi ya da yükleme yapmaz.
 on:
   pull_request:
-    paths: ['src/**', 'public/**', 'index.html', 'package.json', 'package-lock.json', 'vite.config.js', 'araclar/testler/kontrast.py', '.github/workflows/okunurluk.yml']
+    paths: ['src/**', 'public/**', 'index.html', 'package.json', 'package-lock.json', 'vite.config.js', 'araclar/testler/kontrast.py', 'araclar/testler/yatay.py', '.github/workflows/okunurluk.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        boy: ['390x844', '844x390', '1280x800']
+        boy: ['390x844', '844x390', '667x375', '1280x800']
         dil: [tr, en]
     steps:
       - uses: actions/checkout@v5
@@ -27,3 +27,5 @@ jobs:
       - run: python3 -m pip install --quiet --break-system-packages playwright==1.66.1 && python3 -m playwright install --with-deps chromium
       - run: python3 araclar/testler/kontrast.py
         env: { BOY: "${{ matrix.boy }}", DIL: "${{ matrix.dil }}" }
+      - run: python3 araclar/testler/yatay.py   # telefon çevrilince ve konuşma kutusunda
+        if: matrix.boy == '844x390' && matrix.dil == 'tr'

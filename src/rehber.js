@@ -6,7 +6,7 @@
 import { Capacitor } from '@capacitor/core';
 import { Share } from '@capacitor/share';
 import { InAppReview } from '@capacitor-community/in-app-review';
-import { D } from './state.js';
+import { D, dil } from './state.js';
 import { sesAcik, sesDegistir, konusmaAcik, konusmaDegistir, muzikAcik, muzikDegistir, efektAcik, efektDegistir } from './ses.js';
 import pkg from '../package.json';
 import { klasikAcik, klasikDegistir } from './kumanda.js';
@@ -285,10 +285,10 @@ export function cikisSor(scene) {
 
 /* ---- paylaş: telefonun paylaşım menüsü, yoksa tarayıcınınki, yoksa panoya kopyala ---- */
 export async function paylas(metin) {
-  metin ||= 'Kurt Yolu: Temür ile kurdu Bozbörü\'nün Altay\'a uzanan destanı. Vur, bağışla ya da töreyle konuş; Dede Korkut da yolda!';
+  metin = dil(metin || 'Kurt Yolu: Temür ile kurdu Bozbörü\'nün Altay\'a uzanan destanı. Vur, bağışla ya da töreyle konuş; Dede Korkut da yolda!');   // telefonun paylaşım menüsü sayfa değildir: burada çevrilir
   const url = magaza();
   try {
-    if (mobil()) { await Share.share({ title: 'Kurt Yolu', text: metin, url, dialogTitle: 'Arkadaşına öner' }); return; }
+    if (mobil()) { await Share.share({ title: 'Kurt Yolu', text: metin, url, dialogTitle: dil('Arkadaşına öner') }); return; }
     if (navigator.share) { await navigator.share({ title: 'Kurt Yolu', text: metin, url }); return; }
   } catch (e) { if (/cancel|abort/i.test(e?.message || e?.name || '')) return; }
   try { await navigator.clipboard.writeText(metin + ' ' + url); tost('Bağlantı kopyalandı, istediğin yere yapıştır.'); } catch { tost(url); }
@@ -300,9 +300,13 @@ export function ilerleme() {
   const bolum = [1, 2, 3, 4, 5].filter((n) => b['bolum' + n]).length;
   return `bölüm ${Math.min(6, bolum + 1)}/6${b.final ? ' (bitti)' : ''}, yoldaş ${(d.yoldaslar || []).length}, yiğit ${(d.yigitler || []).length}, bağış ${d.tore || 0}, yenilen ${d.kilic || 0}`;
 }
-export function bizeYaz() {
+export function mektup() {
   const konu = `Kurt Yolu – Görüş ve öneri (${SURUM}, ${platform()})`;
   const govde = `Merhaba, oyunla ilgili görüşüm:\n\n\n— Kurt Yolu ${SURUM} · ${platform()} · ${ilerleme()}`;
+  return { konu: dil(konu), govde: dil(govde) };
+}
+export function bizeYaz() {
+  const { konu, govde } = mektup();
   location.href = 'mailto:emreanduvart@gmail.com?subject=' + encodeURIComponent(konu) + '&body=' + encodeURIComponent(govde);
 }
 
@@ -338,4 +342,4 @@ export async function verileriSil() {
 }
 
 /* test için */
-if (typeof window !== 'undefined') window.__rehber = { durum, bastan, IPUCU, ayarlar, nasilOynanir, puanSor, paylas, bizeYaz, verileriSil, ilerleme };
+if (typeof window !== 'undefined') window.__rehber = { durum, bastan, IPUCU, ayarlar, nasilOynanir, puanSor, paylas, bizeYaz, mektup, verileriSil, ilerleme };

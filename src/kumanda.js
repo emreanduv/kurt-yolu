@@ -311,12 +311,12 @@ function stil() {
     background:#1d1e20;border:2px solid #8a8d92;color:#c9973a;font:bold 13px "Trebuchet MS",sans-serif;letter-spacing:2px}
   .km-menu.bas{background:#000;color:#fff1b8}
   .km-kabuk.yan{top:0;height:auto;z-index:0;padding-bottom:0}
-  .km-kabuk.yan .km-tamga{left:calc(env(safe-area-inset-left) + 90px);top:12px;font-size:10px;letter-spacing:3px}
+  .km-kabuk.yan .km-tamga{left:calc(env(safe-area-inset-left) + 90px);top:12px;font-size:11px;letter-spacing:2px}
   .km-kabuk.yan .km-hac{left:calc(env(safe-area-inset-left) + 24px);top:calc(50% - 66px)}
   .km-kabuk.yan .km-dug.a{right:calc(env(safe-area-inset-right) + 18px);top:calc(50% - 80px)}
   .km-kabuk.yan .km-dug.b{right:calc(env(safe-area-inset-right) + 98px);top:calc(50% - 6px)}
   .km-kabuk.yan .km-menu{left:calc(env(safe-area-inset-left) + 90px);bottom:calc(12px + env(safe-area-inset-bottom))}
-  .km-kabuk.yan .km-imza{right:calc(env(safe-area-inset-right) + 14px);bottom:calc(14px + env(safe-area-inset-bottom))}
+  .km-kabuk.yan .km-imza{font-size:11px;right:calc(env(safe-area-inset-right) + 14px);bottom:calc(14px + env(safe-area-inset-bottom))}
   .km-imza{position:absolute;right:18px;bottom:calc(16px + env(safe-area-inset-bottom));color:#ffe9b0;font:italic 10px Georgia,serif}`;
   document.head.appendChild(s);
 }

@@ -2,7 +2,7 @@
 // Bellek: aynı anda yalnız bir arka plan dokusu tutulur (telefonda GPU belleği şişmesin); aynı bölgede ikinci savaş aynı dokuyu kullanır.
 import Phaser from 'phaser';
 import { hdDoku, S } from './netlik.js';
-import { W, OFS } from './theme.js';
+import { W, H, OFS } from './theme.js';
 import * as M from './cizim/sahne.js';
 
 const P = { p_yildiz: [8, 8, M.pYildiz], p_kivilcim: [6, 6, M.pKivilcim], p_isik: [12, 12, M.pIsik], p_kar: [6, 6, M.pKar], p_alev: [20, 30, M.pAlev], p_kayan: [60, 4, M.pKayan] };
@@ -10,7 +10,7 @@ export function parcaciklariUret(scene) { for (const [a, [w, h, f]] of Object.en
 
 export function arkaPlan(scene, anahtar, o) {
   parcaciklariUret(scene);
-  const tm = scene.textures, key = 'arka_' + anahtar;
+  const tm = scene.textures, key = 'arka_' + anahtar + '_' + W + 'x' + H;   // telefon çevrilince eski ölçüdeki doku kullanılmasın
   tm.getTextureKeys().forEach((k) => { if (k.startsWith('arka_') && k !== key) tm.remove(k); });
   const tema = typeof o.tema === 'string' ? M.TEMA[o.tema] || M.TEMA.Otag : o.tema;
   hdDoku(scene, key, W, 640 + 2 * OFS, (g) => { g.translate(0, OFS); M.manzara(g, W, -OFS, 640 + OFS, { ...o, tema }); }, Math.max(1.5, Math.min(S, 3)));

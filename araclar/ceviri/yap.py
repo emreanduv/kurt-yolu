@@ -4,7 +4,7 @@ for f in ['sozluk1.py','sozluk2.py','sozluk3.py','sozluk4.py']:
     try: exec(open(__import__('os').path.join(__import__('os').path.dirname(__file__),f)).read(),g)
     except FileNotFoundError: pass
 D={}
-for k in ['D1','D2','D3']:
+for k in ['D1','D2','D3','D4']:
     D.update(g.get(k,{}))
 # çok cümleli kayıtların cümlelerini de ayrı kayıt yap (cümle sayıları eşitse)
 sp=lambda x: re.split(r'(?<=[.!?…])\s+',x)
