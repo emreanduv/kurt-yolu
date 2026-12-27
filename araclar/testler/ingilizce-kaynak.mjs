@@ -48,8 +48,9 @@ function dosyalar(d) { return fs.readdirSync(path.join(KOK, d), { withFileTypes:
 for (const f of [...dosyalar('src'), 'public/bildirim-paket.js']) gez(parseAst(oku(f)), oku(f), f, {});
 const n1 = yazilar.length;
 // ortak çekirdekler (değiştirilmez) kendi İngilizcesini taşır: o sözcükler serbest, eksiği burada aranmaz
+const havuzN = Object.fromEntries(Object.entries(havuz).map(([k, l]) => [k, l.length])); // ortak dosyadaki ad ve açıklamalar oyunun adları değildir, havuza kalmaz
 const vitrinAd = []; for (const f of fs.readdirSync(path.join(KOK, 'public'))) if (/\.js$/.test(f) && !/^(dil|dil-en|bildirim-paket)\.js$/.test(f)) { const s = oku('public/' + f); gez(parseAst(s), s, f, {}); if (f === 'vitrin.js') for (const m of s.matchAll(/\bad:\s*(['"])((?:\\.|(?!\1).)*)\1/g)) vitrinAd.push(m[2]); }
-yazilar.length = n1;
+yazilar.length = n1; for (const k in havuz) havuz[k].length = havuzN[k];
 
 const DEGER = Object.values(DIL_EN), EN = new Set([...DEGER, ...ortakEn].flatMap(sozcukler)), TR = new Set([...Object.keys(DIL_EN), ...yazilar.map(([p]) => p.filter((x) => x[0] !== '\u0002').join(' '))].flatMap(sozcukler).filter((x) => !EN.has(x)));
 const turkce = (s) => sozcukler(s).filter((x) => !EN.has(x) && (TR.has(x) || /[çğıöşü]/.test(x)));
