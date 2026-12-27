@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { W, H, OFS, RENK, BASLIK, YAZI, yazi, buton, imza } from '../theme.js';
+import { W, H, OFS, RENK, BASLIK, YAZI, yazi, sigdir, buton, imza } from '../theme.js';
 import { D, kaydet, sifirla } from '../state.js';
 import { arkaPlan, canli } from '../arka.js';
 import { Diyalog } from '../dialog.js';
@@ -20,7 +20,7 @@ export class Final extends Phaser.Scene {
     const tore = d.bayrak.karacorYol === 'tore';
     this.son = gizli ? { ad: 'Kılavuz Sonu', satir: SON_GIZLI, renk: 0x9fd0ef }
       : tore ? { ad: 'Töre Sonu', satir: SON_TORE, renk: 0xe0a83a }
-        : { ad: 'Kılıç Sonu', satir: SON_KILIC, renk: 0xb83a2b };
+        : { ad: 'Kılıç Sonu', satir: SON_KILIC, renk: 0xe8705a };
 
     this.cameras.main.setScroll(0, -OFS);
     // Altay'da şafak: güneş dağların ardından doğar, ışınlar, balballar (vektör, A7)
@@ -78,14 +78,14 @@ export class Final extends Phaser.Scene {
     const kap = this.add.container(0, H + 20).setDepth(11);
     let y = 0;
     satirlar.forEach(([m, b, r = '#f3e6c8', f]) => {
-      if (m) kap.add(yazi(this, W / 2, y, m, b, r, { fontFamily: f || YAZI, fontStyle: f ? 'bold' : 'normal', align: 'center' }).setOrigin(0.5, 0).setShadow(0, 2, '#000000', 6, false, true));
+      if (m) kap.add(sigdir(yazi(this, W / 2, y, m, b, r, { fontFamily: f || YAZI, fontStyle: f ? 'bold' : 'normal', align: 'center' }).setOrigin(0.5, 0).setShadow(0, 2, '#000000', 6, false, true), W - 24));
       y += b + 14;
     });
-    this.tweens.add({ targets: kap, y: 60, duration: 5000, ease: 'Sine.out', onComplete: () => {
+    this.tweens.add({ targets: kap, y: 44, duration: 5000, ease: 'Sine.out', onComplete: () => {
       if (!TUM_YOLDASLAR.every((t) => d.yoldaslar.includes(t))) {
-        yazi(this, W / 2, 470, 'Gizli bir son daha var: tüm yoldaşları topla.', 13, '#9fd0ef', { fontStyle: 'italic' }).setOrigin(0.5).setDepth(12);
+        sigdir(yazi(this, W / 2, 464, 'Gizli bir son daha var: tüm yoldaşları topla.', 13, '#9fd0ef', { fontStyle: 'italic' }), W - 24).setOrigin(0.5).setDepth(12);
       }
-      yazi(this, W / 2, 492, 'Bozkır Sınavı açıldı: ana menüden 1923 dalgaya meydan oku.', 12, '#f6d37a', { fontStyle: 'italic' }).setOrigin(0.5).setDepth(12);
+      sigdir(yazi(this, W / 2, 483, 'Bozkır Sınavı açıldı: ana menüden 1923 dalgaya meydan oku.', 12, '#f6d37a', { fontStyle: 'italic' }), W - 24).setOrigin(0.5).setDepth(12);
       buton(this, W / 2, 520, 220, 48, 'Yeni Destan', () => { sifirla(); this.git('Otag'); }, { boyut: 17 }).setDepth(12);
       buton(this, W / 2 - 64, 578, 120, 40, 'Ana Menü', () => this.git('Menu'), { boyut: 14 }).setDepth(12);
       buton(this, W / 2 + 64, 578, 120, 40, '📣 Paylaş', () => paylas(

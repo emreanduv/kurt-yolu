@@ -24,7 +24,7 @@ export class Menu extends Phaser.Scene {
     const devam = kayitVar();
     let onay = false;
     const yeni = buton(this, W / 2, 440, 220, 46, 'Yeni Destan', () => {
-      if (devam && !onay) { onay = true; yeni.etiket.setText('Emin misin? Kayıt silinir'); yeni.etiket.setFontSize(14); return; }
+      if (devam && !onay) { onay = true; yeni.etiket.setFontSize(14); yeni.etiket.setText('Emin misin? Kayıt silinir'); return; }
       sifirla();
       this.basla();
     }, { boyut: 20 });

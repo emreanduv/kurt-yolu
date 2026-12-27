@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { W, H, OFS, RENK, BASLIK, yazi, buton } from '../theme.js';
+import { W, H, OFS, RENK, BASLIK, yazi, sigdir, buton } from '../theme.js';
 import { D, kaydet, svGuc, tecrubeEkle } from '../state.js';
 import { YARATIKLAR, YOLDAS_ADI } from '../data/yaratiklar.js';
 import { savasArka } from '../arka.js';
@@ -11,7 +11,7 @@ import { silahCarpani, zirhAzalt, tilsimCarpani, akceOdulu } from '../dukkan.js'
 // Sıra tabanlı dövüş: VUR / BAĞIŞLA (bağışla, kaç) / TÖREYLE KONUŞ (gözle + konuşmalar) / EŞYA
 // Bağışlanabilir düşmanın adı sararır. Tecrübe ve seviye yalnız düşman yenerek gelir.
 // Düşman turunda kaçma mini oyunu, dolunca GÖK ÖFKESİ.
-const KUTU = { x: 50, y: 340, w: 260, h: 160 };
+const KUTU = { x: 50, y: 346, w: 260, h: 160 };
 
 export class Savas extends Phaser.Scene {
   constructor(anahtar = 'Savas') { super(anahtar); }
@@ -73,7 +73,7 @@ export class Savas extends Phaser.Scene {
     this.mermiler = [];
 
     // Mola düğmesi (dövüşü durdurur)
-    const molaYazi = yazi(this, W - 12, 12, '❚❚', 16, '#e0a83a', { fontStyle: 'bold' }).setOrigin(1, 0).setDepth(90)
+    const molaYazi = yazi(this, W - 12, 12, '❚❚', 16, '#e0a83a', { fontStyle: 'bold', strokeThickness: 7, padding: { bottom: 4 } }).setOrigin(1, 0).setDepth(90)
       .setInteractive({ useHandCursor: true });
     molaYazi.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); mola(this, () => this.cik('Menu')); });
 
@@ -86,7 +86,7 @@ export class Savas extends Phaser.Scene {
   arkaPlan() { savasArka(this, this.donus); }
 
   bar(x, y, etiket, renk, w = 240) {
-    yazi(this, x, y - 2, etiket, 12, '#c9b98f');
+    sigdir(yazi(this, x, y - 2, etiket, 12, '#efe2bd'), 38);
     const bx = x + 40;
     const zemin = this.add.rectangle(bx, y, w, 10, 0x000000, 0.6).setOrigin(0, 0).setStrokeStyle(1, 0x6b4423);
     const dolu = this.add.rectangle(bx, y, w, 10, renk).setOrigin(0, 0);
@@ -216,7 +216,7 @@ export class Savas extends Phaser.Scene {
     window.His.kamera(this, 140, 0.01);
     this.dusman.setTintFill(0xffffff);
     this.time.delayedCall(90, () => this.dusman.clearTint());
-    const t = yazi(this, W / 2, 120, '-' + hasar, 28, '#ff6a4a', { fontStyle: 'bold', stroke: '#000', strokeThickness: 4 }).setOrigin(0.5);
+    const t = yazi(this, W / 2, 120, '-' + hasar, 28, '#ff8a6a', { fontStyle: 'bold' }).setOrigin(0.5);
     this.tweens.add({ targets: t, y: 80, alpha: 0, duration: 800, onComplete: () => t.destroy() });
     this.guncelle();
   }

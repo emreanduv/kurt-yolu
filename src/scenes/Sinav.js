@@ -81,8 +81,8 @@ export class Sinav extends Savas {
     yazi(this, W / 2, 16, 'Bozkır Sınavı', 22, '#f6d37a', { fontFamily: BASLIK, fontStyle: 'bold' }).setOrigin(0.5, 0);
     this.dalgaYazi = yazi(this, W / 2, 48, '', 16, '#f3e6c8', { fontStyle: 'bold' }).setOrigin(0.5, 0);
     this.ilerleme = this.bar(40, 76, '', 0xe0a83a, 280);
-    this.bolgeYazi = yazi(this, 16, 96, '', 13, '#c9b98f');
-    this.canYazi = yazi(this, W - 16, 96, '', 15, '#e04a3a', { fontStyle: 'bold' }).setOrigin(1, 0);
+    this.bolgeYazi = yazi(this, 16, 96, '', 13, '#efe2bd').setDepth(5);   // bekçi büyüyünce yazının önüne geçmesin
+    this.canYazi = yazi(this, W - 16, 96, '', 15, '#ff6a4a', { fontStyle: 'bold' }).setOrigin(1, 0);
     this.boss = this.add.image(W / 2, 200, 'kalp').setOrigin(0.5, 1).setVisible(false);
     this.tweens.add({ targets: this.boss, y: 194, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 
@@ -107,7 +107,7 @@ export class Sinav extends Savas {
     this.input.on('pointermove', this.surukle);
     this.input.on('pointerdown', this.surukle);
 
-    const molaYazi = yazi(this, W - 12, 12, '❚❚', 16, '#e0a83a', { fontStyle: 'bold' }).setOrigin(1, 0).setDepth(90)
+    const molaYazi = yazi(this, W - 12, 12, '❚❚', 16, '#e0a83a', { fontStyle: 'bold', strokeThickness: 7, padding: { bottom: 4 } }).setOrigin(1, 0).setDepth(90)
       .setInteractive({ useHandCursor: true });
     molaYazi.on('pointerdown', (p, lx, ly, ev) => { ev?.stopPropagation?.(); mola(this, () => this.git('Menu')); });
 
@@ -115,7 +115,7 @@ export class Sinav extends Savas {
     this.cameras.main.fadeIn(300);
     this.guncelle();
     const ilk = this.s.menzil === 0 && this.s.en === 0;
-    this.mesajYazi.setText(ilk
+    this.mesajKoy(ilk
       ? (destanBitti() ? 'Dede Korkut: "Destanın bitti ama yol bitmez. Bozkırın 1923 dalgasını geç, Bozbörü Ak Börü olsun."'
         : 'Dede Korkut: "Bozkırın 1923 dalgası var. Hepsini geçen Bozbörü Ak Börü olur."')
       : `Menzil ${this.s.menzil / MENZIL}'den devam. Kaldığın yer: ${this.dalga}. dalga.`);
@@ -169,19 +169,19 @@ export class Sinav extends Savas {
     if (this.durum === 'son') return;
     // 38 kuralı: kilit dalganın ortasında değil, dalga başlamadan çıkar
     if (sinavKilitli(this.dalga)) {
-      this.mesajYazi.setText(`${sinavSiniri()}. dalga tamam!`);
+      this.mesajKoy(`${sinavSiniri()}. dalga tamam!`);
       return tamSurumEkrani({ sinav: sinavSiniri(), sonra: () => this.dalgaHazir(), kapat: () => this.git('Menu') });
     }
     this.guncelle();
     const z = this.zorluk(this.dalga);
-    this.mesajYazi.setText(z.bekci ? `${BOLGELER[this.bolge()].ad} bekçisi geliyor!` : `${this.dalga}. dalga`);
+    this.mesajKoy(z.bekci ? `${BOLGELER[this.bolge()].ad} bekçisi geliyor!` : `${this.dalga}. dalga`);
     if (z.bekci) { muzik('boss'); window.His.kamera(this, 250, 0.01); }
     this.time.delayedCall(z.bekci ? 1100 : 700, () => this.dalgaBasla(z));
   }
 
   dalgaBasla(z) {
     this.durum = 'kac';
-    this.mesajYazi.setText('Bozbörü\'yü sürükle, saldırılardan kaç!');
+    this.mesajKoy('Bozbörü\'yü sürükle, saldırılardan kaç!');
     const secilen = Phaser.Utils.Array.Shuffle(z.havuz.slice()).filter((d, i, a) => a.indexOf(d) === i).slice(0, z.adet);
     this.hiz = z.hiz;
     this.uretenler = secilen.map((d) => this.time.addEvent({ delay: this.aralik(d) * z.aralik * (secilen.length > 1 ? 1.25 : 1), loop: true, callback: () => this.uret(d) }));
@@ -249,7 +249,7 @@ export class Sinav extends Savas {
         SFX.kopuzEzgi();
         bekle = 3600;
       } else bekle = 1800;
-      this.mesajYazi.setText(metin);
+      this.mesajKoy(metin);
       if (n === 100) this.time.delayedCall(bekle, () => puanSor('sinav', this));
     }
     sinavKaydet(s);
@@ -261,7 +261,7 @@ export class Sinav extends Savas {
     SFX.yenilgi();
     sinavKaydet(this.s);
     const geri = this.s.menzil + 1;
-    this.mesajYazi.setText(`Bozbörü yere düştü: ${this.dalga}. dalga.\nEn iyi: ${this.s.en}. Menzilden devam: ${geri}. dalga.`);
+    this.mesajKoy(`Bozbörü yere düştü: ${this.dalga}. dalga.\nEn iyi: ${this.s.en}. Menzilden devam: ${geri}. dalga.`, 535);
     this.dugme(W / 2, 560, 220, 46, 'Yeniden dene', () => { this.dugmeler.removeAll(true); this.dalga = geri; this.can = 3; this.dalgaHazir(); });
     this.dugme(W / 2 - 64, 614, 120, 38, 'Ana Menü', () => this.git('Menu'));
     this.dugme(W / 2 + 64, 614, 120, 38, '📣 Paylaş', () => paylas(`Kurt Yolu'nun Bozkır Sınavı'nda ${this.s.en}. dalgaya ulaştım! Sen kaçıncı dalgada düşeceksin?`));
@@ -278,12 +278,19 @@ export class Sinav extends Savas {
     this.cameras.main.flash(900, 240, 248, 255);
     this.barAyarla(this.ilerleme, 1);
     this.dalgaYazi.setText(`${SON_DALGA} / ${SON_DALGA}`);
-    this.mesajYazi.setText('Bozkırın 1923 dalgasını geçtin.\nDede Korkut: "Bozbörü artık Ak Börü\'dür. Yolunu şaşırmayan kurt, yolu da gösterir."');
+    this.mesajKoy('Bozkırın 1923 dalgasını geçtin.\nDede Korkut: "Bozbörü artık Ak Börü\'dür. Yolunu şaşırmayan kurt, yolu da gösterir."', 556);
     this.time.delayedCall(1800, () => {
       this.dugme(W / 2, 580, 200, 44, '📣 Paylaş', () => paylas(`Kurt Yolu'nun Bozkır Sınavı'nda 1923 dalganın hepsini geçtim. Bozbörü artık Ak Börü!`));
       this.dugme(W / 2, 630, 200, 38, 'Ana Menü', () => this.git('Menu'));
       this.time.delayedCall(900, () => puanSor('akboru', this));
     });
+  }
+
+  // Alttaki düğmelere binen uzun söz (çoğu zaman İngilizcesi) sığana kadar küçülür
+  mesajKoy(metin, alt = 999) {
+    let b = 15;
+    this.mesajYazi.setFontSize(b).setText(metin);
+    while (b > 12 && this.mesajYazi.y + this.mesajYazi.height > alt) this.mesajYazi.setFontSize(--b);
   }
 
   dugme(x, y, w, h, metin, fn) { this.dugmeler.add(buton(this, x, y, w, h, metin, fn, { boyut: 15 })); }
