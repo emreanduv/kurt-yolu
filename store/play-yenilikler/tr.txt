@@ -1,9 +1,9 @@
+Yazılar her yerde daha okunur: haritada, dövüşte ve bölüm sonlarında açık zemine düşen yazı kalmadı.
+
+Telefonu yan tutunca yazılar ve düğmeler büyüdü; telefonu çevirince menü ve harita aynı yerden sürer.
+
+İngilizcede Türkçe kalan yazılar çevrildi: tüccar, yan görevler, dövüş ve bölüm sonu.
+
+Bozkır Sınavı'nın ilerleme çubuğu ekrana tam oturuyor.
+
 Seyyar Tüccar'da hızlı ya da çift basışla istemeden alışveriş olmuyor.
-
-Seyyar Tüccar penceresi takılmadan kapanıyor; Kapat ve satın alma düğmeleri çalışıyor, pencerenin dışına dokunmak da kapatıyor.
-
-Oyun kolunda A tuşu Tüccar'da çalışıyor. Esc, Start ve Android'de geri tuşu önce açık pencereyi kapatıyor.
-
-Kaydı silerken ilk seçenek artık Vazgeç; yanlışlıkla silmek zorlaştı.
-
-Pasif düğmeler daha okunur.

@@ -13,6 +13,10 @@
 
 ---
 
+## Sürüm 1.6.15 notları (Yenilikler / What's New)
+
+Tek kaynak: App Store `store/asc-metadata.json` (whatsNew), Google Play `store/play-yenilikler/`.
+
 ## Sürüm 1.6.0 notları (Yenilikler / What's New)
 
 **Türkçe (emojisiz)**
@@ -22,7 +26,7 @@ Kurt Yolu artık ücretsiz indirilir: ilk bölümü (Otağ ve Kayın Ormanı, Te
 • Daha önce birinci bölümü geçmiş oyuncular için destan kilitsiz devam ediyor
 
 **English (no emoji)**
-Kurt Yolu is now free to download: play the whole first chapter (the Camp and the Beech Forest, up to Tepegöz), and if you like it, unlock the rest with the Full Version.
+Kurt Yolu is now free to download: play the whole first chapter (the Camp and the Birch Forest, up to Tepegöz), and if you like it, unlock the rest with the Full Version.
 • The Full Version is a one-time purchase: 5 more chapters, Dede Korkut's tales, five Oghuz heroes, the finale and the 1923-wave Steppe Trial. No ads, no subscription.
 • Full Version and Restore purchase on the main menu and in Settings
 • Players who had already finished chapter one keep playing without a lock
@@ -41,7 +45,7 @@ Yeni görünüm: Kurt Yolu baştan sona yeniden çizildi
 A new look: Kurt Yolu has been redrawn from start to finish
 • Temür, Bozbörü, Dede Korkut, the camp folk and the five Oghuz heroes in new art with light and shadow
 • Every creature and enemy: Tepegöz, Yelbegen, Şahmeran, Albastı, Karaçor Han and more
-• New maps and battle landscapes for all seven regions: the Milky Way, the snowy Altai, the beech forest, the Volga, the Red Sands, Ergenekon
+• New maps and battle landscapes for all seven regions: the Milky Way, the snowy Altai, the birch forest, the Volga, the Red Sands, Ergenekon
 • A campfire night at the end of each chapter and an Altai dawn at the finale
 • Sharp, high-resolution art on your phone screen
 
@@ -124,7 +128,7 @@ Dövüş kuralları yenilendi: bağışlanabilir düşmanın adı sararır, BAĞ
 Akçe ve seyyar tüccar: dövüşlerden akçe kazan, her bölgedeki tüccardan kımız, kurut, bal şerbeti, daha güçlü silah, zırh ve Kam Tılsımı al.
 
 **What's new (1.2.0)**
-Every region redrawn: autumn beeches, flowing rivers, snowy pines, desert dunes, the iron mountain gate and Altay's stone stairs.
+Every region redrawn: autumn birches, flowing rivers, snowy pines, desert dunes, the iron mountain gate and Altay's stone stairs.
 New mode: Steppe Trial. Unlocks after the finale; 1923 waves, a checkpoint and guardian every 25 waves, a Dede Korkut saying every 100. Finish it and Bozbörü becomes the White Wolf.
 Reworked battles: a spareable enemy's name turns yellow, Flee under SPARE, Check under TALK, a single-pass attack bar; defeating enemies earns experience and levels.
 Coins and travelling merchants: earn coins in battle and buy kumis, kurut, honey sherbet, stronger weapons, armour and a shaman's charm in every region.

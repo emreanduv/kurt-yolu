@@ -1,9 +1,9 @@
+Text is easier to read everywhere: on maps, in battles and at the end of each chapter.
+
+Text and buttons are larger when you hold your phone sideways. Turn the phone and the menu and map carry on from the same place.
+
+Text that was still in Turkish in the English version is now translated: the merchant, side quests, battles and chapter endings.
+
+The Steppe Trial progress bar now fits the screen.
+
 Quick or double presses at the Traveling Merchant no longer buy anything by accident.
-
-The Traveling Merchant window closes reliably; the Close and buy buttons work, and tapping outside also closes it.
-
-The A button on a controller works at the Merchant. Esc, Start and the Android back button close the open window first.
-
-When deleting a save, Cancel is now the first choice, so it is harder to delete by mistake.
-
-Disabled buttons are easier to read.
