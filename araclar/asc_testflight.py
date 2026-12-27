@@ -1,8 +1,11 @@
 # Son build'i dış TestFlight grubuna ekler ve beta incelemesine gönderir
-import jwt, time, json, os, urllib.request, urllib.error
+import jwt, time, json, os, re, unicodedata, urllib.request, urllib.error
 KID=os.environ['ASC_KEY_ID']; ISS=os.environ['ASC_ISSUER_ID']
 KEY=open(os.path.expanduser(f'~/private_keys/AuthKey_{KID}.p8')).read()
-NOT=os.environ.get('NOT','Yeni sürüm.')
+# Apple notta ✓ ✗ ve emoji kabul etmiyor (409 INVALID_TEXT, not boş kalır); harf, noktalama ve → • kalır. En çok 4000 karakter.
+# Emojinin görünmeyen parçaları da düşer: U+FE0F, U+200D, U+20E3 (tuş çerçevesi) ve etiket karakterleri (bayraklar, U+E0000–E007F).
+def temiz(t): return re.sub(r'[ \t]{2,}',' ',''.join(c for c in t if unicodedata.category(c) not in ('So','Sk','Cs','Co','Cn') and c not in '\ufe0f\u200d\u20e3' and not 0xE0000<=ord(c)<=0xE007F)).strip()[:4000] or 'Yeni sürüm.'
+NOT=temiz(os.environ.get('NOT','Yeni sürüm.'))
 out=[]
 def api(m,p,b=None):
     t=jwt.encode({'iss':ISS,'exp':int(time.time())+600,'aud':'appstoreconnect-v1'},KEY,algorithm='ES256',headers={'kid':KID})
