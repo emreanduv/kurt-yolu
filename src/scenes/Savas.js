@@ -131,7 +131,7 @@ export class Savas extends Phaser.Scene {
   }
 
   anaMenu() {
-    const bw = yanda(162, (W - 24) / 2), bh = 50, sol = yanda(96, 10 + bw / 2), sag = yanda(264, W - 10 - bw / 2), y1 = yanda(488, 495), y2 = yanda(546, 551);
+    const bw = yanda(162, (W - 16) / 2), bh = 50, sol = yanda(96, 6 + bw / 2), sag = yanda(264, W - 6 - bw / 2), y1 = yanda(488, 495), y2 = yanda(546, 551);
     this.menu.add([
       buton(this, sol, y1, bw, bh, '⚔ VUR', () => this.vur(), { boyut: 17 }),
       buton(this, sag, y1, bw, bh, '🕊 BAĞIŞLA', () => this.bagisla(), { boyut: 17 }),
