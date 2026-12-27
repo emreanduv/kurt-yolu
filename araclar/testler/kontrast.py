@@ -6,6 +6,7 @@
   Kontur, gölge, zemin kutusu ve üstüne sonradan çizilenler kendiliğinden hesaba girer. Renkli emoji yazı rengini kullanmaz, sayılmaz.
 - OLC: sayfa (DOM) yazıları: pencereler, dil sorusu, klasik kumanda. Yarı saydam katmanlar ve opacity üst üste bindirilir; altta sahne varsa
   hem beyaz hem siyah zemin denenir, en kötüsü sayılır.
+Yan tutulan telefonda (844x390, 667x375) yazının ekrandaki boyu da ölçülür: her yazı en az 11, satıra bölünen cümle en az 12 nokta.
 Türkçe ve İngilizce; 390x844, 844x390, 1280x800. Tema yalnız pencereleri değiştirir (ikisi de ölçülür); tuval iki temada aynıdır.
 Her ekran KENDİ yazısıyla ya da KENDİ görünür penceresiyle doğrulanır: açılmayan ekran, hiç tam görünmeyen yazı ve sayfa hatası da bulgudur.
 Oyunun kapalı düğmeleri de (soluk çizilen: "Çelik Kılıç · ileride") ölçülür; pencerelerde yalnız o an basılamayan (disabled) düğme sayılmaz.
@@ -17,7 +18,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 KOK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 WWW = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(KOK, "dist")
-BOYLAR = [tuple(map(int, b.split("x"))) for b in os.environ.get("BOY", "390x844 844x390 1280x800").split()]
+BOYLAR = [tuple(map(int, b.split("x"))) for b in os.environ.get("BOY", "390x844 844x390 667x375 1280x800").split()]
 DILLER = os.environ.get("DIL", "tr en").split()
 BOLGE = ["Otag", "Orman", "Idil", "Ural", "Kizilkum", "Ergenekon", "Altay"]
 AD = ["", "İdil Kıyısı", "Ural Dağları", "Kızılkum", "Ergenekon", "Altay Dağları"]   # bölüm sonunda gidilen yer
@@ -46,11 +47,12 @@ OLC = r"""(kok) => {
     };
     return [[255, 255, 255], [0, 0, 0]].flatMap((p) => git(0, p));
   }
-  const sorun = [], gorulen = new Set(); let olculen = 0;
+  const sorun = [], gorulen = new Set(), yan = innerWidth > innerHeight && innerHeight < 560; let olculen = 0;
   function olc(el, t, cs, ek = "") {
     if (!t.replace(/\p{Emoji_Presentation}|\p{Emoji}\uFE0F|[\s\u200d]/gu, "")) return;
     const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1 || !gorunur(el)) return;
     const y = renkler(cs.color)[0], px = parseFloat(cs.fontSize), esik = px >= 24 || (+cs.fontWeight >= 700 && px >= 18.66) ? 3 : 4.5; olculen++;
+    if (yan && px < 11) sorun.push({ yazi: ek + t.slice(0, 60), esik: 11, oran: px, renk: "", zemin: "BOY", sinif: el.tagName.toLowerCase() });
     const zincir = []; for (let e = el; e && e !== document.body; e = e.parentElement) zincir.unshift(bilgi(e));
     let kotu = null; for (const [a, b] of ciftler(zincir, y)) { const o = oranla(a, b); if (!kotu || o < kotu[0]) kotu = [o, b]; }
     if (kotu[0] < esik) sorun.push({ yazi: ek + t.slice(0, 60), esik, oran: +kotu[0].toFixed(2), renk: cs.color, zemin: `rgb(${kotu[1].map(Math.round)})`, sinif: el.tagName.toLowerCase() + "." + (el.getAttribute("class") || "") });
@@ -131,7 +133,7 @@ TUVAL = r"""(() => {
       }
     }
     ciz(); kam.forEach(([x, f]) => { x._follow = f; });
-    return liste.map((b) => ({ yazi: b.o.text, renk: b.renk, px: +b.px.toFixed(1), esik: b.esik, alfa: b.alfa, pasif: b.pasif, sabit: b.sabit, kesik: b.kesik, dolu: b.dolu, oran: b.oran === 99 ? null : +b.oran.toFixed(2), enb: b.enb, zemin: b.zemin }));
+    return liste.map((b) => ({ yazi: b.o.text, renk: b.renk, px: +b.px.toFixed(1), cumle: !!b.o.style.wordWrapWidth, esik: b.esik, alfa: b.alfa, pasif: b.pasif, sabit: b.sabit, kesik: b.kesik, dolu: b.dolu, oran: b.oran === 99 ? null : +b.oran.toFixed(2), enb: b.enb, zemin: b.zemin }));
   };
   // ---- gezinti yardımcıları: oyunun kendi düğmelerine basar ----
   const tr = (s) => (window.DIL ? DIL.t(s) : s); window.__t = tr;
@@ -157,7 +159,7 @@ def kayit(bolge="Otag", bolum=0, **ek):
 class Olcum:
     def __init__(self, dil, boy):
         self.dil, self.boy, self.bulgu, self.say, self.soluk, self.tam, self.ekran = dil, boy, [], collections.Counter(), {}, set(), ""
-        self.ad = f"{dil} {boy[0]}x{boy[1]}"
+        self.ad = f"{dil} {boy[0]}x{boy[1]}"; self.yan = boy[0] > boy[1] and boy[1] < 560   # yan tutulan telefon: yazı boyu da ölçülür
 
     def hata(self, ekran, ne, **ek):
         self.bulgu.append((ekran, {**dict(yazi=ne, oran=0, esik=1, renk="", zemin="", sinif=""), **ek}))
@@ -187,6 +189,8 @@ class Olcum:
                 continue
             if x["alfa"] < .9 and not x["pasif"]: self.soluk.setdefault(ad, ekran); continue
             gorulen.append(x["yazi"]); self.tam.add(ad); self.say[ekran] += 1
+            en_az = 12 if x["cumle"] else 11
+            if self.yan and x["px"] < en_az: self.bulgu.append((ekran, dict(yazi=ad[:60], oran=x["px"], esik=en_az, renk="", zemin="ekranda px", sinif="BOY")))
             if x["oran"] < x["esik"]: self.bulgu.append((ekran, dict(yazi=ad[:60], oran=x["oran"], esik=x["esik"], renk=x["renk"], zemin=f"rgb{tuple(x['zemin'])}", sinif=f"tuval {x['px']}px")))
         for g in gerek:
             y = pg.evaluate("s => __t(s)", g)
@@ -275,7 +279,7 @@ def harita(o, b, grafik="yuksek", bolgeler=BOLGE):
         ev("a => { __kare(20); __soz(a) }", a); t(f"{a} giriş konuşması", "Kımız 3", "▼", ust=9000)
         if ev("a => __soz(a, 1)", a): t(f"{a} giriş konuşması 2", "▼", ust=9000)
         # haritadaki her yazının yanına git (Ergenekon karanlıktır: ışık Bozbörü'nün çevresindedir, daha yakına gidilir)
-        yukle(ev, kayit(a, bolum)); ev("a => { const s = __sahne(a); if (s.diyalog.acik) __sozKapat(a); __kare(30); (s.kar || []).forEach((k) => k.setVisible(false)) }", a); t(f"{a} harita", *UST)   # uçuşan kar tanesi yazının önünden bir an geçer, zemin sayılmaz
+        yukle(ev, kayit(a, bolum)); ev("a => { const s = __sahne(a); if (s.diyalog.acik) __sozKapat(a); __kare(30); (s.kar || []).forEach((k) => k.setVisible(false)) }", a); t(f"{a} harita", *UST, ust=9000 if a == "Ergenekon" else -99)   # uçuşan kar tanesi yazının önünden bir an geçer, zemin sayılmaz. Mağarada uzaktaki ad karanlıkta kalır: yanına gidilince ölçülür
         yerler = ev("a => __sahne(a).children.list.filter((o) => o.type === 'Text' && o.scrollFactorX === 1 && !/^\\p{Emoji_Presentation}$/u.test(o.text)).map((o) => [o.text, o.x, o.y])", a)
         if not yerler: o.hata(a, "haritada hiç yazı bulunamadı")
         for y, x, yy in yerler:
@@ -330,6 +334,7 @@ def sinav(o, b, grafik="yuksek"):
     ctx, pg, ev = sayfa(o, b, yerel=kayit(), grafik=grafik, tam=True); g = "" if grafik == "yuksek" else " [düşük]"; t = lambda ad, *k, **u: o.tuval(pg, ad + g, *k, **u)
     for i in range(6):
         ev("i => { localStorage.setItem('kurt-yolu-sinav', JSON.stringify({ menzil: i * 25, en: i * 25 })); __git('Sinav'); __kare(20) }", i); t(f"sınav {BOLGE[i + 1]}", "Bozkır Sınavı", "❤❤❤", "❚❚")
+        if not i and not ev("(() => { const z = __sahne('Sinav').ilerleme.dolu, W = __oyun.config.width; return z.x >= 12 && z.x + 280 <= W - 12 })()"): o.hata("sınav", "ilerleme çubuğu ekranın kenarına taşıyor")
         if not i:
             ev("for (let i = 0; i < 250 && __sahne('Sinav').durum !== 'kac'; i++) __kare(1)"); t(f"sınav {BOLGE[i + 1]}, kaçış", "Bozbörü'yü sürükle, saldırılardan kaç!")
             ev("const s = __sahne('Sinav'); s.dalga = s.s.menzil + 25; s.guncelle(); s.durum = 'kac'; s.dalgaBitti(true); __kare(2)"); t(f"sınav {BOLGE[i + 1]}, menzil", "❚❚")

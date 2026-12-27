@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { W, H, OFS, RENK, BASLIK, YAZI, yazi, sigdir, buton, imza } from '../theme.js';
+import { W, H, OFS, RENK, BASLIK, YAZI, yazi, sigdir, buton, imza, punto, yanda } from '../theme.js';
 import { D, kaydet, sifirla } from '../state.js';
 import { arkaPlan, canli } from '../arka.js';
 import { Diyalog } from '../dialog.js';
@@ -77,18 +77,19 @@ export class Final extends Phaser.Scene {
     ];
     const kap = this.add.container(0, H + 20).setDepth(11);
     let y = 0;
-    satirlar.forEach(([m, b, r = '#f3e6c8', f]) => {
-      if (m) kap.add(sigdir(yazi(this, W / 2, y, m, b, r, { fontFamily: f || YAZI, fontStyle: f ? 'bold' : 'normal', align: 'center' }).setOrigin(0.5, 0).setShadow(0, 2, '#000000', 6, false, true), W - 24));
-      y += b + 14;
+    satirlar.forEach(([m, b0, r = '#f3e6c8', f]) => {
+      const b = m ? punto(b0) : yanda(b0, 0);
+      if (m) kap.add(sigdir(yazi(this, W / 2, y, m, b, r === '#c9b98f' ? yanda(r, '#ddcfa8') : r, { fontFamily: f || YAZI, fontStyle: f ? 'bold' : 'normal', align: 'center' }).setOrigin(0.5, 0).setShadow(0, 2, '#000000', 6, false, true), W - 24));
+      y += b + yanda(14, 12);
     });
     this.tweens.add({ targets: kap, y: 44, duration: 5000, ease: 'Sine.out', onComplete: () => {
       if (!TUM_YOLDASLAR.every((t) => d.yoldaslar.includes(t))) {
-        sigdir(yazi(this, W / 2, 464, 'Gizli bir son daha var: tüm yoldaşları topla.', 13, '#9fd0ef', { fontStyle: 'italic' }), W - 24).setOrigin(0.5).setDepth(12);
+        sigdir(yazi(this, W / 2, yanda(464, 426), 'Gizli bir son daha var: tüm yoldaşları topla.', 13, '#9fd0ef', { fontStyle: 'italic', align: 'center', ...yanda({}, { wordWrap: { width: W - 40 } }) }), W - 24).setOrigin(0.5).setDepth(12);
       }
-      sigdir(yazi(this, W / 2, 483, 'Bozkır Sınavı açıldı: ana menüden 1923 dalgaya meydan oku.', 12, '#f6d37a', { fontStyle: 'italic' }), W - 24).setOrigin(0.5).setDepth(12);
-      buton(this, W / 2, 520, 220, 48, 'Yeni Destan', () => { sifirla(); this.git('Otag'); }, { boyut: 17 }).setDepth(12);
-      buton(this, W / 2 - 64, 578, 120, 40, 'Ana Menü', () => this.git('Menu'), { boyut: 14 }).setDepth(12);
-      buton(this, W / 2 + 64, 578, 120, 40, '📣 Paylaş', () => paylas(
+      sigdir(yazi(this, W / 2, yanda(483, 481), 'Bozkır Sınavı açıldı: ana menüden 1923 dalgaya meydan oku.', 12, '#f6d37a', { fontStyle: 'italic', align: 'center', ...yanda({}, { wordWrap: { width: W - 40 } }) }), W - 24).setOrigin(0.5).setDepth(12);
+      buton(this, W / 2, yanda(520, 533), 220, yanda(48, 44), 'Yeni Destan', () => { sifirla(); this.git('Otag'); }, { boyut: 17 }).setDepth(12);
+      buton(this, W / 2 - yanda(64, 82), yanda(578, 585), yanda(120, 156), 40, 'Ana Menü', () => this.git('Menu'), { boyut: 14 }).setDepth(12);
+      buton(this, W / 2 + yanda(64, 82), yanda(578, 585), yanda(120, 156), 40, '📣 Paylaş', () => paylas(
         `Kurt Yolu'nu bitirdim: ${this.son.ad}! ${d.yoldaslar.length}/${TUM_YOLDASLAR.length} yoldaş, ${(d.yigitler || []).length}/5 yiğit. Temür ile Bozbörü'nün destanı:`), { boyut: 14 }).setDepth(12);
       this.time.delayedCall(900, () => puanSor('final', this));
     } });

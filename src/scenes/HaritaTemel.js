@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { dukkanAc } from '../dukkan.js';
-import { W, H, RENK, yazi, sigdir, buton } from '../theme.js';
+import { W, H, RENK, yazi, sigdir, buton, YAN, yanda } from '../theme.js';
 import { D, kaydet } from '../state.js';
 import { Diyalog } from '../dialog.js';
 import { SFX, muzik, sesAcik, sesDegistir, vox } from '../ses.js';
@@ -54,8 +54,8 @@ export class HaritaTemel extends Phaser.Scene {
     const ust = this.add.container(0, 0).setScrollFactor(0).setDepth(9000);
     const g = this.add.graphics();
     g.fillStyle(0x120d08, 0.75).fillRect(0, 0, W, 40);
-    this.canYazi = yazi(this, 12, 11, '', 15, '#f3e6c8', { fontStyle: 'bold' });
-    this.bolgeYazi = yazi(this, W - 12, 11, this.bolgeAdi || '', 14, '#e0a83a').setOrigin(1, 0);
+    this.canYazi = yazi(this, 12, yanda(11, 8), '', 15, '#f3e6c8', { fontStyle: 'bold' });
+    this.bolgeYazi = yazi(this, W - 12, yanda(11, 8), this.bolgeAdi || '', 14, '#e0a83a').setOrigin(1, 0);
     this.gorevYazi = yazi(this, 12, 44, '', 12, '#f6d37a', { backgroundColor: '#120d08bb', padding: { x: 6, y: 3 } });
     const sesYazi = yazi(this, W - 14, 46, sesAcik() ? '♪' : '✕', 18, '#e0a83a', { fontStyle: 'bold', strokeThickness: 7 }).setOrigin(1, 0)
       .setScrollFactor(0).setInteractive({ useHandCursor: true });
@@ -78,6 +78,15 @@ export class HaritaTemel extends Phaser.Scene {
     } });
   }
 
+  // Telefon çevrildi: harita aynı yerde yeni ölçüyle kurulur (konuşma, dükkân ya da geçiş sürerken beklenir)
+  yerindeKur() {
+    if (this.kilit || this.diyalog.acik) return;
+    this.kilit = true;
+    D().bolge = this.scene.key;
+    D().konum = { x: this.temur.x, y: this.temur.y };
+    this.scene.restart();
+  }
+
   anaMenuyeDon() {
     D().bolge = this.scene.key;
     D().konum = { x: this.temur.x, y: this.temur.y };
@@ -90,7 +99,9 @@ export class HaritaTemel extends Phaser.Scene {
   guncelleArayuz() {
     const d = D();
     this.canYazi?.setText(`❤ ${d.can}/${d.maxCan}  Kımız ${d.kimiz}  Akçe ${d.akce || 0}`);
-    if (this.bolgeYazi) sigdir(this.bolgeYazi, W - 32 - this.canYazi.width);   // kese dolunca bölge adıyla çakışmasın
+    // yan ekranda küçülmek yerine düğmelerin altına iner
+    if (this.bolgeYazi && YAN) this.bolgeYazi.setY(this.bolgeYazi.width > W - 32 - this.canYazi.width ? 74 : 8);
+    else if (this.bolgeYazi) sigdir(this.bolgeYazi, W - 32 - this.canYazi.width);   // kese dolunca bölge adıyla çakışmasın
     const satirlar = (this.gorevler || []).filter((g) => !g.kayit.bitti).map((g) => `◆ ${g.ad} ${g.kayit.alinan.length}/${g.toplam}`);
     if (this.ekSatir) satirlar.push(this.ekSatir);
     this.gorevYazi?.setText(satirlar.join('\n')).setVisible(satirlar.length > 0);
@@ -137,7 +148,7 @@ export class HaritaTemel extends Phaser.Scene {
   /* seyyar tüccar: her bölgede, akçeyle erzak ve teçhizat satar */
   tuccar(x, y) {
     const img = this.add.image(x, y, 'k_tuccar').setOrigin(0.5, 1).setDepth(y);
-    yazi(this, x, y - 64, 'Tüccar', 11, '#f6d37a').setOrigin(0.5).setDepth(y + 2);
+    yazi(this, x, y - 64, 'Tüccar', 11, '#f6d37a').setOrigin(0.5).setDepth(y + yanda(2, 60));   // yanda yazı büyük: önündeki ağaç örtmesin
     this.kisi(img, [{ kim: 'Seyyar Tüccar', metin: 'Selam yiğit! Yol uzun, kesen dolu mu? Erzak da var, iyi demir de.' }], { sonra: () => dukkanAc(this, this.scene.key) });
   }
 
