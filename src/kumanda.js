@@ -264,6 +264,14 @@ function klavye() {
 }
 
 /* ---------- gerçek kumanda (Gamepad API: standart düzen) ---------- */
+/* Kol oynarken koparsa (oyun-kolu.js bildirir) basılı kalan yön bırakılır, mola açılır. Dönen kolu uyandıran basış molada seçim yapmaz: bütün düğmeler bırakılana kadar kol okunmaz. */
+let kolBekle = false;
+if (typeof window !== 'undefined') window.kolKoptu = () => {
+  for (const t of Object.keys(kaynak.kol)) kaynak.kol[t] = false;
+  yonGuncelle(); kolBekle = true;
+  if (perdeAcik()) return;
+  const s = ustSahne(); if (s) try { molaAc(s); } catch { /* sahne değişiyor */ }
+};
 function kolOku() {
   const kollar = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : [];
   if (!kollar.length) return;
@@ -272,6 +280,7 @@ function kolOku() {
     yukari: b(12) || ay < -0.5, asagi: b(13) || ay > 0.5, sol: b(14) || ax < -0.5, sag: b(15) || ax > 0.5,
     a: b(0), b: b(1), menu: b(9) || b(8),
   };
+  if (kolBekle) { if (Object.values(durum).some(Boolean)) return; kolBekle = false; }
   for (const [t, v] of Object.entries(durum)) if (!!kaynak.kol[t] !== v) bas('kol', t, v);
 }
 
