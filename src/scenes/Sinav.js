@@ -17,7 +17,7 @@ const ANAHTAR = 'kurt-yolu-sinav';
 export function sinavDurum() {
   try { return { acik: false, menzil: 0, en: 0, bitti: false, kimiz: 0, ...JSON.parse(localStorage.getItem(ANAHTAR) || '{}') }; } catch { return { acik: false, menzil: 0, en: 0, bitti: false, kimiz: 0 }; }
 }
-export function sinavKaydet(s) { try { localStorage.setItem(ANAHTAR, JSON.stringify(s)); } catch { /* depolama yok */ } }
+export function sinavKaydet(s) { if (window.__silindi) return; try { localStorage.setItem(ANAHTAR, JSON.stringify(s)); } catch { /* depolama yok */ } }
 // 38 kuralı (19 Aralık 2026): Bozkır Sınavı baştan açık, ilk 38 dalga herkese ücretsiz
 export function sinavAcikMi() { return true; }
 const destanBitti = () => { try { return sinavDurum().acik || !!JSON.parse(localStorage.getItem('kurt-yolu-kayit-v1') || '{}')?.bayrak?.final; } catch { return false; } };

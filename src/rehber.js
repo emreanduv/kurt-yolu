@@ -20,7 +20,7 @@ const APP_STORE_ID = ''; // App Store Connect → Uygulama Bilgileri → Apple I
 const APPSTORE = APP_STORE_ID ? `https://apps.apple.com/app/id${APP_STORE_ID}` : 'https://apps.apple.com/tr/search?term=Kurt%20Yolu';
 
 const oku = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
-const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* depolama yok */ } };
+const yaz = (k, v) => { if (window.__silindi) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* depolama yok */ } };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 export const platform = () => { try { return Capacitor.getPlatform(); } catch { return 'web'; } };
@@ -217,10 +217,11 @@ export function ayarlar(geri) {
 function silOnay(geri) {
   const p = perde(`<h2>🗑 Verilerimi sil</h2>
     <p>Bu cihazdaki bütün Kurt Yolu verileri silinir: kayıtlı destanın (bölüm, yoldaşlar, seçimler), ses ayarı ve rehber. Bu işlem geri alınamaz.</p>
-    <p class="soluk">Bu veriler zaten yalnızca bu cihazda duruyor; hiçbir yere gönderilmedi.</p>
+    <p class="soluk">Bu veriler bu cihazda, iPhone ve iPad'de ayrıca senin iCloud hesabında durur; ikisinden de silinir.</p>
+    <p class="soluk">Tam Sürüm satın alımın ve dil seçimin kalır.</p>
     <div class="kr-yan"><button class="kr-btn sade" data-a="hayir">Vazgeç</button><button class="kr-btn tehlike" data-a="evet">Evet, sil</button></div>`);
   bagla(p, '[data-a="evet"]', async () => { await verileriSil(); p.remove(); tost('Verilerin silindi.'); setTimeout(() => location.reload(), 900); });
-  bagla(p, '[data-a="hayir"]', () => { p.remove(); geri && geri(); });
+  bagla(p, '[data-a="hayir"]', () => { p.remove(); geri && geri(); const b = document.querySelector('.kr-perde [data-a="sil"]'); if (b) b.focus(); });
 }
 
 /* ---- Tam Sürüm (G70): ilk bölüm ücretsiz, devamı tek seferlik satın alma ---- */
@@ -335,9 +336,10 @@ export async function puanVer() {
 
 /* ---- verilerimi sil: kayıt, ses, rehber, puan sorusu (Tam Sürüm hakkı korunur; mağazadan da geri yüklenebilir) ---- */
 export async function verileriSil() {
-  try { for (const k of Object.keys(localStorage)) if ((k.startsWith('kurt-yolu') || KAYIT_ANAHTARLARI.includes(k)) && k !== 'kurt-yolu-tam') localStorage.removeItem(k); } catch { /* */ } // Tam Sürüm hakkı korunur
+  window.__silindi = true;   // state.js kaydet, Sinav.js sinavKaydet ve buradaki yaz bundan sonra yazmaz
+  try { for (const k of Object.keys(localStorage)) if ((k.startsWith('kurt-yolu') || KAYIT_ANAHTARLARI.includes(k)) && k !== 'kurt-yolu-tam' && !/·[th]$/.test(k)) localStorage.removeItem(k); } catch { /* */ } // Tam Sürüm hakkı ve iCloud silme işareti (·t ·h) korunur
+  try { for (const k of ['mranduv_ses_ayar', 'mranduv_grafik', 'mranduv_grafik_oto', 'mranduv_yazi', 'mrAnduvTitresim', 'mrAnduvHis', 'mrAnduvFM']) localStorage.removeItem(k); } catch { /* */ } // ses, grafik, titreşim: varsayılana döner
   try { sessionStorage.clear(); } catch { /* */ }
-  try { window.GrafikAyar && window.GrafikAyar.ayarla('oto'); } catch { /* */ }
   try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch { /* */ }
 }
 

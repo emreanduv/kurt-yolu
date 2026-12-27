@@ -217,7 +217,7 @@ function perdeOlay(p, tus) {
   if (!btn.length) return;
   let o = btn.find((b) => b.classList.contains('km-odak')) || null;
   const odakla = (b) => { btn.forEach((x) => x.classList.remove('km-odak')); b.classList.add('km-odak'); b.scrollIntoView({ block: 'nearest' }); };
-  if (!o) { odakla(btn[0]); o = btn[0]; if (YON.includes(tus)) return; }
+  if (!o) { o = btn.find((b) => b === document.activeElement) || btn[0]; odakla(o); if (YON.includes(tus)) return; }
   if (tus === 'a') return o.click();
   if (tus === 'b' || tus === 'menu') {
     // 'sonra' önce: Tam Sürüm ekranında 'geri' satın alımı geri yükler
@@ -259,6 +259,13 @@ const TUS = {
 };
 function klavye() {
   window.addEventListener('keydown', (e) => { const t = TUS[e.code]; if (!t) return; e.preventDefault(); if (!e.repeat) bas('klavye', t, true); });
+  // Tab açık pencerenin düğmelerinde döner; arkadaki düğmelere geçmez
+  window.addEventListener('keydown', (e) => {
+    const p = e.key === 'Tab' && perdeAcik(); if (!p) return;
+    const l = [...p.querySelectorAll('button')].filter((b) => !b.disabled && b.offsetParent); if (!l.length) return;
+    e.preventDefault(); const i = l.findIndex((b) => b.classList.contains('km-odak')), b = l[i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + l.length) % l.length];
+    l.forEach((x) => x.classList.toggle('km-odak', x === b)); b.focus();
+  });
   window.addEventListener('keyup', (e) => { const t = TUS[e.code]; if (t) bas('klavye', t, false); });
   window.addEventListener('blur', () => { for (const t of Object.keys(kaynak.klavye)) bas('klavye', t, false); });
 }
