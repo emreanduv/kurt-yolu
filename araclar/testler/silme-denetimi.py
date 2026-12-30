@@ -13,7 +13,16 @@ BOYLAR = (("tr", (390, 844)), ("en", (390, 844)), ("tr", (844, 390)))
 OYNA = "async () => { __oyun.scene.getScene('Menu').__odak.emit('pointerdown'); __oyun.scene.getScene('Menu').__odak.emit('pointerup'); await new Promise(r => setTimeout(r, 2500)); if (!__oyun.scene.getScenes(true).some(s => s.anaMenuyeDon)) throw new Error('harita açılmadı'); }"
 GERI_YAZ = [("haritada silinince, 0,4 sn sonra Mola › Ana Menü eski destanı geri yazmadı", OYNA, "setTimeout(() => { __oyun.scene.getScenes(false).filter(s => s.temur && s.anaMenuyeDon).forEach(s => s.anaMenuyeDon()); }, 400);", None)]
 def kayit(dil, tam): return {"kurt-yolu-kayit-v1": json.dumps(dict(bolge="Otag", akce=7777, can=30, maxCan=30, bayrak=dict(giris=True, ata=True))), "kurt-yolu-tam": json.dumps(dict(tam=True, neden="satin", goc=1) if tam else dict(goc=1)), "mranduv.dil": dil}
-def ek(h, dene, ac): pass
+def ek(h, dene, ac):
+    BIL, DOLU = "_bildirim-kurtyolu", '{"acik":1,"soruldu":1,"b":3}'
+    def bildirim():
+        with ac() as o:
+            o.js("() => localStorage.setItem(%s, %s)" % (json.dumps(BIL), json.dumps(DOLU))); o.pg.reload(); o.pg.wait_for_function(HAZIR, polling=100); o.pg.wait_for_timeout(600)
+            for _ in range(2):   # 4 saniye içinde soruyu iki kez aç, vazgeç
+                o.pg.mouse.click(*(o.yer(SIL) if o.pg.locator(SIL).count() else o.sil_dugmesi())); o.pg.wait_for_timeout(500); o.pg.locator(HAYIR).click(); o.pg.wait_for_timeout(300)
+            h('"acik":1' in o.al(BIL) and o.js("() => BildirimOrtak.acikMi()"), "soruyu iki kez açıp vazgeçmek bildirim ayarını silmedi")
+            o.pg.locator("[data-a='geri']").first.click(); o.pg.wait_for_timeout(300); o.onayla(); h(not o.al(BIL) and not o.js("() => BildirimOrtak.acikMi()"), "silince bildirim ayarı da silindi")
+    dene("bildirim ayarı", bildirim)
 BULUT = "esitle.js" in open(os.path.join(KOK, "index.html"), encoding="utf-8").read()   # iCloud çekirdeği yoksa kopya da beklenmez
 KLAVYE = False   # Ayarlar düğmeleri klavyeyle (Enter) açılır mı
 KABUK = """(() => { navigator.getGamepads = () => window.__pad ? [window.__pad] : []; const ok = async () => ({}), P = {

@@ -339,6 +339,7 @@ export async function verileriSil() {
   window.__silindi = true;   // state.js kaydet, Sinav.js sinavKaydet ve buradaki yaz bundan sonra yazmaz
   try { for (const k of Object.keys(localStorage)) if ((k.startsWith('kurt-yolu') || KAYIT_ANAHTARLARI.includes(k)) && k !== 'kurt-yolu-tam' && !/·[th]$/.test(k)) localStorage.removeItem(k); } catch { /* */ } // Tam Sürüm hakkı ve iCloud silme işareti (·t ·h) korunur
   try { for (const k of ['mranduv_ses_ayar', 'mranduv_grafik', 'mranduv_grafik_oto', 'mranduv_yazi', 'mrAnduvTitresim', 'mrAnduvHis', 'mrAnduvFM']) localStorage.removeItem(k); } catch { /* */ } // ses, grafik, titreşim: varsayılana döner
+  try { window.BildirimOrtak?.sil(); } catch { /* */ } // bildirim izni ayarı ve planlanan bildirimler; soruyu açıp vazgeçmek bunlara dokunmaz
   try { sessionStorage.clear(); } catch { /* */ }
   try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch { /* */ }
 }
