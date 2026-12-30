@@ -27,6 +27,7 @@ let durum = yeniDurum();
 export const D = () => durum;
 
 export function kaydet() {
+  if (typeof window !== 'undefined' && window.__silindi) return;   // Verilerimi sil'den sonra sayfa yenilenene kadar süren oyun eski kaydı geri yazamaz
   try { localStorage.setItem(ANAHTAR, JSON.stringify(durum)); } catch (e) { /* kayıt yoksa sorun değil */ }
 }
 

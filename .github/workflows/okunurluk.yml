@@ -29,3 +29,5 @@ jobs:
         env: { BOY: "${{ matrix.boy }}", DIL: "${{ matrix.dil }}" }
       - run: python3 araclar/testler/yatay.py   # telefon çevrilince ve konuşma kutusunda
         if: matrix.boy == '844x390' && matrix.dil == 'tr'
+      - run: python3 araclar/testler/silme-denetimi.py   # Verilerimi sil: süren oyun eski kaydı geri yazamaz
+        if: ${{ !cancelled() && matrix.boy == '844x390' && matrix.dil == 'tr' }}

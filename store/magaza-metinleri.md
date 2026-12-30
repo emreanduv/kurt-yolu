@@ -7,7 +7,7 @@
 - Kategori: Oyun → Rol Yapma (ikincil: Macera)
 - Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm); reklamsız.
 - Yaş sınıflandırması: Çizgi film tarzı çizim, kansız fantastik dövüş, düşmanı bağışlama seçeneği. Beklenen: Google Play PEGI 7, Apple 9+
-- Veri toplama: Yok (ilerleme yalnızca cihazda saklanır)
+- Veri toplama: Yok (ilerleme cihazda, iPhone ve iPad'de ayrıca oyuncunun kendi iCloud hesabında saklanır, bize gelmez)
 - Dil: Türkçe
 - Destek / iletişim e-postası: emreanduvart@gmail.com
 
